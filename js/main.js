@@ -105,22 +105,32 @@
     const gridItems = document.querySelectorAll('.works-grid__item[data-category]');
     if (!filterTags.length || !gridItems.length) return;
 
+    function applyFilter(selected) {
+      const targetTag = Array.from(filterTags).find((t) => t.dataset.filter === selected);
+      if (!targetTag) return;
+
+      filterTags.forEach((t) => t.classList.remove('filter-tag--active'));
+      targetTag.classList.add('filter-tag--active');
+
+      gridItems.forEach((item) => {
+        const categories = (item.dataset.category || '').split(/\s+/);
+        const matches = selected === 'all' || categories.includes(selected);
+        item.classList.toggle('is-hidden', !matches);
+        if (matches) {
+          item.classList.add('is-visible');
+        }
+      });
+    }
+
+    const initialFilter = new URLSearchParams(window.location.search).get('filter');
+    if (initialFilter) {
+      applyFilter(initialFilter);
+    }
+
     filterTags.forEach((tag) => {
       tag.addEventListener('click', (e) => {
         e.preventDefault();
-        const selected = tag.dataset.filter;
-
-        filterTags.forEach((t) => t.classList.remove('filter-tag--active'));
-        tag.classList.add('filter-tag--active');
-
-        gridItems.forEach((item) => {
-          const categories = (item.dataset.category || '').split(/\s+/);
-          const matches = selected === 'all' || categories.includes(selected);
-          item.classList.toggle('is-hidden', !matches);
-          if (matches) {
-            item.classList.add('is-visible');
-          }
-        });
+        applyFilter(tag.dataset.filter);
       });
     });
   }
@@ -128,18 +138,18 @@
   /* ----------------------------------------
      4. Dynamic Project Detail Loader
      ---------------------------------------- */
-  const projectsData = {
+    const projectsData = {
     'multi-3-5': {
-      title: 'Ambienti Sonori is a project that explores the intersection of sound and space.',
-      description: 'The project aims to create immersive environments where acoustic design becomes a tool for shaping spatial experiences and emotional responses.',
+      title: 'Multi [3][5]',
+      description: 'Ambienti Sonori explores the intersection of sound and spatial acoustics through modular product architecture.',
       client: 'Ambienti Sonori',
       category: 'Freelance',
-      role: 'Product design / Brand identity / Visual Design / Editorial',
+      role: 'Product design / Brand identity / visual Design / Editorial',
       year: '2025',
       next: 'sottosuola',
     },
     sottosuola: {
-      title: 'Sottosuola [Research] investigates material reuse and modular footwear.',
+      title: 'Sottosuola [Research]',
       description: 'An experimental research project studying circular construction techniques and bio-based soles for everyday urban footwear.',
       client: 'Personal Research',
       category: 'Case Study',
@@ -148,7 +158,7 @@
       next: 'ursus',
     },
     ursus: {
-      title: 'Ursus — Visual communication and catalog system for cycling components.',
+      title: 'Ursus — Work experience',
       description: 'Art direction, editorial layout, and technical graphic system developed during work experience for precision cycling hardware.',
       client: 'Ursus Cycling',
       category: 'Work Experience',
@@ -157,7 +167,7 @@
       next: 'vnc-ring',
     },
     'vnc-ring': {
-      title: 'Vnc 925 Silver ring — High Society sculptural jewelry piece.',
+      title: 'Vnc 925 Silver ring',
       description: 'Lost-wax cast 925 sterling silver ring combining organic surface erosion with architectural geometry.',
       client: 'High Society',
       category: 'Freelance',
@@ -166,7 +176,7 @@
       next: 'cubo',
     },
     cubo: {
-      title: 'Cubo — Sottosuola modular exhibition plinth and display system.',
+      title: 'Cubo — Sottosuola',
       description: 'Interlocking raw aluminum and recycled rubber display system designed for pop-up installations.',
       client: 'Sottosuola',
       category: 'Exhibit Design',
@@ -175,7 +185,7 @@
       next: 'vnc-bracelet',
     },
     'vnc-bracelet': {
-      title: 'Vnc 925 Silver bracelet — High Society articulated link study.',
+      title: 'Vnc 925 Silver bracelet',
       description: 'Custom-engineered clasp and modular silver links crafted for balanced weight and daily wear.',
       client: 'High Society',
       category: 'Freelance',
@@ -184,7 +194,7 @@
       next: 'flintstones',
     },
     flintstones: {
-      title: 'Flintstones — Experimental digital typography and kinetic poster series.',
+      title: 'Flintstones',
       description: 'Generative motion study translating stone-carved proportions into responsive web graphics.',
       client: 'Personal Project',
       category: 'Experimental',
@@ -193,7 +203,7 @@
       next: 'la-voce-del-sid',
     },
     'la-voce-del-sid': {
-      title: 'La voce del Sid — Editorial campaign and poster system.',
+      title: 'La voce del Sid',
       description: 'Visual identity and print poster series built around bold typographic contrast and rhythm.',
       client: 'Sid Studio',
       category: 'Adv',
@@ -202,12 +212,75 @@
       next: 'kodama',
     },
     kodama: {
-      title: 'Kodama — Brand identity and packaging for botanical acoustics.',
+      title: 'Kodama',
       description: 'Minimalist identity system pairing tactile paper stocks with restrained typographic hierarchy.',
       client: 'Kodama',
       category: 'Brand Identity',
       role: 'Brand Identity / Editorial / Packaging',
       year: '2025',
+      next: 'texture-research',
+    },
+    'texture-research': {
+      title: 'Texture Research',
+      description: 'Exploration of raw minerals, casting textures, and surface treatments for industrial applications.',
+      client: 'Personal Research',
+      category: 'Experimental',
+      role: 'Material Research / Experimental',
+      year: '2025',
+      next: 'area-ecotonale',
+    },
+    'area-ecotonale': {
+      title: 'Area Ecotonale',
+      description: 'Site-specific exhibition structure investigating ecological transitions between alpine materials.',
+      client: 'DC× Cortina Design Weekend',
+      category: 'Exhibit Design',
+      role: 'Exhibit Design / Spatial Architecture',
+      year: '2025',
+      next: 'cx-01',
+    },
+    'cx-01': {
+      title: 'CX-01',
+      description: 'Precision-milled aluminum housing and ergonomic interface engineered for studio environments.',
+      client: 'Personal Project',
+      category: 'Product Design',
+      role: 'Product Design / Prototyping',
+      year: '2025',
+      next: '816-custom',
+    },
+    '816-custom': {
+      title: '816 custom — Ambienti Sonori',
+      description: 'Bespoke acoustic enclosure balancing warm timber resonance with modular metal hardware.',
+      client: 'Ambienti Sonori',
+      category: 'Product Design',
+      role: 'Product Design / Acoustic Engineering',
+      year: '2026',
+      next: 'anatomia-del-peccato',
+    },
+    'anatomia-del-peccato': {
+      title: 'Anatomia Del Peccato',
+      description: 'Editorial advertising series built around dramatic chiaroscuro photography and stark typography.',
+      client: 'Editorial Campaign',
+      category: 'Adv',
+      role: 'Adv / Art Direction / Graphic Design',
+      year: '2024',
+      next: 'traforo-belts',
+    },
+    'traforo-belts': {
+      title: 'Traforo Belts — High Society',
+      description: 'Custom-cast metal hardware paired with precision-punched vegetable-tanned leather.',
+      client: 'High Society',
+      category: 'Product Design',
+      role: 'Product Design / Hardware Design',
+      year: '2025',
+      next: 'interferenza',
+    },
+    interferenza: {
+      title: 'Interferenza',
+      description: 'Architectural installation exploring perception, acoustic reflections, and visitor movement.',
+      client: 'DC× Cortina Design Weekend',
+      category: 'Exhibit Design',
+      role: 'Exhibit Design / Spatial Design',
+      year: '2024',
       next: 'multi-3-5',
     },
   };
@@ -229,10 +302,10 @@
     const nextLink = document.getElementById('nextProjectLink');
 
     if (descEl) descEl.textContent = data.description;
-    if (clientEl) clientEl.textContent = `Client: ${data.client}`;
-    if (categoryEl) categoryEl.textContent = `Category: ${data.category}`;
-    if (roleEl) roleEl.textContent = `Role: ${data.role}`;
-    if (yearEl) yearEl.textContent = `Year: ${data.year}`;
+    if (clientEl) clientEl.textContent = data.client;
+    if (categoryEl) categoryEl.textContent = data.category;
+    if (roleEl) roleEl.textContent = data.role;
+    if (yearEl) yearEl.textContent = data.year;
     if (nextLink && data.next) {
       nextLink.href = `project.html?project=${data.next}`;
     }
@@ -246,29 +319,33 @@
       navWorks: 'works',
       navAbout: 'about',
       navContacts: 'contacts',
-      heroCta: 'Selected works<br>↓',
-      moreWorks: '→ More Works ←',
-      aboutTitle: 'About',
-      aboutText:
-        'Product and communication designer blending an experimental mindset with a practical, material driven approach.',
+      heroCta: 'Selected works<br><span class="arrow arrow--down">↓</span>',
+      moreWorks: '<span class="arrow arrow--right">→</span> More Works <span class="arrow arrow--left">←</span>',
+      workTogether: '<span class="arrow arrow--right">→</span> Work together <span class="arrow arrow--left">←</span>',
+      aboutExperience: 'Experience',
+      aboutEducation: 'Education',
+      aboutLanguage: 'Language',
+      aboutWorkTogether: '<span class="arrow arrow--down">↓</span><br>Work together',
       contactsTitle: 'Contacts',
       filterAll: 'All',
-      backToWorks: '← Back to works',
-      nextProject: 'Next project →',
+      backToWorks: '<span class="arrow arrow--left">←</span> Prev',
+      nextProject: 'Next <span class="arrow arrow--right">→</span>',
     },
     it: {
       navWorks: 'progetti',
       navAbout: 'chi sono',
       navContacts: 'contatti',
-      heroCta: 'Progetti selezionati<br>↓',
-      moreWorks: '→ Altri Progetti ←',
-      aboutTitle: 'Chi sono',
-      aboutText:
-        'Designer di prodotto e comunicazione che unisce un approccio sperimentale a una sensibilità pratica e materica.',
+      heroCta: 'Progetti selezionati<br><span class="arrow arrow--down">↓</span>',
+      moreWorks: '<span class="arrow arrow--right">→</span> Altri Progetti <span class="arrow arrow--left">←</span>',
+      workTogether: '<span class="arrow arrow--right">→</span> Lavoriamo insieme <span class="arrow arrow--left">←</span>',
+      aboutExperience: 'Esperienze',
+      aboutEducation: 'Formazione',
+      aboutLanguage: 'Lingue',
+      aboutWorkTogether: '<span class="arrow arrow--down">↓</span><br>Lavoriamo insieme',
       contactsTitle: 'Contatti',
       filterAll: 'Tutti',
-      backToWorks: '← Torna ai progetti',
-      nextProject: 'Progetto successivo →',
+      backToWorks: '<span class="arrow arrow--left">←</span> Prec',
+      nextProject: 'Succ <span class="arrow arrow--right">→</span>',
     },
   };
 
@@ -312,6 +389,109 @@
   }
 
   /* ----------------------------------------
+     6. Project Hover Preview Slideshow
+     ---------------------------------------- */
+  function initHoverSlideshow() {
+    const hoverContainers = document.querySelectorAll('.project__image[data-hover="true"], .project-detail__hero-image[data-hover="true"]');
+    if (!hoverContainers.length) return;
+
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!canHover || prefersReducedMotion) return;
+
+    hoverContainers.forEach((container) => {
+      let slides = container.querySelectorAll('.project__slide');
+      if (!slides.length) {
+        // Build 4-step preview cycle dynamically matching the Figma component
+        const baseLabel =
+          container.querySelector('.project__image-placeholder, .works-grid__placeholder, .project-detail__hero-placeholder')?.textContent?.trim() || '1';
+        const frag = document.createDocumentFragment();
+        for (let i = 1; i <= 4; i += 1) {
+          const slide = document.createElement('div');
+          slide.className = `project__slide project__slide--${i}${i === 1 ? ' is-active' : ''}`;
+          slide.textContent = i === 1 ? baseLabel : String(i);
+          frag.appendChild(slide);
+        }
+        container.appendChild(frag);
+        slides = container.querySelectorAll('.project__slide');
+      }
+
+      let index = 0;
+      let timer = null;
+      let startDelay = null;
+
+      function showSlide(nextIdx) {
+        slides[index].classList.remove('is-active');
+        index = nextIdx % slides.length;
+        slides[index].classList.add('is-active');
+      }
+
+      container.addEventListener('mouseenter', () => {
+        clearTimeout(startDelay);
+        clearInterval(timer);
+        startDelay = setTimeout(() => {
+          showSlide(1);
+          timer = setInterval(() => {
+            showSlide(index + 1);
+          }, 750);
+        }, 220);
+      });
+
+      container.addEventListener('mouseleave', () => {
+        clearTimeout(startDelay);
+        clearInterval(timer);
+        showSlide(0);
+      });
+    });
+  }
+
+  /* ----------------------------------------
+     7. Hide Navbar on Scroll Down, Show on Scroll Up
+     ---------------------------------------- */
+  function initNavbarScroll() {
+    const navbar = document.getElementById('navbar');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (!navbar) return;
+
+    let lastY = Math.max(window.scrollY || window.pageYOffset || 0, 0);
+    let ticking = false;
+
+    function updateNavbar() {
+      const currentY = Math.max(window.scrollY || window.pageYOffset || 0, 0);
+      const isMenuOpen = mobileMenu && mobileMenu.classList.contains('is-open');
+
+      if (isMenuOpen || currentY <= 10) {
+        navbar.classList.remove('navbar--hidden');
+        lastY = currentY;
+        ticking = false;
+        return;
+      }
+
+      const delta = currentY - lastY;
+      if (Math.abs(delta) > 6) {
+        if (delta > 0 && currentY > 70) {
+          navbar.classList.add('navbar--hidden');
+        } else if (delta < 0) {
+          navbar.classList.remove('navbar--hidden');
+        }
+        lastY = currentY;
+      }
+
+      ticking = false;
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(updateNavbar);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  /* ----------------------------------------
      Init
      ---------------------------------------- */
   document.addEventListener('DOMContentLoaded', () => {
@@ -320,5 +500,7 @@
     initWorksFilter();
     initProjectDetail();
     initLanguageSelector();
+    initHoverSlideshow();
+    initNavbarScroll();
   });
 })();

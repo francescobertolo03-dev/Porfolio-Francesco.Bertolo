@@ -18,8 +18,8 @@
     <a href="index.html" class="logo">Francesco Bertolo</a>
     <div class="nav-links nav-links--desktop">
       <a href="works.html" class="nav-link" data-i18n="navWorks">works</a>
-      <a href="#about" class="nav-link" data-i18n="navAbout">about</a>
-      <a href="#contacts" class="nav-link" data-i18n="navContacts">contacts</a>
+      <a href="about.html" class="nav-link" data-i18n="navAbout">about</a>
+      <a href="contacts.html" class="nav-link" data-i18n="navContacts">contacts</a>
     </div>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">menu</button>
   </nav>
@@ -27,33 +27,19 @@
   <!-- Mobile Menu Overlay -->
   <div class="mobile-menu" id="mobileMenu">
     <a href="works.html" class="mobile-menu__link" data-i18n="navWorks">works</a>
-    <a href="#about" class="mobile-menu__link" data-i18n="navAbout">about</a>
-    <a href="#contacts" class="mobile-menu__link" data-i18n="navContacts">contacts</a>
+    <a href="about.html" class="mobile-menu__link" data-i18n="navAbout">about</a>
+    <a href="contacts.html" class="mobile-menu__link" data-i18n="navContacts">contacts</a>
   </div>
 
   <main>
     <!-- Hero Section -->
     <section class="hero" id="hero">
-      <h1 class="hero__statement">
-        <span class="hero__line">
-          <span class="hero__word hero__word--underline" data-anim="fade-up" data-delay="0">Product</span>
-          <span class="hero__word" data-anim="fade-up" data-delay="100"> and</span>
-          <span class="hero__word hero__word--underline" data-anim="fade-up" data-delay="200">communication</span>
-        </span>
-        <span class="hero__line">
-          <span class="hero__word" data-anim="fade-up" data-delay="300">designer blending an</span>
-          <span class="hero__word hero__word--underline" data-anim="fade-up" data-delay="400">experimental</span>
-        </span>
-        <span class="hero__line">
-          <span class="hero__word" data-anim="fade-up" data-delay="500">mindset with a practical,</span>
-        </span>
-        <span class="hero__line">
-          <span class="hero__word" data-anim="fade-up" data-delay="600">material driven approach.</span>
-        </span>
+      <h1 class="hero__statement" data-anim="fade-up">
+        <a href="works.html?filter=product-design" class="hero__word hero__word--underline">Product</a> and <a href="works.html?filter=graphic-design" class="hero__word hero__word--underline">communication</a> designer blending <span class="hero__nowrap">an <a href="works.html?filter=experimental" class="hero__word hero__word--underline">experimental</a></span> mindset with a practical, material driven approach.
       </h1>
-      <div class="hero__cta" data-anim="fade-up" data-delay="800">
+      <div class="hero__cta" data-anim="fade-up" data-delay="250">
         <a href="#projects" class="hero__cta-link" data-i18n="heroCta">
-          Selected works<br>↓
+          Selected works<br><span class="arrow arrow--down">↓</span>
         </a>
       </div>
     </section>
@@ -158,26 +144,10 @@
 
       <!-- More Works CTA -->
       <div class="projects__more" data-anim="fade-up">
-        <a href="works.html" class="projects__more-link" data-i18n="moreWorks">→ More Works ←</a>
+        <a href="works.html" class="projects__more-link" data-i18n="moreWorks"><span class="arrow arrow--right">→</span> More Works <span class="arrow arrow--left">←</span></a>
       </div>
     </section>
   </main>
-
-  <!-- About & Contacts Footer -->
-  <footer class="site-footer">
-    <section class="footer-section" id="about" data-anim="fade-up">
-      <h2 class="footer-section__label" data-i18n="aboutTitle">About</h2>
-      <p class="footer-section__text" data-i18n="aboutText">Product and communication designer blending an experimental mindset with a practical, material driven approach.</p>
-    </section>
-    <section class="footer-section" id="contacts" data-anim="fade-up">
-      <h2 class="footer-section__label" data-i18n="contactsTitle">Contacts</h2>
-      <div class="footer-section__links">
-        <a href="mailto:hello@francescobertolo.com" class="footer-link">hello@francescobertolo.com</a>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
-      </div>
-    </section>
-  </footer>
 
   <!-- Language Selector -->
   <div class="lang-selector" role="group" aria-label="Language selection">
