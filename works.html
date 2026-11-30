@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Works — Francesco Bertolo</title>
+  <meta name="description" content="Selected works by Francesco Bertolo.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo">Francesco Bertolo</a>
+    <div class="nav-links nav-links--desktop">
+      <a href="works.html" class="nav-link" data-i18n="navWorks">works</a>
+      <a href="index.html#about" class="nav-link" data-i18n="navAbout">about</a>
+      <a href="index.html#contacts" class="nav-link" data-i18n="navContacts">contacts</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">menu</button>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="works.html" class="mobile-menu__link" data-i18n="navWorks">works</a>
+    <a href="index.html#about" class="mobile-menu__link" data-i18n="navAbout">about</a>
+    <a href="index.html#contacts" class="mobile-menu__link" data-i18n="navContacts">contacts</a>
+  </div>
+
+  <main>
+    <h1 class="sr-only">Works Archive — Francesco Bertolo</h1>
+
+    <!-- Works Hero / Filter -->
+    <section class="works-hero">
+      <div class="works-filter" data-anim="fade-up">
+        <div class="works-filter__row">
+          <a href="#" class="filter-tag filter-tag--active" data-filter="all" data-i18n="filterAll">All</a>
+          <span class="filter-sep">/</span>
+          <a href="#" class="filter-tag filter-tag--underline" data-filter="product-design">Product Design</a>
+          <span class="filter-sep">/</span>
+          <a href="#" class="filter-tag filter-tag--underline" data-filter="graphic-design">Graphic Design</a>
+          <span class="filter-sep">/</span>
+          <a href="#" class="filter-tag filter-tag--underline" data-filter="brand-identity">Brand Identity</a>
+          <span class="filter-sep">/</span>
+          <a href="#" class="filter-tag filter-tag--underline" data-filter="adv">Adv</a>
+          <span class="filter-sep">/</span>
+          <a href="#" class="filter-tag filter-tag--underline" data-filter="exhibit-design">Exhibit Design</a>
+          <span class="filter-sep">/</span>
+          <a href="#" class="filter-tag filter-tag--underline" data-filter="3d">3D</a>
+          <span class="filter-sep">/</span>
+          <a href="#" class="filter-tag filter-tag--underline" data-filter="digital">Digital</a>
+          <span class="filter-sep">/</span>
+          <a href="#" class="filter-tag filter-tag--underline" data-filter="prototyping">Prototyping</a>
+          <span class="filter-sep">/</span>
+          <a href="#" class="filter-tag filter-tag--underline" data-filter="editorial">Editorial</a>
+          <span class="filter-sep">/</span>
+          <a href="#" class="filter-tag filter-tag--underline" data-filter="poster">Poster</a>
+          <span class="filter-sep">/</span>
+          <a href="#" class="filter-tag filter-tag--underline" data-filter="experimental">Experimental</a>
+          <span class="filter-sep">/</span>
+          <a href="#" class="filter-tag filter-tag--underline" data-filter="case-study">Case Study</a>
+          <span class="filter-sep">/</span>
+          <a href="#" class="filter-tag filter-tag--underline" data-filter="freelancer">Freelancer</a>
+          <span class="filter-sep">/</span>
+          <a href="#" class="filter-tag filter-tag--underline" data-filter="work-experience">Work Experience</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works Grid -->
+    <section class="works-grid">
+      <div class="works-grid__container">
+        <article class="works-grid__item" data-anim="fade-up" data-category="product-design prototyping">
+          <a href="project.html?project=multi-3-5" class="works-grid__image-link">
+            <div class="works-grid__image" data-hover="true">
+              <div class="works-grid__placeholder">1</div>
+            </div>
+          </a>
+          <div class="works-grid__info">
+            <h2 class="works-grid__title">Multi [3][5]</h2>
+            <span class="works-grid__category">Product Design</span>
+          </div>
+        </article>
+
+        <article class="works-grid__item" data-anim="fade-up" data-category="brand-identity case-study">
+          <a href="project.html?project=sottosuola" class="works-grid__image-link">
+            <div class="works-grid__image" data-hover="true">
+              <div class="works-grid__placeholder">2</div>
+            </div>
+          </a>
+          <div class="works-grid__info">
+            <h2 class="works-grid__title">Sottosuola [Research]</h2>
+            <span class="works-grid__category">Brand identity</span>
+          </div>
+        </article>
+
+        <article class="works-grid__item" data-anim="fade-up" data-category="graphic-design work-experience">
+          <a href="project.html?project=ursus" class="works-grid__image-link">
+            <div class="works-grid__image" data-hover="true">
+              <div class="works-grid__placeholder">3</div>
+            </div>
+          </a>
+          <div class="works-grid__info">
+            <h2 class="works-grid__title">Ursus - Work experience</h2>
+            <span class="works-grid__category">Graphic Design</span>
+          </div>
+        </article>
+
+        <article class="works-grid__item" data-anim="fade-up" data-category="product-design 3d freelancer">
+          <a href="project.html?project=vnc-ring" class="works-grid__image-link">
+            <div class="works-grid__image" data-hover="true">
+              <div class="works-grid__placeholder">4</div>
+            </div>
+          </a>
+          <div class="works-grid__info">
+            <h2 class="works-grid__title">Vnc 925 Silver ring - High Society</h2>
+            <span class="works-grid__category">Product Design</span>
+          </div>
+        </article>
+
+        <article class="works-grid__item" data-anim="fade-up" data-category="product-design exhibit-design">
+          <a href="project.html?project=cubo" class="works-grid__image-link">
+            <div class="works-grid__image" data-hover="true">
+              <div class="works-grid__placeholder">5</div>
+            </div>
+          </a>
+          <div class="works-grid__info">
+            <h2 class="works-grid__title">Cubo - Sottosuola [Research]</h2>
+            <span class="works-grid__category">Product Design</span>
+          </div>
+        </article>
+
+        <article class="works-grid__item" data-anim="fade-up" data-category="product-design 3d freelancer">
+          <a href="project.html?project=vnc-bracelet" class="works-grid__image-link">
+            <div class="works-grid__image" data-hover="true">
+              <div class="works-grid__placeholder">6</div>
+            </div>
+          </a>
+          <div class="works-grid__info">
+            <h2 class="works-grid__title">Vnc 925 Silver bracelet - High Society</h2>
+            <span class="works-grid__category">Product Design</span>
+          </div>
+        </article>
+
+        <article class="works-grid__item" data-anim="fade-up" data-category="product-design">
+          <a href="project.html?project=vnc-ring" class="works-grid__image-link">
+            <div class="works-grid__image" data-hover="true">
+              <div class="works-grid__placeholder">7</div>
+            </div>
+          </a>
+          <div class="works-grid__info">
+            <h2 class="works-grid__title">Vnc 925 Silver ring</h2>
+            <span class="works-grid__category">Product Design</span>
+          </div>
+        </article>
+
+        <article class="works-grid__item" data-anim="fade-up" data-category="product-design editorial">
+          <a href="project.html?project=cubo" class="works-grid__image-link">
+            <div class="works-grid__image" data-hover="true">
+              <div class="works-grid__placeholder">8</div>
+            </div>
+          </a>
+          <div class="works-grid__info">
+            <h2 class="works-grid__title">Cubo - Sottosuola</h2>
+            <span class="works-grid__category">Product Design</span>
+          </div>
+        </article>
+
+        <article class="works-grid__item" data-anim="fade-up" data-category="product-design">
+          <a href="project.html?project=vnc-bracelet" class="works-grid__image-link">
+            <div class="works-grid__image" data-hover="true">
+              <div class="works-grid__placeholder">9</div>
+            </div>
+          </a>
+          <div class="works-grid__info">
+            <h2 class="works-grid__title">Vnc 925 Silver bracelet</h2>
+            <span class="works-grid__category">Product Design</span>
+          </div>
+        </article>
+
+        <article class="works-grid__item" data-anim="fade-up" data-category="experimental digital">
+          <a href="project.html?project=flintstones" class="works-grid__image-link">
+            <div class="works-grid__image" data-hover="true">
+              <div class="works-grid__placeholder">10</div>
+            </div>
+          </a>
+          <div class="works-grid__info">
+            <h2 class="works-grid__title">Flintstones</h2>
+            <span class="works-grid__category">Experimental</span>
+          </div>
+        </article>
+
+        <article class="works-grid__item" data-anim="fade-up" data-category="adv poster">
+          <a href="project.html?project=la-voce-del-sid" class="works-grid__image-link">
+            <div class="works-grid__image" data-hover="true">
+              <div class="works-grid__placeholder">11</div>
+            </div>
+          </a>
+          <div class="works-grid__info">
+            <h2 class="works-grid__title">La voce del Sid</h2>
+            <span class="works-grid__category">Adv</span>
+          </div>
+        </article>
+
+        <article class="works-grid__item" data-anim="fade-up" data-category="brand-identity">
+          <a href="project.html?project=kodama" class="works-grid__image-link">
+            <div class="works-grid__image" data-hover="true">
+              <div class="works-grid__placeholder">12</div>
+            </div>
+          </a>
+          <div class="works-grid__info">
+            <h2 class="works-grid__title">Kodama</h2>
+            <span class="works-grid__category">Brand identity</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Language Selector -->
+  <div class="lang-selector" role="group" aria-label="Language selection">
+    <button class="lang-btn" data-lang="it" type="button">IT</button>
+    <span class="lang-sep">/</span>
+    <button class="lang-btn lang-btn--active" data-lang="en" type="button">EN</button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

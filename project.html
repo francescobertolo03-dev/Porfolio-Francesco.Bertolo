@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project — Francesco Bertolo</title>
+  <meta name="description" content="Project detail by Francesco Bertolo.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo">Francesco Bertolo</a>
+    <div class="nav-links nav-links--desktop">
+      <a href="works.html" class="nav-link" data-i18n="navWorks">works</a>
+      <a href="index.html#about" class="nav-link" data-i18n="navAbout">about</a>
+      <a href="index.html#contacts" class="nav-link" data-i18n="navContacts">contacts</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">menu</button>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="works.html" class="mobile-menu__link" data-i18n="navWorks">works</a>
+    <a href="index.html#about" class="mobile-menu__link" data-i18n="navAbout">about</a>
+    <a href="index.html#contacts" class="mobile-menu__link" data-i18n="navContacts">contacts</a>
+  </div>
+
+  <main>
+    <!-- Project Detail -->
+    <section class="project-detail">
+      <!-- Hero Image -->
+      <div class="project-detail__hero" data-anim="fade-up">
+        <div class="project-detail__hero-image">
+          <div class="project-detail__hero-placeholder">Project Image</div>
+        </div>
+      </div>
+
+      <!-- Project Info -->
+      <div class="project-detail__info" data-anim="fade-up">
+        <div class="project-detail__info-left">
+          <div class="project-detail__statement">
+            <h1 class="project-detail__title" id="projectTitle">Ambienti Sonori is a project that explores the intersection of sound and space.</h1>
+          </div>
+        </div>
+        <div class="project-detail__info-right">
+          <p class="project-detail__description" id="projectDescription">The project aims to create immersive environments where acoustic design becomes a tool for shaping spatial experiences and emotional responses.</p>
+        </div>
+      </div>
+
+      <!-- Meta Row -->
+      <div class="project-detail__meta-row" data-anim="fade-up">
+        <div class="project-detail__meta-left">
+          <span class="project-detail__meta-item" id="projectClient">Client: Ambienti Sonori</span>
+          <span class="project-detail__meta-item" id="projectCategory">Category: Freelance</span>
+        </div>
+        <div class="project-detail__meta-right">
+          <span class="project-detail__meta-item" id="projectRole">Role: Product design / Brand identity / Visual Design / Editorial</span>
+          <span class="project-detail__meta-item" id="projectYear">Year: 2025</span>
+        </div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="project-detail__gallery">
+        <div class="project-detail__gallery-full" data-anim="fade-up">
+          <div class="project-detail__gallery-placeholder">Gallery Image 1</div>
+        </div>
+        <div class="project-detail__gallery-full" data-anim="fade-up">
+          <div class="project-detail__gallery-placeholder">Gallery Image 2</div>
+        </div>
+
+        <!-- Description Block -->
+        <div class="project-detail__desc-block" data-anim="fade-up">
+          <div class="project-detail__desc-left">
+            <span class="project-detail__desc-label">Description:</span>
+          </div>
+          <div class="project-detail__desc-right">
+            <p>Lorem ipsum dolor sit amet consectetur. Ut fusce tortor montes in scelerisque mauris integer non facilisis. Eget dictum natoque etiam mauris urna ornare molestie. Donec pretium odio suspendisse sit lectus eu nisl. Odio viverra tempor sit in. Proin facilisi sed scelerisque eu molestie integer varius. Elit tellus vitae.</p>
+          </div>
+        </div>
+
+        <div class="project-detail__gallery-duo" data-anim="fade-up">
+          <div class="project-detail__gallery-placeholder">Gallery Image 3</div>
+          <div class="project-detail__gallery-placeholder">Gallery Image 4</div>
+        </div>
+
+        <div class="project-detail__gallery-special" data-anim="fade-up">
+          <div class="project-detail__gallery-col">
+            <div class="project-detail__gallery-placeholder project-detail__gallery-placeholder--half">Gallery Image 5</div>
+            <div class="project-detail__gallery-placeholder project-detail__gallery-placeholder--half">Gallery Image 6</div>
+          </div>
+          <div class="project-detail__gallery-placeholder project-detail__gallery-placeholder--tall">Gallery Image 7</div>
+        </div>
+
+        <div class="project-detail__gallery-trio" data-anim="fade-up">
+          <div class="project-detail__gallery-placeholder">Gallery Image 8</div>
+          <div class="project-detail__gallery-placeholder">Gallery Image 9</div>
+          <div class="project-detail__gallery-placeholder">Gallery Image 10</div>
+        </div>
+
+        <div class="project-detail__gallery-full" data-anim="fade-up">
+          <div class="project-detail__gallery-placeholder">Gallery Image 11</div>
+        </div>
+      </div>
+
+      <!-- Credits & See More -->
+      <div class="project-detail__footer" data-anim="fade-up">
+        <div class="project-detail__credits">
+          <p>Credits: Product design, Brand identity, Visual Design, Editorial Design</p>
+        </div>
+        <div class="project-detail__see-more">
+          <span class="project-detail__see-more-label">See more:</span>
+          <a href="project.html?project=multi-3-5" class="project-detail__see-more-link">Multi [3][5]</a>
+          <a href="project.html?project=sottosuola" class="project-detail__see-more-link">Sottosuola [Research]</a>
+          <a href="project.html?project=ursus" class="project-detail__see-more-link">Ursus</a>
+          <a href="project.html?project=vnc-ring" class="project-detail__see-more-link">Vnc 925 Silver ring</a>
+          <a href="project.html?project=cubo" class="project-detail__see-more-link">Cubo</a>
+          <a href="project.html?project=kodama" class="project-detail__see-more-link">Kodama</a>
+        </div>
+      </div>
+
+      <!-- Footer CTA -->
+      <div class="project-detail__cta" data-anim="fade-up">
+        <a href="works.html" class="project-detail__cta-link" data-i18n="backToWorks">← Back to works</a>
+        <a href="project.html?project=sottosuola" class="project-detail__cta-link" id="nextProjectLink" data-i18n="nextProject">Next project →</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Language Selector -->
+  <div class="lang-selector" role="group" aria-label="Language selection">
+    <button class="lang-btn" data-lang="it" type="button">IT</button>
+    <span class="lang-sep">/</span>
+    <button class="lang-btn lang-btn--active" data-lang="en" type="button">EN</button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
