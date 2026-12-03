@@ -103,36 +103,72 @@
   function initWorksFilter() {
     const filterTags = document.querySelectorAll('.filter-tag[data-filter]');
     const gridItems = document.querySelectorAll('.works-grid__item[data-category]');
+    const resetBtn = document.getElementById('filterReset');
     if (!filterTags.length || !gridItems.length) return;
 
-    function applyFilter(selected) {
-      const targetTag = Array.from(filterTags).find((t) => t.dataset.filter === selected);
-      if (!targetTag) return;
+    const validFilters = new Set(Array.from(filterTags).map((t) => t.dataset.filter));
+    let activeFilters = new Set();
 
-      filterTags.forEach((t) => t.classList.remove('filter-tag--active'));
-      targetTag.classList.add('filter-tag--active');
+    function renderFilters() {
+      const isAll = activeFilters.size === 0;
+
+      filterTags.forEach((t) => {
+        const slug = t.dataset.filter;
+        const active = isAll ? slug === 'all' : activeFilters.has(slug);
+        t.classList.toggle('filter-tag--active', active);
+      });
 
       gridItems.forEach((item) => {
         const categories = (item.dataset.category || '').split(/\s+/);
-        const matches = selected === 'all' || categories.includes(selected);
+        const matches = isAll || categories.some((cat) => activeFilters.has(cat));
         item.classList.toggle('is-hidden', !matches);
         if (matches) {
           item.classList.add('is-visible');
         }
       });
+
+      if (resetBtn) {
+        resetBtn.hidden = isAll;
+      }
+    }
+
+    function resetAll() {
+      activeFilters.clear();
+      renderFilters();
     }
 
     const initialFilter = new URLSearchParams(window.location.search).get('filter');
     if (initialFilter) {
-      applyFilter(initialFilter);
+      initialFilter
+        .split(',')
+        .map((s) => s.trim())
+        .filter((s) => s && s !== 'all' && validFilters.has(s))
+        .forEach((s) => activeFilters.add(s));
     }
+    renderFilters();
 
     filterTags.forEach((tag) => {
       tag.addEventListener('click', (e) => {
         e.preventDefault();
-        applyFilter(tag.dataset.filter);
+        const slug = tag.dataset.filter;
+
+        if (slug === 'all') {
+          resetAll();
+          return;
+        }
+
+        if (activeFilters.has(slug)) {
+          activeFilters.delete(slug);
+        } else {
+          activeFilters.add(slug);
+        }
+        renderFilters();
       });
     });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', resetAll);
+    }
   }
 
   /* ----------------------------------------
@@ -328,6 +364,7 @@
       aboutWorkTogether: '<span class="arrow arrow--down">↓</span><br>Work together',
       contactsTitle: 'Contacts',
       filterAll: 'All',
+      filterReset: 'Reset filters ✕',
       backToWorks: '<span class="arrow arrow--left">←</span> Prev',
       nextProject: 'Next <span class="arrow arrow--right">→</span>',
     },
@@ -344,6 +381,7 @@
       aboutWorkTogether: '<span class="arrow arrow--down">↓</span><br>Lavoriamo insieme',
       contactsTitle: 'Contatti',
       filterAll: 'Tutti',
+      filterReset: 'Reset filtri ✕',
       backToWorks: '<span class="arrow arrow--left">←</span> Prec',
       nextProject: 'Succ <span class="arrow arrow--right">→</span>',
     },

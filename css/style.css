@@ -480,6 +480,30 @@ img {
   margin: 0 3px;
 }
 
+.works-filter__actions {
+  margin-top: 16px;
+}
+
+.filter-reset {
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: -0.32px;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.filter-reset:hover {
+  color: var(--color-text);
+}
+
+.filter-reset[hidden] {
+  display: none;
+}
+
 /* Works Grid */
 .works-grid {
   padding: 60px 0 0;
@@ -1640,40 +1664,41 @@ a.about-table__cell--strong:hover {
 
   .project__header {
     padding: 0 16px;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 2px;
   }
 
   .project__title {
     font-size: 18px;
-    line-height: 23px;
+    line-height: 21px;
     letter-spacing: -0.36px;
   }
 
   .project__meta {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: flex-end;
-    text-align: right;
-    flex: 1 0 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    flex: none;
     gap: 0;
   }
 
-  .project__meta-item:first-child {
+  .project__meta-item:first-child,
+  .project__meta-label {
     display: none;
   }
 
   .project__meta-item {
-    font-size: 12px;
-    line-height: 16px;
-    letter-spacing: -0.24px;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: -0.32px;
     white-space: nowrap;
   }
 
-  .project__meta-label {
+  .project__meta-item em {
+    font-style: normal;
     color: var(--color-text-light);
   }
 
