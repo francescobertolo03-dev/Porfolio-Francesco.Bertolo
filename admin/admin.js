@@ -304,6 +304,10 @@
   function normalizeSiteData(raw) {
     const s = raw && typeof raw === 'object' ? deepClone(raw) : {};
     s.brandName = typeof s.brandName === 'string' ? s.brandName : '';
+    s.favicon =
+      typeof s.favicon === 'string' && s.favicon.trim()
+        ? s.favicon.trim()
+        : './assets/favicon.png';
 
     s.seo = s.seo && typeof s.seo === 'object' ? s.seo : {};
     [
@@ -1090,6 +1094,9 @@
 
   function getReferencedPendingAssets() {
     const referenced = new Set();
+    if (state.site && state.site.favicon) {
+      referenced.add(String(state.site.favicon).trim());
+    }
     state.projects.forEach((p) => {
       if (p.cover) referenced.add(p.cover.trim());
       (p.hoverSlides || []).forEach((s) => {
@@ -1584,6 +1591,7 @@
 
     const sections = [
       { id: 'home', label: 'Hero & Home' },
+      { id: 'favicon', label: 'Favicon / Icona Browser' },
       { id: 'about', label: 'About / Chi sono' },
       { id: 'contacts', label: 'Contatti & Footer' },
       { id: 'taxonomy', label: 'Categorie, Servizi & Filtri' },
@@ -1624,6 +1632,9 @@
     switch (state.activeSiteSection) {
       case 'home':
         renderSiteHomeSection(body, s);
+        break;
+      case 'favicon':
+        renderSiteFaviconSection(body, s);
         break;
       case 'about':
         renderSiteAboutSection(body, s);
@@ -1676,6 +1687,244 @@
         createBiField({ label: 'Etichetta Service', obj: s.home.serviceLabel }),
       ])
     );
+  }
+
+  function convertImageToFaviconPng(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type || !file.type.startsWith('image/')) {
+        reject(new Error('Seleziona un file immagine valido (.png, .jpg, .webp).'));
+        return;
+      }
+
+      const sourceUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const origW = img.naturalWidth || img.width;
+          const origH = img.naturalHeight || img.height;
+          if (!origW || !origH) {
+            URL.revokeObjectURL(sourceUrl);
+            reject(new Error('Impossibile leggere le dimensioni dell’immagine.'));
+            return;
+          }
+
+          const size = 192;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, size, size);
+
+          const scale = Math.min(size / origW, size / origH);
+          const drawW = Math.round(origW * scale);
+          const drawH = Math.round(origH * scale);
+          const offsetX = Math.round((size - drawW) / 2);
+          const offsetY = Math.round((size - drawH) / 2);
+          ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+          canvas.toBlob(async (blob) => {
+            URL.revokeObjectURL(sourceUrl);
+            if (!blob) {
+              reject(new Error('Conversione PNG 192×192 non riuscita.'));
+              return;
+            }
+            const arrayBuf = await blob.arrayBuffer();
+            const base64 = uint8ToBase64(new Uint8Array(arrayBuf));
+            const objectUrl = URL.createObjectURL(blob);
+            const sizeKB = Math.max(1, Math.round(blob.size / 1024));
+            const originalSizeKB = Math.max(1, Math.round(file.size / 1024));
+
+            resolve({
+              blob,
+              base64,
+              objectUrl,
+              sizeKB,
+              originalSizeKB,
+              width: size,
+              height: size,
+            });
+          }, 'image/png');
+        } catch (err) {
+          URL.revokeObjectURL(sourceUrl);
+          reject(err);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(sourceUrl);
+        reject(new Error('Errore durante il caricamento dell’immagine.'));
+      };
+      img.src = sourceUrl;
+    });
+  }
+
+  function renderSiteFaviconSection(container, s) {
+    const FAVICON_JSON_PATH = './assets/favicon.png';
+    const FAVICON_REPO_PATH = 'assets/favicon.png';
+
+    const previewsWrap = el('div', { className: 'favicon-previews' });
+    const statusRow = el('div', { className: 'uploader__meta' });
+
+    const pathInput = el('input', {
+      type: 'text',
+      className: 'input input--sm mono',
+      value: s.favicon || FAVICON_JSON_PATH,
+      placeholder: FAVICON_JSON_PATH,
+    });
+
+    const fileInput = el('input', {
+      type: 'file',
+      accept: '.png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp',
+      hidden: true,
+    });
+
+    function refreshFaviconUi() {
+      const val = (s.favicon || '').trim();
+      previewsWrap.innerHTML = '';
+      statusRow.innerHTML = '';
+
+      const displayUrl = val ? resolveAssetUrlForDisplay(val) : '';
+
+      [32, 64].forEach((px) => {
+        const frame = el('div', {
+          className: `favicon-preview-frame favicon-preview-frame--${px}`,
+        });
+        if (displayUrl) {
+          const img = el('img', {
+            src: displayUrl,
+            alt: `Anteprima favicon ${px}x${px}`,
+          });
+          img.addEventListener('error', () => {
+            frame.innerHTML = '';
+            frame.appendChild(el('span', { className: 'muted', style: 'font-size:10px;', text: '—' }));
+          });
+          frame.appendChild(img);
+        } else {
+          frame.appendChild(el('span', { className: 'muted', style: 'font-size:10px;', text: '—' }));
+        }
+
+        previewsWrap.appendChild(
+          el('div', { className: 'favicon-preview-item' }, [
+            frame,
+            el('span', { className: 'field__hint mono', text: `${px}×${px} px` }),
+          ])
+        );
+      });
+
+      const pending =
+        state.pendingAssets.get(val) || state.pendingAssets.get(FAVICON_JSON_PATH);
+      if (pending) {
+        statusRow.appendChild(
+          el('span', {
+            className: 'badge badge--blue',
+            text: `PNG 192×192 pronto: ${pending.sizeKB} KB (da ${pending.originalSizeKB} KB) · verrà caricato in ${FAVICON_REPO_PATH}`,
+          })
+        );
+      } else if (val) {
+        statusRow.appendChild(
+          el('span', {
+            className: 'badge badge--neutral',
+            text: `Icona attuale: ${val}`,
+          })
+        );
+      } else {
+        statusRow.appendChild(
+          el('span', { className: 'muted', text: 'Nessuna favicon impostata.' })
+        );
+      }
+    }
+
+    async function handleFaviconFile(files) {
+      const file = files && files[0];
+      if (!file) return;
+      try {
+        statusRow.innerHTML = '';
+        statusRow.appendChild(
+          el('span', { className: 'badge badge--amber', text: 'Conversione 192×192 PNG in corso...' })
+        );
+        const converted = await convertImageToFaviconPng(file);
+        const prev = state.pendingAssets.get(FAVICON_JSON_PATH);
+        if (prev && prev.objectUrl) {
+          URL.revokeObjectURL(prev.objectUrl);
+        }
+        state.pendingAssets.set(FAVICON_JSON_PATH, {
+          jsonPath: FAVICON_JSON_PATH,
+          repoPath: FAVICON_REPO_PATH,
+          ...converted,
+        });
+        s.favicon = FAVICON_JSON_PATH;
+        pathInput.value = FAVICON_JSON_PATH;
+        markDirty(true);
+        refreshFaviconUi();
+        showToast(`Favicon 192×192 PNG pronta (${converted.sizeKB} KB).`, 'success');
+      } catch (err) {
+        refreshFaviconUi();
+        showToast(err.message || 'Errore durante la conversione favicon.', 'error');
+      }
+    }
+
+    pathInput.addEventListener('input', () => {
+      s.favicon = pathInput.value.trim();
+      markDirty(true);
+      refreshFaviconUi();
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files && fileInput.files.length) {
+        handleFaviconFile(fileInput.files);
+        fileInput.value = '';
+      }
+    });
+
+    const dropZone = el('div', { className: 'uploader' }, [
+      fileInput,
+      el('div', { className: 'btn-group' }, [
+        el('button', {
+          type: 'button',
+          className: 'btn btn--primary btn--sm',
+          text: 'Carica Immagine (.png, .jpg, .webp)',
+          onClick: () => fileInput.click(),
+        }),
+      ]),
+      el('div', { className: 'field' }, [
+        el('label', { className: 'field__label', text: 'Percorso salvato in site.json' }),
+        pathInput,
+      ]),
+      statusRow,
+    ]);
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('is-dragover');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('is-dragover');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('is-dragover');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        handleFaviconFile(e.dataTransfer.files);
+      }
+    });
+
+    container.appendChild(
+      el('div', { className: 'card stack' }, [
+        el('div', { className: 'card__header' }, [
+          el('h3', { className: 'card__title', text: 'Favicon / Icona Browser' }),
+        ]),
+        el('p', {
+          className: 'muted',
+          text: 'Carica un’immagine (.png, .jpg, .webp): verrà convertita automaticamente nel browser in un quadrato 192×192 px in formato .png e caricata in assets/favicon.png al salvataggio su GitHub.',
+        }),
+        el('div', { className: 'field' }, [
+          el('span', { className: 'field__label', text: 'Anteprima dimensioni reali' }),
+          previewsWrap,
+        ]),
+        dropZone,
+      ])
+    );
+
+    refreshFaviconUi();
   }
 
   function renderRepeatableListCard({ title, items, createItem, renderItemFields, onRefresh }) {
@@ -3526,7 +3775,7 @@
     );
     els.publishSummary.appendChild(
       el('div', {
-        text: `Verranno caricati: ${pendingAssets.length} nuove immagini WebP, data/site.json e data/projects.json (con recupero SHA aggiornato prima di ogni commit).`,
+        text: `Verranno caricati: ${pendingAssets.length} file media (WebP / Favicon PNG), data/site.json e data/projects.json (con recupero SHA aggiornato prima di ogni commit).`,
       })
     );
 

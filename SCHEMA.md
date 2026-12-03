@@ -42,6 +42,7 @@ La lingua attiva è salvata in `localStorage` (`fb_lang`) e supporta `?lang=it` 
 ## Schema `data/site.json`
 
 - `brandName`: string
+- `favicon`: string (percorso relativo icona browser, es. `"./assets/favicon.png"`)
 - `seo`: titoli e meta description IT/EN per tutte le pagine
 - `nav`: etichette IT/EN (`works`, `about`, `contacts`, `menu`, `close`, aria-label)
 - `categories[]`: `{ "id": "product" | "communication" | "experimental", "label": { "it", "en" } }`

@@ -280,6 +280,15 @@
       logo.textContent = site.brandName;
     }
 
+    const faviconHref = sanitizeMediaUrl(site.favicon);
+    if (faviconHref) {
+      document
+        .querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')
+        .forEach((linkEl) => {
+          linkEl.setAttribute('href', faviconHref);
+        });
+    }
+
     document.querySelectorAll('[data-nav]').forEach((el) => {
       const key = el.dataset.nav;
       if (site.nav && site.nav[key]) {
