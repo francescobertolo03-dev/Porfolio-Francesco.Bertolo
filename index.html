@@ -6,39 +6,37 @@
   <title>Francesco Bertolo — Designer</title>
   <meta name="description" content="Product and communication designer blending an experimental mindset with a practical, material driven approach.">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="./css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body data-page="home">
 
   <!-- Navbar -->
   <nav class="navbar" id="navbar">
-    <a href="index.html" class="logo">Francesco Bertolo</a>
+    <a href="./index.html" class="logo" id="siteLogo">Francesco Bertolo</a>
     <div class="nav-links nav-links--desktop">
-      <a href="works.html" class="nav-link" data-i18n="navWorks">works</a>
-      <a href="about.html" class="nav-link" data-i18n="navAbout">about</a>
-      <a href="contacts.html" class="nav-link" data-i18n="navContacts">contacts</a>
+      <a href="./works.html" class="nav-link" data-nav="works">works</a>
+      <a href="./about.html" class="nav-link" data-nav="about">about</a>
+      <a href="./contacts.html" class="nav-link" data-nav="contacts">contacts</a>
     </div>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">menu</button>
   </nav>
 
   <!-- Mobile Menu Overlay -->
   <div class="mobile-menu" id="mobileMenu">
-    <a href="works.html" class="mobile-menu__link" data-i18n="navWorks">works</a>
-    <a href="about.html" class="mobile-menu__link" data-i18n="navAbout">about</a>
-    <a href="contacts.html" class="mobile-menu__link" data-i18n="navContacts">contacts</a>
+    <a href="./works.html" class="mobile-menu__link" data-nav="works">works</a>
+    <a href="./about.html" class="mobile-menu__link" data-nav="about">about</a>
+    <a href="./contacts.html" class="mobile-menu__link" data-nav="contacts">contacts</a>
   </div>
 
   <main>
     <!-- Hero Section -->
     <section class="hero" id="hero">
-      <h1 class="hero__statement" data-anim="fade-up">
-        <a href="works.html?filter=product-design,3d,prototyping,exhibit-design" class="hero__word hero__word--underline">Product</a> and <a href="works.html?filter=graphic-design,brand-identity,adv,editorial,poster,digital" class="hero__word hero__word--underline">communication</a> designer blending <span class="hero__nowrap">an <a href="works.html?filter=experimental" class="hero__word hero__word--underline">experimental</a></span> mindset with a practical, material driven approach.
-      </h1>
+      <h1 class="hero__statement" id="heroStatement" data-anim="fade-up"></h1>
       <div class="hero__cta" data-anim="fade-up" data-delay="250">
-        <a href="#projects" class="hero__cta-link" data-i18n="heroCta">
+        <a href="#projects" class="hero__cta-link" id="heroCta">
           Selected Works<br><span class="arrow arrow--down">↓</span>
         </a>
       </div>
@@ -46,118 +44,20 @@
 
     <!-- Projects Section -->
     <section class="projects" id="projects">
-      <!-- Project 1 -->
-      <article class="project" data-anim="fade-up">
-        <div class="project__header">
-          <h2 class="project__title">Multi [3][5]</h2>
-          <div class="project__meta">
-            <span class="project__meta-item"><span class="project__meta-label">Client:</span> <em>Ambienti Sonori</em></span>
-            <span class="project__meta-item"><span class="project__meta-label">Service:</span> <em>Product Design</em></span>
-          </div>
-        </div>
-        <a href="project.html?project=multi-3-5" class="project__image-link">
-          <div class="project__image" data-hover="true">
-            <div class="project__image-placeholder">1</div>
-          </div>
-        </a>
-      </article>
-
-      <!-- Project 2 -->
-      <article class="project" data-anim="fade-up">
-        <div class="project__header">
-          <h2 class="project__title">Sottosuola [Research]</h2>
-          <div class="project__meta">
-            <span class="project__meta-item"><span class="project__meta-label">Client:</span> <em>Personal Research</em></span>
-            <span class="project__meta-item"><span class="project__meta-label">Service:</span> <em>Brand Identity</em></span>
-          </div>
-        </div>
-        <a href="project.html?project=sottosuola" class="project__image-link">
-          <div class="project__image" data-hover="true">
-            <div class="project__image-placeholder">2</div>
-          </div>
-        </a>
-      </article>
-
-      <!-- Project 3 -->
-      <article class="project" data-anim="fade-up">
-        <div class="project__header">
-          <h2 class="project__title">Ursus — Work experience</h2>
-          <div class="project__meta">
-            <span class="project__meta-item"><span class="project__meta-label">Client:</span> <em>Ursus Cycling</em></span>
-            <span class="project__meta-item"><span class="project__meta-label">Service:</span> <em>Graphic Design</em></span>
-          </div>
-        </div>
-        <a href="project.html?project=ursus" class="project__image-link">
-          <div class="project__image" data-hover="true">
-            <div class="project__image-placeholder">3</div>
-          </div>
-        </a>
-      </article>
-
-      <!-- Project 4 -->
-      <article class="project" data-anim="fade-up">
-        <div class="project__header">
-          <h2 class="project__title">Vnc 925 Silver ring</h2>
-          <div class="project__meta">
-            <span class="project__meta-item"><span class="project__meta-label">Client:</span> <em>High Society</em></span>
-            <span class="project__meta-item"><span class="project__meta-label">Service:</span> <em>Product Design</em></span>
-          </div>
-        </div>
-        <a href="project.html?project=vnc-ring" class="project__image-link">
-          <div class="project__image" data-hover="true">
-            <div class="project__image-placeholder">4</div>
-          </div>
-        </a>
-      </article>
-
-      <!-- Project 5 -->
-      <article class="project" data-anim="fade-up">
-        <div class="project__header">
-          <h2 class="project__title">Cubo — Sottosuola</h2>
-          <div class="project__meta">
-            <span class="project__meta-item"><span class="project__meta-label">Client:</span> <em>Sottosuola</em></span>
-            <span class="project__meta-item"><span class="project__meta-label">Service:</span> <em>Exhibit Design</em></span>
-          </div>
-        </div>
-        <a href="project.html?project=cubo" class="project__image-link">
-          <div class="project__image" data-hover="true">
-            <div class="project__image-placeholder">5</div>
-          </div>
-        </a>
-      </article>
-
-      <!-- Project 6 -->
-      <article class="project" data-anim="fade-up">
-        <div class="project__header">
-          <h2 class="project__title">Kodama</h2>
-          <div class="project__meta">
-            <span class="project__meta-item"><span class="project__meta-label">Client:</span> <em>Kodama</em></span>
-            <span class="project__meta-item"><span class="project__meta-label">Service:</span> <em>Brand Identity</em></span>
-          </div>
-        </div>
-        <a href="project.html?project=kodama" class="project__image-link">
-          <div class="project__image" data-hover="true">
-            <div class="project__image-placeholder">6</div>
-          </div>
-        </a>
-      </article>
+      <div id="selectedWorksList"></div>
 
       <!-- More Works CTA -->
       <div class="projects__more" data-anim="fade-up">
-        <a href="works.html" class="projects__more-link" data-i18n="moreWorks"><span class="arrow arrow--right">→</span> More Works <span class="arrow arrow--left">←</span></a>
+        <a href="./works.html" class="projects__more-link" id="moreWorksLink"><span class="arrow arrow--right">→</span> More Works <span class="arrow arrow--left">←</span></a>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
   <footer class="site-footer">
-    <div class="site-footer__inner">
-      <a href="mailto:work.francescobertolo@gmail.com" class="site-footer__link">work.francescobertolo@gmail.com</a>
-      <a href="tel:+393348779118" class="site-footer__link">+39 334 877 9118</a>
-      <a href="https://www.linkedin.com/in/francesco-bertolo-4ba6282b8/" target="_blank" rel="noopener noreferrer" class="site-footer__link">Linkedin</a>
-      <a href="https://www.instagram.com/francesco.bertolo__/" target="_blank" rel="noopener noreferrer" class="site-footer__link">Instagram</a>
-    </div>
+    <div class="site-footer__inner" id="siteFooter"></div>
   </footer>
+
   <!-- Language Selector -->
   <div class="lang-selector" role="group" aria-label="Language selection">
     <button class="lang-btn" data-lang="it" type="button">IT</button>
@@ -165,6 +65,7 @@
     <button class="lang-btn lang-btn--active" data-lang="en" type="button">EN</button>
   </div>
 
-  <script src="js/main.js?v=18"></script>
+  <script src="./js/renderer.js"></script>
+  <script src="./js/main.js"></script>
 </body>
 </html>

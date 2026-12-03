@@ -1,358 +1,267 @@
 {
-  "site": {
-    "brandName": "Francesco Bertolo",
-    "customPages": []
+  "brandName": "Francesco Bertolo",
+  "seo": {
+    "homeTitle": {
+      "it": "Francesco Bertolo — Designer",
+      "en": "Francesco Bertolo — Designer"
+    },
+    "homeDescription": {
+      "it": "Product e communication designer che unisce una mentalità sperimentale a un approccio pratico e materico.",
+      "en": "Product and communication designer blending an experimental mindset with a practical, material driven approach."
+    },
+    "worksTitle": {
+      "it": "Progetti — Francesco Bertolo",
+      "en": "Works — Francesco Bertolo"
+    },
+    "worksDescription": {
+      "it": "Archivio progetti di Francesco Bertolo.",
+      "en": "Selected works by Francesco Bertolo."
+    },
+    "aboutTitle": {
+      "it": "Chi sono — Francesco Bertolo",
+      "en": "About — Francesco Bertolo"
+    },
+    "aboutDescription": {
+      "it": "Sono Francesco Bertolo, product e communication designer con base in Italia.",
+      "en": "I’m Francesco Bertolo, a product and communication designer based in Italy."
+    },
+    "contactsTitle": {
+      "it": "Contatti — Francesco Bertolo",
+      "en": "Contacts — Francesco Bertolo"
+    },
+    "contactsDescription": {
+      "it": "Contatti di Francesco Bertolo.",
+      "en": "Contacts for Francesco Bertolo."
+    },
+    "projectTitleSuffix": {
+      "it": " — Francesco Bertolo",
+      "en": " — Francesco Bertolo"
+    }
   },
+  "nav": {
+    "works": { "it": "progetti", "en": "works" },
+    "about": { "it": "chi sono", "en": "about" },
+    "contacts": { "it": "contatti", "en": "contacts" },
+    "menu": { "it": "menu", "en": "menu" },
+    "close": { "it": "chiudi", "en": "close" },
+    "openMenuAria": { "it": "Apri menu", "en": "Open menu" },
+    "closeMenuAria": { "it": "Chiudi menu", "en": "Close menu" }
+  },
+  "categories": [
+    {
+      "id": "product",
+      "label": { "it": "Product", "en": "Product" }
+    },
+    {
+      "id": "communication",
+      "label": { "it": "Communication", "en": "Communication" }
+    },
+    {
+      "id": "experimental",
+      "label": { "it": "Experimental", "en": "Experimental" }
+    }
+  ],
+  "services": [
+    {
+      "id": "product-design",
+      "label": { "it": "Product Design", "en": "Product Design" }
+    },
+    {
+      "id": "brand-identity",
+      "label": { "it": "Brand Identity", "en": "Brand Identity" }
+    },
+    {
+      "id": "graphic-design",
+      "label": { "it": "Graphic Design", "en": "Graphic Design" }
+    },
+    {
+      "id": "exhibit-design",
+      "label": { "it": "Exhibit Design", "en": "Exhibit Design" }
+    },
+    {
+      "id": "visual-research",
+      "label": { "it": "Visual Research", "en": "Visual Research" }
+    }
+  ],
   "home": {
-    "heroText": "Product and communication designer blending an experimental mindset with a practical, material driven approach.",
-    "heroLinks": [
-      { "word": "Product", "filter": "product-design" },
-      { "word": "communication", "filter": "graphic-design" },
-      { "word": "experimental", "filter": "experimental" }
+    "heroStatement": {
+      "it": "Designer di [prodotto](works.html?cat=product) e [comunicazione](works.html?cat=communication) che unisce una mentalità [sperimentale](works.html?cat=experimental) a un approccio pratico e materico.",
+      "en": "[Product](works.html?cat=product) and [communication](works.html?cat=communication) designer blending an [experimental](works.html?cat=experimental) mindset with a practical, material driven approach."
+    },
+    "heroCta": {
+      "it": "Progetti Selezionati",
+      "en": "Selected Works"
+    },
+    "moreWorks": {
+      "it": "Altri Progetti",
+      "en": "More Works"
+    },
+    "clientLabel": {
+      "it": "Client:",
+      "en": "Client:"
+    },
+    "serviceLabel": {
+      "it": "Service:",
+      "en": "Service:"
+    }
+  },
+  "works": {
+    "allCategories": { "it": "All", "en": "All" },
+    "filters": [
+      { "id": "product-design", "label": { "it": "Product Design", "en": "Product Design" } },
+      { "id": "graphic-design", "label": { "it": "Graphic Design", "en": "Graphic Design" } },
+      { "id": "brand-identity", "label": { "it": "Brand Identity", "en": "Brand Identity" } },
+      { "id": "adv", "label": { "it": "Adv", "en": "Adv" } },
+      { "id": "exhibit-design", "label": { "it": "Exhibit Design", "en": "Exhibit Design" } },
+      { "id": "3d", "label": { "it": "3d", "en": "3d" } },
+      { "id": "digital", "label": { "it": "Digital", "en": "Digital" } },
+      { "id": "prototyping", "label": { "it": "Prototyping", "en": "Prototyping" } },
+      { "id": "editorial", "label": { "it": "Editorial", "en": "Editorial" } },
+      { "id": "poster", "label": { "it": "Poster", "en": "Poster" } },
+      { "id": "experimental", "label": { "it": "Experimental", "en": "Experimental" } },
+      { "id": "case-study", "label": { "it": "Case Study", "en": "Case Study" } },
+      { "id": "freelancer", "label": { "it": "Freelancer", "en": "Freelancer" } },
+      { "id": "work-experience", "label": { "it": "Work Experience", "en": "Work Experience" } }
     ],
-    "featuredProjectIds": [
-      "multi-3-5",
-      "sottosuola",
-      "ursus",
-      "vnc-ring",
-      "cubo",
-      "kodama"
-    ]
+    "allServices": { "it": "Tutti i servizi", "en": "All services" },
+    "searchPlaceholder": { "it": "Cerca per titolo, cliente, anno, tag...", "en": "Search by title, client, year, tags..." },
+    "searchAria": { "it": "Cerca progetti", "en": "Search projects" },
+    "serviceAria": { "it": "Filtra per servizio", "en": "Filter by service" },
+    "resetFilters": { "it": "Reset filtri ✕", "en": "Reset filters ✕" },
+    "countSingular": { "it": "progetto", "en": "project" },
+    "countPlural": { "it": "progetti", "en": "projects" },
+    "emptyState": { "it": "Nessun progetto trovato con i filtri attuali.", "en": "No projects match the current filters." },
+    "workTogether": { "it": "Lavoriamo Insieme", "en": "Work Together" }
+  },
+  "projectDetail": {
+    "clientLabel": { "it": "Client:", "en": "Client:" },
+    "categoryLabel": { "it": "Category:", "en": "Category:" },
+    "roleLabel": { "it": "Role:", "en": "Role:" },
+    "contextLabel": { "it": "Context:", "en": "Context:" },
+    "teamLabel": { "it": "Team:", "en": "Team:" },
+    "yearLabel": { "it": "Year:", "en": "Year:" },
+    "creditsLabel": { "it": "Credits:", "en": "Credits:" },
+    "seeMoreLabel": { "it": "See more:", "en": "See more:" },
+    "prev": { "it": "Prec", "en": "Prev" },
+    "next": { "it": "Succ", "en": "Next" },
+    "notFoundTitle": { "it": "Progetto non trovato", "en": "Project not found" },
+    "notFoundText": { "it": "Il progetto richiesto non è disponibile. Torna all'[archivio progetti](works.html).", "en": "The requested project is not available. Return to the [works archive](works.html)." }
   },
   "about": {
-    "paragraph1": "I’m Francesco Bertolo, a product and communication designer based in Italy. My method is built on testing, prototyping, and working directly with materials.",
-    "paragraph2": "Moving between physical objects and visual systems, I treat every project as a way to express a clear point of view and turn ideas into functional, real-world results.",
+    "paragraph1": {
+      "it": "Sono Francesco Bertolo, designer di [prodotto](works.html?cat=product) e [comunicazione](works.html?cat=communication) con base in Italia. Il mio metodo si fonda su test, [prototipazione](works.html?cat=experimental) e lavoro diretto sui materiali.",
+      "en": "I’m Francesco Bertolo, a [product](works.html?cat=product) and [communication](works.html?cat=communication) designer based in Italy. My method is built on testing, [prototyping](works.html?cat=experimental), and working directly with materials."
+    },
+    "paragraph2": {
+      "it": "Muovendomi tra oggetti fisici e sistemi visivi, affronto ogni progetto come un modo per esprimere un punto di vista chiaro e trasformare le idee in risultati funzionali e concreti.",
+      "en": "Moving between physical objects and visual systems, I treat every project as a way to express a clear point of view and turn ideas into functional, real-world results."
+    },
+    "headings": {
+      "experience": { "it": "Esperienze", "en": "Experience" },
+      "education": { "it": "Formazione", "en": "Education" },
+      "language": { "it": "Lingue", "en": "Language" }
+    },
     "experiences": [
-      { "company": "Ursus", "url": "https://www.ursus.it/", "role": "Graphic Design", "type": "Internship", "year": "2026" },
-      { "company": "Ambienti Sonori", "url": "https://www.instagram.com/ambienti.sonori/", "role": "Product Design", "type": "Freelancer", "year": "2026" },
-      { "company": "Ambienti Sonori", "url": "https://www.instagram.com/ambienti.sonori/", "role": "Product Design", "type": "Freelancer", "year": "2025" },
-      { "company": "Highsociety", "url": "https://www.instagram.com/highsocietyvnc/", "role": "Product Design", "type": "Freelancer", "year": "2025" },
-      { "company": "DC× Cortina Design Weekend", "url": "https://www.dolomiticontemporanee.net/22-maggio-2025-scale-trasformative-del-frammento/", "role": "Exhibit Design", "type": "Workshop", "year": "2025" },
-      { "company": "DC× Cortina Design Weekend", "url": "https://www.dolomiticontemporanee.net/cortina-design-weekend-formazione-1214-luglio-2024/", "role": "Exhibit Design", "type": "Workshop", "year": "2024" }
+      {
+        "company": { "it": "Ursus", "en": "Ursus" },
+        "url": "https://www.ursus.it/",
+        "role": { "it": "Graphic Design", "en": "Graphic Design" },
+        "type": { "it": "Tirocinio", "en": "Internship" },
+        "year": "2026"
+      },
+      {
+        "company": { "it": "Ambienti Sonori", "en": "Ambienti Sonori" },
+        "url": "https://www.instagram.com/ambienti.sonori/",
+        "role": { "it": "Product Design", "en": "Product Design" },
+        "type": { "it": "Freelancer", "en": "Freelancer" },
+        "year": "2026"
+      },
+      {
+        "company": { "it": "Ambienti Sonori", "en": "Ambienti Sonori" },
+        "url": "https://www.instagram.com/ambienti.sonori/",
+        "role": { "it": "Product Design", "en": "Product Design" },
+        "type": { "it": "Freelancer", "en": "Freelancer" },
+        "year": "2025"
+      },
+      {
+        "company": { "it": "Highsociety", "en": "Highsociety" },
+        "url": "https://www.instagram.com/highsocietyvnc/",
+        "role": { "it": "Product Design", "en": "Product Design" },
+        "type": { "it": "Freelancer", "en": "Freelancer" },
+        "year": "2025"
+      },
+      {
+        "company": { "it": "DC× Cortina Design Weekend", "en": "DC× Cortina Design Weekend" },
+        "url": "https://www.dolomiticontemporanee.net/22-maggio-2025-scale-trasformative-del-frammento/",
+        "role": { "it": "Exhibit Design", "en": "Exhibit Design" },
+        "type": { "it": "Workshop", "en": "Workshop" },
+        "year": "2025"
+      },
+      {
+        "company": { "it": "DC× Cortina Design Weekend", "en": "DC× Cortina Design Weekend" },
+        "url": "https://www.dolomiticontemporanee.net/cortina-design-weekend-formazione-1214-luglio-2024/",
+        "role": { "it": "Exhibit Design", "en": "Exhibit Design" },
+        "type": { "it": "Workshop", "en": "Workshop" },
+        "year": "2024"
+      }
     ],
     "education": [
-      { "school": "Scuola Italiana Design (SID) / Padova", "degree": "Bachelor Degree in Product & Communication Design (2022 – 2025)" },
-      { "school": "Liceo Artistico Statale / Treviso", "degree": "High School Diploma in Industrial Design (2017 – 2022)" }
+      {
+        "school": { "it": "Scuola Italiana Design (SID) / Padova", "en": "Scuola Italiana Design (SID) / Padova" },
+        "degree": { "it": "Laurea Triennale in Product & Communication Design (2022 – 2025)", "en": "Bachelor Degree in Product & Communication Design (2022 – 2025)" }
+      },
+      {
+        "school": { "it": "Liceo Artistico Statale / Treviso", "en": "Liceo Artistico Statale / Treviso" },
+        "degree": { "it": "Diploma di Maturità in Industrial Design (2017 – 2022)", "en": "High School Diploma in Industrial Design (2017 – 2022)" }
+      }
     ],
-    "languages": ["Italian", "English"]
+    "languages": [
+      { "it": "Italiano", "en": "Italian" },
+      { "it": "Inglese", "en": "English" }
+    ],
+    "cta": {
+      "it": "Lavoriamo Insieme",
+      "en": "Work Together"
+    }
   },
   "contacts": {
+    "emailLabel": { "it": "Email:", "en": "Email:" },
     "email": "work.francescobertolo@gmail.com",
+    "phoneLabel": { "it": "Tel:", "en": "Tel:" },
     "phone": "+39 334 877 9118",
-    "linkedin": "https://www.linkedin.com/in/francesco-bertolo-4ba6282b8/",
-    "instagram": "https://www.instagram.com/francesco.bertolo__/"
-  },
-  "projects": [
-    {
-      "id": "multi-3-5",
-      "title": "Multi [3][5]",
-      "client": "Ambienti Sonori",
-      "service": "Product Design",
-      "categoryLabel": "Product Design",
-      "categoryDetail": "Freelance",
-      "categories": ["product-design", "prototyping"],
-      "role": "Product design / Brand identity / visual Design / Editorial",
-      "year": "2025",
-      "description1": "Lorem ipsum dolor sit amet consectetur. Nec sollicitudin arcu sit a ipsum ut mi est fames. Feugiat ut ipsum consectetur lacus semper vivamus amet lacinia. Amet cursus viverra lobortis ac tortor lectus arcu. Eget metus.",
-      "description2": "Lorem ipsum dolor sit amet consectetur. Nec sollicitudin arcu sit a ipsum ut mi est fames. Feugiat ut ipsum consectetur lacus semper vivamus amet lacinia. Amet cursus viverra lobortis ac tortor lectus arcu. Eget metus.",
-      "credits": "Product design, Brand identity, Visual Design, Editorial Design",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] },
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] },
-        { "type": "text", "label": "Description:", "text": "Lorem ipsum dolor sit amet consectetur. Ut fusce tortor montes in scelerisque mauris integer non facilisis. Eget dictum natoque etiam mauris urna ornare molestie. Donec pretium odio suspendisse sit lectus eu nisl." },
-        { "type": "duo", "items": [{ "src": "", "kind": "image" }, { "src": "", "kind": "image" }] },
-        { "type": "special", "items": [{ "src": "", "kind": "image" }, { "src": "", "kind": "image" }, { "src": "", "kind": "image" }] },
-        { "type": "trio", "items": [{ "src": "", "kind": "image" }, { "src": "", "kind": "image" }, { "src": "", "kind": "image" }] },
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "sottosuola",
-      "title": "Sottosuola [Research]",
-      "client": "Personal Research",
-      "service": "Brand Identity",
-      "categoryLabel": "Brand identity",
-      "categoryDetail": "Case Study",
-      "categories": ["brand-identity", "case-study"],
-      "role": "Product design / Material research / Brand identity",
-      "year": "2025",
-      "description1": "An experimental research project studying circular construction techniques and bio-based soles for everyday urban footwear.",
-      "description2": "",
-      "credits": "Product design, Material research, Brand identity",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] },
-        { "type": "duo", "items": [{ "src": "", "kind": "image" }, { "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "ursus",
-      "title": "Ursus — Work experience",
-      "client": "Ursus Cycling",
-      "service": "Graphic Design",
-      "categoryLabel": "Graphic Design",
-      "categoryDetail": "Work Experience",
-      "categories": ["graphic-design", "work-experience"],
-      "role": "Graphic Design / Editorial / Art Direction",
-      "year": "2024",
-      "description1": "Art direction, editorial layout, and technical graphic system developed during work experience for precision cycling hardware.",
-      "description2": "",
-      "credits": "Graphic Design, Editorial, Art Direction",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "vnc-ring",
-      "title": "Vnc 925 Silver ring - High Society",
-      "client": "High Society",
-      "service": "Product Design",
-      "categoryLabel": "Product Design",
-      "categoryDetail": "Freelance",
-      "categories": ["product-design", "3d", "freelancer"],
-      "role": "Product Design / 3D Modeling / Prototyping",
-      "year": "2025",
-      "description1": "Lost-wax cast 925 sterling silver ring combining organic surface erosion with architectural geometry.",
-      "description2": "",
-      "credits": "Product Design, 3D Modeling, Prototyping",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "cubo",
-      "title": "Cubo - Sottosuola [Research]",
-      "client": "Sottosuola",
-      "service": "Exhibit Design",
-      "categoryLabel": "Product Design",
-      "categoryDetail": "Exhibit Design",
-      "categories": ["product-design", "exhibit-design"],
-      "role": "Product Design / Exhibit Design",
-      "year": "2025",
-      "description1": "Interlocking raw aluminum and recycled rubber display system designed for pop-up installations.",
-      "description2": "",
-      "credits": "Product Design, Exhibit Design",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "vnc-bracelet",
-      "title": "Vnc 925 Silver bracelet - High Society",
-      "client": "High Society",
-      "service": "Product Design",
-      "categoryLabel": "Product Design",
-      "categoryDetail": "Freelance",
-      "categories": ["product-design", "3d", "freelancer"],
-      "role": "Product Design / 3D / Prototyping",
-      "year": "2025",
-      "description1": "Custom-engineered clasp and modular silver links crafted for balanced weight and daily wear.",
-      "description2": "",
-      "credits": "Product Design, 3D, Prototyping",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "flintstones",
-      "title": "Flintstones",
-      "client": "Personal Project",
-      "service": "Experimental",
-      "categoryLabel": "Experimental",
-      "categoryDetail": "Experimental",
-      "categories": ["experimental", "digital"],
-      "role": "Digital / Experimental / Graphic Design",
-      "year": "2024",
-      "description1": "Generative motion study translating stone-carved proportions into responsive web graphics.",
-      "description2": "",
-      "credits": "Digital, Experimental, Graphic Design",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "la-voce-del-sid",
-      "title": "La voce del Sid",
-      "client": "Sid Studio",
-      "service": "Adv",
-      "categoryLabel": "Adv",
-      "categoryDetail": "Adv",
-      "categories": ["adv", "poster"],
-      "role": "Adv / Poster / Brand Identity",
-      "year": "2024",
-      "description1": "Visual identity and print poster series built around bold typographic contrast and rhythm.",
-      "description2": "",
-      "credits": "Adv, Poster, Brand Identity",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "kodama",
-      "title": "Kodama",
-      "client": "Kodama",
-      "service": "Brand Identity",
-      "categoryLabel": "Brand identity",
-      "categoryDetail": "Brand Identity",
-      "categories": ["brand-identity"],
-      "role": "Brand Identity / Editorial / Packaging",
-      "year": "2025",
-      "description1": "Minimalist identity system pairing tactile paper stocks with restrained typographic hierarchy.",
-      "description2": "",
-      "credits": "Brand Identity, Editorial, Packaging",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "texture-research",
-      "title": "Texture Research",
-      "client": "Personal Research",
-      "service": "Experimental",
-      "categoryLabel": "Experimental",
-      "categoryDetail": "Experimental",
-      "categories": ["experimental"],
-      "role": "Material Research / Experimental",
-      "year": "2025",
-      "description1": "Exploration of raw minerals, casting textures, and surface treatments for industrial applications.",
-      "description2": "",
-      "credits": "Material Research, Experimental",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "area-ecotonale",
-      "title": "Area Ecotonale",
-      "client": "DC× Cortina Design Weekend",
-      "service": "Exhibit Design",
-      "categoryLabel": "Exhibit Design",
-      "categoryDetail": "Exhibit Design",
-      "categories": ["exhibit-design"],
-      "role": "Exhibit Design / Spatial Architecture",
-      "year": "2025",
-      "description1": "Site-specific exhibition structure investigating ecological transitions between alpine materials.",
-      "description2": "",
-      "credits": "Exhibit Design, Spatial Architecture",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "cx-01",
-      "title": "CX-01",
-      "client": "Personal Project",
-      "service": "Product Design",
-      "categoryLabel": "Product Design",
-      "categoryDetail": "Product Design",
-      "categories": ["product-design"],
-      "role": "Product Design / Prototyping",
-      "year": "2025",
-      "description1": "Precision-milled aluminum housing and ergonomic interface engineered for studio environments.",
-      "description2": "",
-      "credits": "Product Design, Prototyping",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "816-custom",
-      "title": "816 custom - Ambienti Sonori",
-      "client": "Ambienti Sonori",
-      "service": "Product Design",
-      "categoryLabel": "Product Design",
-      "categoryDetail": "Product Design",
-      "categories": ["product-design"],
-      "role": "Product Design / Acoustic Engineering",
-      "year": "2026",
-      "description1": "Bespoke acoustic enclosure balancing warm timber resonance with modular metal hardware.",
-      "description2": "",
-      "credits": "Product Design, Acoustic Engineering",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "anatomia-del-peccato",
-      "title": "Anatomia Del Peccato",
-      "client": "Editorial Campaign",
-      "service": "Adv",
-      "categoryLabel": "Adv",
-      "categoryDetail": "Adv",
-      "categories": ["adv"],
-      "role": "Adv / Art Direction / Graphic Design",
-      "year": "2024",
-      "description1": "Editorial advertising series built around dramatic chiaroscuro photography and stark typography.",
-      "description2": "",
-      "credits": "Adv, Art Direction, Graphic Design",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "traforo-belts",
-      "title": "Traforo Belts - High Society",
-      "client": "High Society",
-      "service": "Product Design",
-      "categoryLabel": "Product Design",
-      "categoryDetail": "Product Design",
-      "categories": ["product-design"],
-      "role": "Product Design / Hardware Design",
-      "year": "2025",
-      "description1": "Custom-cast metal hardware paired with precision-punched vegetable-tanned leather.",
-      "description2": "",
-      "credits": "Product Design, Hardware Design",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
-    },
-    {
-      "id": "interferenza",
-      "title": "Interferenza",
-      "client": "DC× Cortina Design Weekend",
-      "service": "Exhibit Design",
-      "categoryLabel": "Exhibit Design",
-      "categoryDetail": "Exhibit Design",
-      "categories": ["exhibit-design"],
-      "role": "Exhibit Design / Spatial Design",
-      "year": "2024",
-      "description1": "Architectural installation exploring perception, acoustic reflections, and visitor movement.",
-      "description2": "",
-      "credits": "Exhibit Design, Spatial Design",
-      "coverMedia": "",
-      "hoverSlides": [],
-      "blocks": [
-        { "type": "full", "items": [{ "src": "", "kind": "image" }] }
-      ]
+    "socials": [
+      {
+        "label": { "it": "Linkedin", "en": "Linkedin" },
+        "url": "https://www.linkedin.com/in/francesco-bertolo-4ba6282b8/"
+      },
+      {
+        "label": { "it": "Instagram", "en": "Instagram" },
+        "url": "https://www.instagram.com/francesco.bertolo__/"
+      }
+    ],
+    "credit": {
+      "it": "(Sito realizzato da me usando Figma e strumenti AI.)",
+      "en": "(Website made by me using Figma and AI tools.)"
     }
-  ]
+  },
+  "footer": {
+    "links": [
+      {
+        "label": { "it": "work.francescobertolo@gmail.com", "en": "work.francescobertolo@gmail.com" },
+        "url": "mailto:work.francescobertolo@gmail.com"
+      },
+      {
+        "label": { "it": "+39 334 877 9118", "en": "+39 334 877 9118" },
+        "url": "tel:+393348779118"
+      },
+      {
+        "label": { "it": "Linkedin", "en": "Linkedin" },
+        "url": "https://www.linkedin.com/in/francesco-bertolo-4ba6282b8/"
+      },
+      {
+        "label": { "it": "Instagram", "en": "Instagram" },
+        "url": "https://www.instagram.com/francesco.bertolo__/"
+      }
+    ]
+  }
 }

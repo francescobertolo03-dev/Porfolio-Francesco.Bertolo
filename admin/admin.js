@@ -1,0 +1,4193 @@
+(function () {
+  'use strict';
+
+  const SESSION_STORAGE_KEY = 'fb_portfolio_admin_session_v1';
+  const LOCAL_STORAGE_KEY = 'fb_portfolio_admin_local_v1';
+  const GITHUB_API = 'https://api.github.com';
+  const WEBP_MAX_DIMENSION = 2000;
+  const WEBP_QUALITY = 0.85;
+
+  const BLOCK_TYPES = [
+    { type: 'text', label: 'Testo' },
+    { type: 'image-single', label: 'Immagine Singola' },
+    { type: 'image-grid', label: 'Griglia Immagini' },
+    { type: 'special', label: 'Asimmetrico (3 foto)' },
+    { type: 'split', label: 'Split (Media + Testo)' },
+    { type: 'spacer', label: 'Spaziatore' },
+  ];
+
+  const LAYOUT_WIDTHS = ['wide', 'narrow', 'full-bleed'];
+  const LAYOUT_SPACINGS = ['none', 'small', 'medium', 'large'];
+  const LAYOUT_ALIGNS = ['left', 'center', 'right'];
+  const LAYOUT_ASPECTS = ['auto', '16-9', '4-3', '1-1', '4-5', '7-8', '9-16'];
+  const LAYOUT_RATIOS = ['50-50', '40-60', '60-40', '30-70'];
+
+  const state = {
+    auth: {
+      owner: 'francescobertolo03-dev',
+      repo: 'Prova-portfolio-1',
+      branch: 'main',
+      token: '',
+      remember: false,
+      userLogin: '',
+    },
+    site: null,
+    projects: [],
+    shas: {
+      site: null,
+      projects: null,
+    },
+    activeTab: 'site',
+    activeSiteSection: 'home',
+    selectedProjectIndex: 0,
+    projectFilterQuery: '',
+    projectStatusFilter: 'all',
+    autoSync: {
+      slug: false,
+      id: false,
+    },
+    collapsedBlocks: new Set(),
+    pendingAssets: new Map(), // jsonPath -> { jsonPath, repoPath, blob, base64, objectUrl, sizeKB, originalSizeKB, width, height }
+    isDirty: false,
+    preview: {
+      open: false,
+      device: 'desktop',
+      lang: 'it',
+      page: 'project',
+    },
+    linkEditor: null, // { textarea, onChange, rangeStart, rangeEnd, existingMatch }
+  };
+
+  /* ==========================================================================
+   * DOM REFERENCES
+   * ========================================================================== */
+  const els = {
+    loginView: document.getElementById('loginView'),
+    loginForm: document.getElementById('loginForm'),
+    loginOwner: document.getElementById('loginOwner'),
+    loginRepo: document.getElementById('loginRepo'),
+    loginBranch: document.getElementById('loginBranch'),
+    loginToken: document.getElementById('loginToken'),
+    toggleTokenVisibility: document.getElementById('toggleTokenVisibility'),
+    loginRemember: document.getElementById('loginRemember'),
+    loginStatus: document.getElementById('loginStatus'),
+    loginSubmitBtn: document.getElementById('loginSubmitBtn'),
+
+    appView: document.getElementById('appView'),
+    repoBadge: document.getElementById('repoBadge'),
+    syncBadge: document.getElementById('syncBadge'),
+    projectsCountBadge: document.getElementById('projectsCountBadge'),
+    tabButtons: Array.from(document.querySelectorAll('.tab-btn')),
+    panelSite: document.getElementById('panelSite'),
+    panelProjects: document.getElementById('panelProjects'),
+    panelEditor: document.getElementById('panelEditor'),
+
+    btnPreview: document.getElementById('btnPreview'),
+    btnJsonMenu: document.getElementById('btnJsonMenu'),
+    btnReload: document.getElementById('btnReload'),
+    btnPublish: document.getElementById('btnPublish'),
+    btnLogout: document.getElementById('btnLogout'),
+
+    linkPopover: document.getElementById('linkPopover'),
+    lpClose: document.getElementById('lpClose'),
+    lpText: document.getElementById('lpText'),
+    lpType: document.getElementById('lpType'),
+    lpTargetSelectWrap: document.getElementById('lpTargetSelectWrap'),
+    lpTargetSelect: document.getElementById('lpTargetSelect'),
+    lpCustomWrap: document.getElementById('lpCustomWrap'),
+    lpCustomInput: document.getElementById('lpCustomInput'),
+    lpUrl: document.getElementById('lpUrl'),
+    lpRemove: document.getElementById('lpRemove'),
+    lpCancel: document.getElementById('lpCancel'),
+    lpApply: document.getElementById('lpApply'),
+
+    jsonModal: document.getElementById('jsonModal'),
+    jsonModalClose: document.getElementById('jsonModalClose'),
+    btnExportSite: document.getElementById('btnExportSite'),
+    btnExportProjects: document.getElementById('btnExportProjects'),
+    btnExportBundle: document.getElementById('btnExportBundle'),
+    jsonImportInput: document.getElementById('jsonImportInput'),
+    jsonImportFeedback: document.getElementById('jsonImportFeedback'),
+
+    publishModal: document.getElementById('publishModal'),
+    publishModalClose: document.getElementById('publishModalClose'),
+    publishSummary: document.getElementById('publishSummary'),
+    publishLog: document.getElementById('publishLog'),
+    publishDoneBanner: document.getElementById('publishDoneBanner'),
+    publishCancelBtn: document.getElementById('publishCancelBtn'),
+    publishConfirmBtn: document.getElementById('publishConfirmBtn'),
+
+    previewOverlay: document.getElementById('previewOverlay'),
+    pvPageSelect: document.getElementById('pvPageSelect'),
+    pvProjectSelect: document.getElementById('pvProjectSelect'),
+    pvStage: document.getElementById('pvStage'),
+    pvFrame: document.getElementById('pvFrame'),
+    pvRefreshBtn: document.getElementById('pvRefreshBtn'),
+    pvCloseBtn: document.getElementById('pvCloseBtn'),
+
+    toastContainer: document.getElementById('toastContainer'),
+  };
+
+  /* ==========================================================================
+   * UTILITIES
+   * ========================================================================== */
+  function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function slugify(value) {
+    return String(value || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .replace(/-{2,}/g, '-');
+  }
+
+  function sanitizeFilename(name) {
+    const base = String(name || 'image').replace(/\.[^.]+$/, '');
+    return slugify(base) || 'image';
+  }
+
+  function ensureBi(val, fallback) {
+    if (val && typeof val === 'object' && !Array.isArray(val)) {
+      return {
+        it: typeof val.it === 'string' ? val.it : '',
+        en: typeof val.en === 'string' ? val.en : '',
+      };
+    }
+    if (typeof val === 'string') {
+      return { it: val, en: val };
+    }
+    const def = typeof fallback === 'string' ? fallback : '';
+    return { it: def, en: def };
+  }
+
+  function base64ToUtf8(b64) {
+    const clean = String(b64 || '').replace(/\s+/g, '');
+    const bin = atob(clean);
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    return uint8ToBase64(bytes);
+  }
+
+  function uint8ToBase64(bytes) {
+    let bin = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  function toRepoPath(src) {
+    return String(src || '')
+      .trim()
+      .replace(/^\.\//, '')
+      .replace(/^\/+/, '');
+  }
+
+  function toJsonAssetPath(repoPath) {
+    const clean = toRepoPath(repoPath);
+    return clean ? `./${clean}` : '';
+  }
+
+  function getSiteRootUrl() {
+    let href = window.location.href.split('#')[0].split('?')[0];
+    if (/\/admin$/i.test(href)) {
+      href += '/';
+    }
+    return new URL('../', href).href;
+  }
+
+  function resolveAssetUrlForDisplay(src) {
+    const trimmed = String(src || '').trim();
+    if (!trimmed) return '';
+    if (state.pendingAssets.has(trimmed)) {
+      return state.pendingAssets.get(trimmed).objectUrl;
+    }
+    const normalizedDot = `./${toRepoPath(trimmed)}`;
+    if (state.pendingAssets.has(normalizedDot)) {
+      return state.pendingAssets.get(normalizedDot).objectUrl;
+    }
+    if (/^https?:\/\//i.test(trimmed)) {
+      return trimmed;
+    }
+    const repoPath = toRepoPath(trimmed);
+    return new URL(repoPath, getSiteRootUrl()).href;
+  }
+
+  function showToast(message, type) {
+    const toast = document.createElement('div');
+    toast.className = `toast toast--${type || 'info'}`;
+    toast.textContent = message;
+    els.toastContainer.appendChild(toast);
+    setTimeout(() => {
+      toast.remove();
+    }, 4500);
+  }
+
+  function markDirty(flag) {
+    state.isDirty = flag !== false;
+    updateSyncStatusUI();
+  }
+
+  function updateSyncStatusUI() {
+    if (!els.syncBadge) return;
+    const pendingCount = getReferencedPendingAssets().length;
+    if (state.isDirty || pendingCount > 0) {
+      els.syncBadge.className = 'status-pill status-pill--dirty';
+      els.syncBadge.textContent =
+        pendingCount > 0
+          ? `Modifiche non pubblicate (${pendingCount} img)`
+          : 'Modifiche non pubblicate';
+    } else {
+      els.syncBadge.className = 'status-pill status-pill--clean';
+      els.syncBadge.textContent = 'Sincronizzato';
+    }
+    if (els.projectsCountBadge) {
+      els.projectsCountBadge.textContent = String(state.projects.length);
+    }
+  }
+
+  function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      Object.entries(attrs).forEach(([key, val]) => {
+        if (val === undefined || val === null || val === false) return;
+        if (key === 'className') node.className = val;
+        else if (key === 'text') node.textContent = val;
+        else if (key === 'html') node.innerHTML = val;
+        else if (key === 'value') node.value = val;
+        else if (key === 'checked') node.checked = Boolean(val);
+        else if (key.startsWith('on') && typeof val === 'function') {
+          node.addEventListener(key.slice(2).toLowerCase(), val);
+        } else if (key === 'dataset' && typeof val === 'object') {
+          Object.entries(val).forEach(([dk, dv]) => {
+            node.dataset[dk] = dv;
+          });
+        } else {
+          node.setAttribute(key, val === true ? '' : String(val));
+        }
+      });
+    }
+    if (Array.isArray(children)) {
+      children.forEach((child) => {
+        if (child == null || child === false) return;
+        node.appendChild(typeof child === 'string' ? document.createTextNode(child) : child);
+      });
+    } else if (children != null && children !== false) {
+      node.appendChild(typeof children === 'string' ? document.createTextNode(children) : children);
+    }
+    return node;
+  }
+
+  /* ==========================================================================
+   * DATA NORMALIZATION & DEFAULTS
+   * ========================================================================== */
+  function normalizeSiteData(raw) {
+    const s = raw && typeof raw === 'object' ? deepClone(raw) : {};
+    s.brandName = typeof s.brandName === 'string' ? s.brandName : '';
+
+    s.seo = s.seo && typeof s.seo === 'object' ? s.seo : {};
+    [
+      'homeTitle',
+      'homeDescription',
+      'worksTitle',
+      'worksDescription',
+      'aboutTitle',
+      'aboutDescription',
+      'contactsTitle',
+      'contactsDescription',
+      'projectTitleSuffix',
+    ].forEach((k) => {
+      s.seo[k] = ensureBi(s.seo[k]);
+    });
+
+    s.nav = s.nav && typeof s.nav === 'object' ? s.nav : {};
+    ['works', 'about', 'contacts', 'menu', 'close', 'openMenuAria', 'closeMenuAria'].forEach((k) => {
+      s.nav[k] = ensureBi(s.nav[k]);
+    });
+
+    s.categories = Array.isArray(s.categories)
+      ? s.categories.map((c) => ({
+          id: String((c && c.id) || ''),
+          label: ensureBi(c && c.label),
+        }))
+      : [];
+
+    s.services = Array.isArray(s.services)
+      ? s.services.map((sv) => ({
+          id: String((sv && sv.id) || ''),
+          label: ensureBi(sv && sv.label),
+        }))
+      : [];
+
+    s.home = s.home && typeof s.home === 'object' ? s.home : {};
+    ['heroStatement', 'heroCta', 'moreWorks', 'clientLabel', 'serviceLabel'].forEach((k) => {
+      s.home[k] = ensureBi(s.home[k]);
+    });
+
+    s.works = s.works && typeof s.works === 'object' ? s.works : {};
+    [
+      'allCategories',
+      'allServices',
+      'searchPlaceholder',
+      'searchAria',
+      'serviceAria',
+      'resetFilters',
+      'countSingular',
+      'countPlural',
+      'emptyState',
+      'workTogether',
+    ].forEach((k) => {
+      s.works[k] = ensureBi(s.works[k]);
+    });
+    s.works.filters = Array.isArray(s.works.filters)
+      ? s.works.filters.map((f) => ({
+          id: String((f && f.id) || ''),
+          label: ensureBi(f && f.label),
+        }))
+      : [];
+
+    s.projectDetail = s.projectDetail && typeof s.projectDetail === 'object' ? s.projectDetail : {};
+    [
+      'clientLabel',
+      'categoryLabel',
+      'roleLabel',
+      'contextLabel',
+      'teamLabel',
+      'yearLabel',
+      'creditsLabel',
+      'seeMoreLabel',
+      'prev',
+      'next',
+      'notFoundTitle',
+      'notFoundText',
+    ].forEach((k) => {
+      s.projectDetail[k] = ensureBi(s.projectDetail[k]);
+    });
+
+    s.about = s.about && typeof s.about === 'object' ? s.about : {};
+    s.about.paragraph1 = ensureBi(s.about.paragraph1);
+    s.about.paragraph2 = ensureBi(s.about.paragraph2);
+    s.about.cta = ensureBi(s.about.cta);
+    s.about.headings = s.about.headings && typeof s.about.headings === 'object' ? s.about.headings : {};
+    ['experience', 'education', 'language'].forEach((k) => {
+      s.about.headings[k] = ensureBi(s.about.headings[k]);
+    });
+    s.about.experiences = Array.isArray(s.about.experiences)
+      ? s.about.experiences.map((ex) => ({
+          company: ensureBi(ex && ex.company),
+          url: String((ex && ex.url) || ''),
+          role: ensureBi(ex && ex.role),
+          type: ensureBi(ex && ex.type),
+          year: String((ex && ex.year) || ''),
+        }))
+      : [];
+    s.about.education = Array.isArray(s.about.education)
+      ? s.about.education.map((ed) => ({
+          school: ensureBi(ed && ed.school),
+          degree: ensureBi(ed && ed.degree),
+        }))
+      : [];
+    s.about.languages = Array.isArray(s.about.languages)
+      ? s.about.languages.map((lang) => ensureBi(lang))
+      : [];
+
+    s.contacts = s.contacts && typeof s.contacts === 'object' ? s.contacts : {};
+    s.contacts.emailLabel = ensureBi(s.contacts.emailLabel);
+    s.contacts.email = String(s.contacts.email || '');
+    s.contacts.phoneLabel = ensureBi(s.contacts.phoneLabel);
+    s.contacts.phone = String(s.contacts.phone || '');
+    s.contacts.credit = ensureBi(s.contacts.credit);
+    s.contacts.socials = Array.isArray(s.contacts.socials)
+      ? s.contacts.socials.map((sc) => ({
+          label: ensureBi(sc && sc.label),
+          url: String((sc && sc.url) || ''),
+        }))
+      : [];
+
+    s.footer = s.footer && typeof s.footer === 'object' ? s.footer : {};
+    s.footer.links = Array.isArray(s.footer.links)
+      ? s.footer.links.map((lk) => ({
+          label: ensureBi(lk && lk.label),
+          url: String((lk && lk.url) || ''),
+        }))
+      : [];
+
+    return s;
+  }
+
+  function createEmptyBlock(type) {
+    switch (type) {
+      case 'text':
+        return {
+          type: 'text',
+          label: { it: '', en: '' },
+          text: { it: '', en: '' },
+          layout: { width: 'wide', spacing: 'medium', textAlign: 'left' },
+        };
+      case 'image-single':
+        return {
+          type: 'image-single',
+          src: '',
+          alt: { it: '', en: '' },
+          caption: { it: '', en: '' },
+          layout: { width: 'wide', spacing: 'medium', aspectRatio: 'auto' },
+        };
+      case 'image-grid':
+        return {
+          type: 'image-grid',
+          columns: 2,
+          items: [
+            { src: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } },
+            { src: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } },
+          ],
+          layout: { width: 'wide', spacing: 'medium', aspectRatio: 'auto' },
+        };
+      case 'special':
+      case 'image-asymmetric':
+        return {
+          type: 'special',
+          items: [
+            { src: '', alt: { it: '', en: '' } },
+            { src: '', alt: { it: '', en: '' } },
+            { src: '', alt: { it: '', en: '' } },
+          ],
+          layout: { width: 'wide', spacing: 'medium' },
+        };
+      case 'split':
+        return {
+          type: 'split',
+          src: '',
+          alt: { it: '', en: '' },
+          caption: { it: '', en: '' },
+          label: { it: '', en: '' },
+          text: { it: '', en: '' },
+          layout: {
+            width: 'wide',
+            ratio: '50-50',
+            reverse: false,
+            spacing: 'medium',
+            textAlign: 'left',
+            aspectRatio: 'auto',
+          },
+        };
+      case 'spacer':
+        return {
+          type: 'spacer',
+          layout: { spacing: 'medium' },
+        };
+      default:
+        return createEmptyBlock('text');
+    }
+  }
+
+  function normalizeBlock(raw) {
+    if (!raw || typeof raw !== 'object') return createEmptyBlock('text');
+    const type = raw.type === 'image-asymmetric' ? 'special' : raw.type;
+    const layout = raw.layout && typeof raw.layout === 'object' ? raw.layout : {};
+
+    switch (type) {
+      case 'text':
+        return {
+          type: 'text',
+          label: ensureBi(raw.label),
+          text: ensureBi(raw.text),
+          layout: {
+            width: LAYOUT_WIDTHS.includes(layout.width) ? layout.width : 'wide',
+            spacing: LAYOUT_SPACINGS.includes(layout.spacing) ? layout.spacing : 'medium',
+            textAlign: LAYOUT_ALIGNS.includes(layout.textAlign) ? layout.textAlign : 'left',
+          },
+        };
+      case 'image-single':
+        return {
+          type: 'image-single',
+          src: String(raw.src || ''),
+          alt: ensureBi(raw.alt),
+          caption: ensureBi(raw.caption),
+          layout: {
+            width: LAYOUT_WIDTHS.includes(layout.width) ? layout.width : 'wide',
+            spacing: LAYOUT_SPACINGS.includes(layout.spacing) ? layout.spacing : 'medium',
+            aspectRatio: LAYOUT_ASPECTS.includes(layout.aspectRatio) ? layout.aspectRatio : 'auto',
+          },
+        };
+      case 'image-grid': {
+        const colsRaw = parseInt(raw.columns, 10);
+        const columns = colsRaw >= 2 && colsRaw <= 4 ? colsRaw : 2;
+        const items = Array.isArray(raw.items)
+          ? raw.items.map((it) => ({
+              src: String((it && it.src) || ''),
+              alt: ensureBi(it && it.alt),
+              caption: ensureBi(it && it.caption),
+            }))
+          : [];
+        return {
+          type: 'image-grid',
+          columns,
+          items: items.length
+            ? items
+            : [
+                { src: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } },
+                { src: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } },
+              ],
+          layout: {
+            width: LAYOUT_WIDTHS.includes(layout.width) ? layout.width : 'wide',
+            spacing: LAYOUT_SPACINGS.includes(layout.spacing) ? layout.spacing : 'medium',
+            aspectRatio: LAYOUT_ASPECTS.includes(layout.aspectRatio) ? layout.aspectRatio : 'auto',
+          },
+        };
+      }
+      case 'special': {
+        const srcItems = Array.isArray(raw.items) ? raw.items : [];
+        const items = [0, 1, 2].map((i) => {
+          const it = srcItems[i] || {};
+          return {
+            src: String(it.src || ''),
+            alt: ensureBi(it.alt),
+          };
+        });
+        return {
+          type: raw.type === 'image-asymmetric' ? 'image-asymmetric' : 'special',
+          items,
+          layout: {
+            width: LAYOUT_WIDTHS.includes(layout.width) ? layout.width : 'wide',
+            spacing: LAYOUT_SPACINGS.includes(layout.spacing) ? layout.spacing : 'medium',
+          },
+        };
+      }
+      case 'split':
+        return {
+          type: 'split',
+          src: String(raw.src || ''),
+          alt: ensureBi(raw.alt),
+          caption: ensureBi(raw.caption),
+          label: ensureBi(raw.label),
+          text: ensureBi(raw.text),
+          layout: {
+            width: LAYOUT_WIDTHS.includes(layout.width) ? layout.width : 'wide',
+            ratio: LAYOUT_RATIOS.includes(layout.ratio) ? layout.ratio : '50-50',
+            reverse: Boolean(layout.reverse),
+            spacing: LAYOUT_SPACINGS.includes(layout.spacing) ? layout.spacing : 'medium',
+            textAlign: LAYOUT_ALIGNS.includes(layout.textAlign) ? layout.textAlign : 'left',
+            aspectRatio: LAYOUT_ASPECTS.includes(layout.aspectRatio) ? layout.aspectRatio : 'auto',
+          },
+        };
+      case 'spacer':
+        return {
+          type: 'spacer',
+          layout: {
+            spacing: LAYOUT_SPACINGS.includes(layout.spacing) ? layout.spacing : 'medium',
+          },
+        };
+      default:
+        return createEmptyBlock('text');
+    }
+  }
+
+  function normalizeProject(raw, index) {
+    const p = raw && typeof raw === 'object' ? deepClone(raw) : {};
+    const meta = p.meta && typeof p.meta === 'object' ? p.meta : {};
+    return {
+      id: String(p.id || p.slug || `project-${index + 1}`),
+      slug: String(p.slug || p.id || `project-${index + 1}`),
+      status: p.status === 'draft' ? 'draft' : 'published',
+      featured: Boolean(p.featured),
+      order: Number.isFinite(Number(p.order)) ? Number(p.order) : index + 1,
+      title: ensureBi(p.title),
+      subtitle: ensureBi(p.subtitle),
+      client: ensureBi(p.client),
+      year: String(p.year != null ? p.year : new Date().getFullYear()),
+      cover: String(p.cover || ''),
+      hoverSlides: Array.isArray(p.hoverSlides) ? p.hoverSlides.map((s) => String(s || '')) : [],
+      categories: Array.isArray(p.categories) ? p.categories.map((c) => String(c)) : [],
+      service: String(p.service || ''),
+      tags: Array.isArray(p.tags) ? p.tags.map((tg) => ensureBi(tg)) : [],
+      meta: {
+        roleOrCourse: ensureBi(meta.roleOrCourse),
+        context: ensureBi(meta.context),
+        team: ensureBi(meta.team),
+      },
+      credits: ensureBi(p.credits),
+      blocks: Array.isArray(p.blocks) ? p.blocks.map(normalizeBlock) : [],
+    };
+  }
+
+  function createDefaultProject() {
+    const maxOrder = state.projects.reduce((max, p) => Math.max(max, Number(p.order) || 0), 0);
+    const defaultCat = state.site && state.site.categories[0] ? [state.site.categories[0].id] : [];
+    const defaultSvc = state.site && state.site.services[0] ? state.site.services[0].id : 'product-design';
+    const baseSlug = ensureUniqueSlug(`nuovo-progetto-${state.projects.length + 1}`, -1);
+
+    return {
+      id: baseSlug,
+      slug: baseSlug,
+      status: 'published',
+      featured: false,
+      order: maxOrder + 1,
+      title: { it: '', en: '' },
+      subtitle: { it: '', en: '' },
+      client: { it: '', en: '' },
+      year: String(new Date().getFullYear()),
+      cover: '',
+      hoverSlides: [],
+      categories: defaultCat,
+      service: defaultSvc,
+      tags: [],
+      meta: {
+        roleOrCourse: { it: '', en: '' },
+        context: { it: '', en: '' },
+        team: { it: '', en: '' },
+      },
+      credits: { it: '', en: '' },
+      blocks: [],
+    };
+  }
+
+  function ensureUniqueSlug(candidate, ignoreIndex) {
+    const base = slugify(candidate) || 'progetto';
+    let slug = base;
+    let counter = 2;
+    while (state.projects.some((p, idx) => idx !== ignoreIndex && p.slug === slug)) {
+      slug = `${base}-${counter++}`;
+    }
+    return slug;
+  }
+
+  function ensureUniqueId(candidate, ignoreIndex) {
+    const base = slugify(candidate) || 'progetto';
+    let id = base;
+    let counter = 2;
+    while (state.projects.some((p, idx) => idx !== ignoreIndex && p.id === id)) {
+      id = `${base}-${counter++}`;
+    }
+    return id;
+  }
+
+  function sortProjectsByOrder() {
+    const currentProj = state.projects[state.selectedProjectIndex] || null;
+    state.projects.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+    if (currentProj) {
+      const nextIdx = state.projects.indexOf(currentProj);
+      if (nextIdx >= 0) state.selectedProjectIndex = nextIdx;
+    }
+  }
+
+  /* ==========================================================================
+   * GITHUB REST API & AUTHENTICATION
+   * ========================================================================== */
+  function readStoredAuth() {
+    try {
+      const sRaw = sessionStorage.getItem(SESSION_STORAGE_KEY);
+      if (sRaw) {
+        return { ...JSON.parse(sRaw), remember: false };
+      }
+      const lRaw = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (lRaw) {
+        return { ...JSON.parse(lRaw), remember: true };
+      }
+    } catch (_) {
+      // Ignore storage parsing errors
+    }
+    return null;
+  }
+
+  function writeStoredAuth(auth) {
+    clearStoredAuth();
+    const payload = JSON.stringify({
+      owner: auth.owner,
+      repo: auth.repo,
+      branch: auth.branch,
+      token: auth.token,
+    });
+    if (auth.remember) {
+      localStorage.setItem(LOCAL_STORAGE_KEY, payload);
+    } else {
+      sessionStorage.setItem(SESSION_STORAGE_KEY, payload);
+    }
+  }
+
+  function clearStoredAuth() {
+    try {
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      localStorage.removeItem(LOCAL_STORAGE_KEY);
+    } catch (_) {
+      // Ignore storage errors
+    }
+  }
+
+  function encodeRepoPath(path) {
+    return toRepoPath(path)
+      .split('/')
+      .filter(Boolean)
+      .map(encodeURIComponent)
+      .join('/');
+  }
+
+  async function githubRequest(url, options) {
+    const opts = options || {};
+    const headers = Object.assign(
+      {
+        Authorization: `Bearer ${state.auth.token}`,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+      },
+      opts.headers || {}
+    );
+
+    const response = await fetch(url, {
+      method: opts.method || 'GET',
+      headers,
+      body: opts.body,
+      cache: 'no-store',
+    });
+
+    const text = await response.text();
+    let json = null;
+    if (text) {
+      try {
+        json = JSON.parse(text);
+      } catch (_) {
+        json = null;
+      }
+    }
+
+    if (!response.ok) {
+      const apiMsg = json && json.message ? json.message : response.statusText;
+      const err = new Error(formatGithubError(response.status, apiMsg, response.headers));
+      err.status = response.status;
+      err.apiMessage = apiMsg;
+      throw err;
+    }
+
+    return json;
+  }
+
+  function formatGithubError(status, apiMsg, headers) {
+    if (status === 401) {
+      return 'Token GitHub non valido o scaduto (401). Verifica il Personal Access Token.';
+    }
+    if (status === 403) {
+      if (headers && headers.get('x-ratelimit-remaining') === '0') {
+        return 'Limite richieste API GitHub raggiunto (403). Riprova tra qualche minuto.';
+      }
+      return `Accesso negato (403): ${apiMsg || 'verifica che il token abbia permesso Contents: Read & Write.'}`;
+    }
+    if (status === 404) {
+      return 'Repository, branch o file non trovato (404). Controlla Username, Repo e Branch.';
+    }
+    if (status === 409) {
+      return 'Conflitto SHA su GitHub (409). Ricarica o riprova a pubblicare.';
+    }
+    return `Errore GitHub (${status}): ${apiMsg || 'richiesta fallita'}`;
+  }
+
+  async function fetchRepoContent(path) {
+    const { owner, repo, branch } = state.auth;
+    const encoded = encodeRepoPath(path);
+    const url = `${GITHUB_API}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encoded}?ref=${encodeURIComponent(branch)}`;
+    const data = await githubRequest(url);
+
+    let textContent = '';
+    if (data && typeof data.content === 'string' && data.content.length > 0) {
+      textContent = base64ToUtf8(data.content);
+    } else if (data && data.sha) {
+      const blobUrl = `${GITHUB_API}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/blobs/${encodeURIComponent(data.sha)}`;
+      const blobData = await githubRequest(blobUrl);
+      textContent = base64ToUtf8(blobData.content || '');
+    }
+
+    return {
+      sha: data.sha,
+      text: textContent,
+    };
+  }
+
+  async function fetchOptionalFileSha(path) {
+    const { owner, repo, branch } = state.auth;
+    const encoded = encodeRepoPath(path);
+    const url = `${GITHUB_API}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encoded}?ref=${encodeURIComponent(branch)}`;
+    try {
+      const data = await githubRequest(url);
+      return data && data.sha ? data.sha : null;
+    } catch (err) {
+      if (err && err.status === 404) return null;
+      throw err;
+    }
+  }
+
+  async function putRepoFile(path, base64Content, message, knownSha) {
+    const { owner, repo, branch } = state.auth;
+    const encoded = encodeRepoPath(path);
+    const url = `${GITHUB_API}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encoded}`;
+    const body = {
+      message,
+      content: base64Content,
+      branch,
+    };
+    if (knownSha) {
+      body.sha = knownSha;
+    }
+    return githubRequest(url, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+  }
+
+  async function verifyAndLoadFromGithub(creds) {
+    state.auth.owner = creds.owner.trim();
+    state.auth.repo = creds.repo.trim();
+    state.auth.branch = creds.branch.trim();
+    state.auth.token = creds.token.trim();
+    state.auth.remember = Boolean(creds.remember);
+
+    // 1. Verify token via /user
+    const user = await githubRequest(`${GITHUB_API}/user`);
+    state.auth.userLogin = user && user.login ? user.login : state.auth.owner;
+
+    // 2. Verify repository & push permissions
+    const repoInfo = await githubRequest(
+      `${GITHUB_API}/repos/${encodeURIComponent(state.auth.owner)}/${encodeURIComponent(state.auth.repo)}`
+    );
+    if (repoInfo && repoInfo.permissions && repoInfo.permissions.push === false) {
+      throw new Error('Questo token ha solo accesso in lettura: serve permesso di scrittura (Contents: Read and write).');
+    }
+
+    // 3. Verify branch exists
+    await githubRequest(
+      `${GITHUB_API}/repos/${encodeURIComponent(state.auth.owner)}/${encodeURIComponent(state.auth.repo)}/branches/${encodeURIComponent(state.auth.branch)}`
+    );
+
+    // 4. Load site.json and projects.json
+    const [siteFile, projectsFile] = await Promise.all([
+      fetchRepoContent('data/site.json'),
+      fetchRepoContent('data/projects.json'),
+    ]);
+
+    state.shas.site = siteFile.sha;
+    state.shas.projects = projectsFile.sha;
+
+    const parsedSite = JSON.parse(siteFile.text);
+    const parsedProjects = JSON.parse(projectsFile.text);
+
+    state.site = normalizeSiteData(parsedSite);
+    state.projects = Array.isArray(parsedProjects)
+      ? parsedProjects.map((p, idx) => normalizeProject(p, idx))
+      : [];
+    sortProjectsByOrder();
+    state.selectedProjectIndex = 0;
+    state.autoSync = { slug: false, id: false };
+    clearPendingAssets();
+    markDirty(false);
+  }
+
+  function showLoginError(msg) {
+    if (!msg) {
+      els.loginStatus.hidden = true;
+      els.loginStatus.textContent = '';
+      return;
+    }
+    els.loginStatus.textContent = msg;
+    els.loginStatus.hidden = false;
+  }
+
+  function openEditorShell() {
+    els.loginView.hidden = true;
+    els.appView.hidden = false;
+    els.repoBadge.textContent = `${state.auth.owner}/${state.auth.repo}@${state.auth.branch}`;
+    updateSyncStatusUI();
+    switchTab(state.activeTab || 'site');
+  }
+
+  function logoutAndClearToken() {
+    if (state.isDirty && !window.confirm('Ci sono modifiche non pubblicate. Vuoi davvero disconnetterti e cancellare il token?')) {
+      return;
+    }
+    clearStoredAuth();
+    clearPendingAssets();
+    state.auth.token = '';
+    state.auth.userLogin = '';
+    state.site = null;
+    state.projects = [];
+    state.shas = { site: null, projects: null };
+    state.isDirty = false;
+    closePreview();
+    closeLinkPopover();
+    els.loginToken.value = '';
+    els.loginRemember.checked = false;
+    showLoginError('');
+    els.appView.hidden = true;
+    els.loginView.hidden = false;
+    showToast('Disconnesso. Token cancellato dal browser.', 'info');
+  }
+
+  /* ==========================================================================
+   * WEBP CLIENT-SIDE COMPRESSION & PENDING ASSETS
+   * ========================================================================== */
+  function clearPendingAssets() {
+    state.pendingAssets.forEach((asset) => {
+      if (asset.objectUrl) {
+        URL.revokeObjectURL(asset.objectUrl);
+      }
+    });
+    state.pendingAssets.clear();
+  }
+
+  function compressImageToWebP(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type || !file.type.startsWith('image/')) {
+        reject(new Error('Seleziona un file immagine valido.'));
+        return;
+      }
+
+      const sourceUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const origW = img.naturalWidth || img.width;
+          const origH = img.naturalHeight || img.height;
+          if (!origW || !origH) {
+            URL.revokeObjectURL(sourceUrl);
+            reject(new Error('Impossibile leggere le dimensioni dell’immagine.'));
+            return;
+          }
+
+          const maxSide = Math.max(origW, origH);
+          const scale = maxSide > WEBP_MAX_DIMENSION ? WEBP_MAX_DIMENSION / maxSide : 1;
+          const targetW = Math.max(1, Math.round(origW * scale));
+          const targetH = Math.max(1, Math.round(origH * scale));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, targetW, targetH);
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+
+          canvas.toBlob(
+            async (blob) => {
+              URL.revokeObjectURL(sourceUrl);
+              if (!blob) {
+                reject(new Error('Compressione WebP non riuscita in questo browser.'));
+                return;
+              }
+              const arrayBuf = await blob.arrayBuffer();
+              const base64 = uint8ToBase64(new Uint8Array(arrayBuf));
+              const objectUrl = URL.createObjectURL(blob);
+              const sizeKB = Math.max(1, Math.round(blob.size / 1024));
+              const originalSizeKB = Math.max(1, Math.round(file.size / 1024));
+
+              resolve({
+                blob,
+                base64,
+                objectUrl,
+                sizeKB,
+                originalSizeKB,
+                width: targetW,
+                height: targetH,
+              });
+            },
+            'image/webp',
+            WEBP_QUALITY
+          );
+        } catch (err) {
+          URL.revokeObjectURL(sourceUrl);
+          reject(err);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(sourceUrl);
+        reject(new Error('Errore durante il caricamento dell’immagine.'));
+      };
+      img.src = sourceUrl;
+    });
+  }
+
+  function buildUniquePendingAssetPath(slug, originalFilename) {
+    const cleanSlug = slugify(slug) || 'project';
+    const baseName = sanitizeFilename(originalFilename);
+    let candidate = `./assets/projects/${cleanSlug}/${baseName}.webp`;
+    let counter = 2;
+    const usedPaths = new Set(state.pendingAssets.keys());
+    state.projects.forEach((p) => {
+      if (p.cover) usedPaths.add(p.cover);
+      (p.hoverSlides || []).forEach((hs) => usedPaths.add(hs));
+      (p.blocks || []).forEach((b) => {
+        if (b.src) usedPaths.add(b.src);
+        if (Array.isArray(b.items)) {
+          b.items.forEach((it) => {
+            if (it && it.src) usedPaths.add(it.src);
+          });
+        }
+      });
+    });
+
+    while (usedPaths.has(candidate)) {
+      candidate = `./assets/projects/${cleanSlug}/${baseName}-${counter++}.webp`;
+    }
+    return candidate;
+  }
+
+  async function processUploadedImageForProject(file, projectSlug) {
+    const compressed = await compressImageToWebP(file);
+    const jsonPath = buildUniquePendingAssetPath(projectSlug, file.name);
+    const repoPath = toRepoPath(jsonPath);
+    state.pendingAssets.set(jsonPath, {
+      jsonPath,
+      repoPath,
+      ...compressed,
+    });
+    return jsonPath;
+  }
+
+  function migrateProjectPendingAssetSlug(project, oldSlug, newSlug) {
+    if (!project || !oldSlug || !newSlug || oldSlug === newSlug) return;
+    const oldPrefix = `./assets/projects/${oldSlug}/`;
+    const newPrefix = `./assets/projects/${newSlug}/`;
+
+    const rewritePath = (src) => {
+      if (typeof src !== 'string' || !src.startsWith(oldPrefix)) return src;
+      const nextSrc = newPrefix + src.slice(oldPrefix.length);
+      if (state.pendingAssets.has(src)) {
+        const entry = state.pendingAssets.get(src);
+        state.pendingAssets.delete(src);
+        entry.jsonPath = nextSrc;
+        entry.repoPath = toRepoPath(nextSrc);
+        state.pendingAssets.set(nextSrc, entry);
+      }
+      return nextSrc;
+    };
+
+    project.cover = rewritePath(project.cover);
+    project.hoverSlides = (project.hoverSlides || []).map(rewritePath);
+    (project.blocks || []).forEach((b) => {
+      if (b.src) b.src = rewritePath(b.src);
+      if (Array.isArray(b.items)) {
+        b.items.forEach((it) => {
+          if (it && it.src) it.src = rewritePath(it.src);
+        });
+      }
+    });
+  }
+
+  function getReferencedPendingAssets() {
+    const referenced = new Set();
+    state.projects.forEach((p) => {
+      if (p.cover) referenced.add(p.cover.trim());
+      (p.hoverSlides || []).forEach((s) => {
+        if (s) referenced.add(String(s).trim());
+      });
+      (p.blocks || []).forEach((b) => {
+        if (b.src) referenced.add(String(b.src).trim());
+        if (Array.isArray(b.items)) {
+          b.items.forEach((it) => {
+            if (it && it.src) referenced.add(String(it.src).trim());
+          });
+        }
+      });
+    });
+
+    const list = [];
+    state.pendingAssets.forEach((asset, jsonPath) => {
+      if (referenced.has(jsonPath)) {
+        list.push(asset);
+      }
+    });
+    return list;
+  }
+
+  /* ==========================================================================
+   * REUSABLE FORM BUILDERS (BILINGUAL, RICH TEXT + LINK, WEBP UPLOADER)
+   * ========================================================================== */
+  function createBiField({ label, obj, multiline, rich, rows, onUpdate }) {
+    const target = obj;
+    let itInput;
+    let enInput;
+
+    const makeInput = (lang) => {
+      const tag = multiline ? 'textarea' : 'input';
+      const classes = multiline ? 'textarea' : 'input';
+      const inputEl = el(tag, {
+        className: classes,
+        ...(multiline ? { rows: rows || 3 } : { type: 'text' }),
+        value: target[lang] || '',
+      });
+      if (!multiline) inputEl.value = target[lang] || '';
+      else inputEl.value = target[lang] || '';
+
+      inputEl.addEventListener('input', () => {
+        target[lang] = inputEl.value;
+        markDirty(true);
+        if (onUpdate) onUpdate(lang, inputEl.value);
+      });
+      return inputEl;
+    };
+
+    itInput = makeInput('it');
+    enInput = makeInput('en');
+
+    const copyItToEnBtn = el('button', {
+      type: 'button',
+      className: 'btn btn--ghost btn--xs',
+      text: 'IT → EN',
+      title: 'Copia testo italiano su inglese',
+      onClick: () => {
+        target.en = itInput.value;
+        enInput.value = target.en;
+        markDirty(true);
+        if (onUpdate) onUpdate('en', target.en);
+        showToast('Copiato IT → EN', 'info');
+      },
+    });
+
+    const copyEnToItBtn = el('button', {
+      type: 'button',
+      className: 'btn btn--ghost btn--xs',
+      text: 'EN → IT',
+      title: 'Copia testo inglese su italiano',
+      onClick: () => {
+        target.it = enInput.value;
+        itInput.value = target.it;
+        markDirty(true);
+        if (onUpdate) onUpdate('it', target.it);
+        showToast('Copiato EN → IT', 'info');
+      },
+    });
+
+    const makeLangCol = (lang, inputEl) => {
+      const barChildren = [el('span', { className: 'lang-tag', text: lang.toUpperCase() })];
+      if (rich) {
+        const linkBtn = el('button', {
+          type: 'button',
+          className: 'btn btn--link-tool btn--xs',
+          text: '🔗 Link',
+          title: 'Inserisci, modifica o rimuovi [parola](url)',
+        });
+        // Prevent textarea blur before reading selection range
+        linkBtn.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+        });
+        linkBtn.addEventListener('click', (e) => {
+          openLinkPopover(e.currentTarget, inputEl, (nextVal) => {
+            target[lang] = nextVal;
+            markDirty(true);
+            if (onUpdate) onUpdate(lang, nextVal);
+          });
+        });
+        barChildren.push(linkBtn);
+      }
+      return el('div', { className: 'lang-box' }, [
+        el('div', { className: 'lang-box__bar' }, barChildren),
+        inputEl,
+      ]);
+    };
+
+    return el('div', { className: 'bi-field' }, [
+      el('div', { className: 'bi-field__head' }, [
+        el('span', { className: 'bi-field__label', text: label }),
+        el('div', { className: 'bi-field__actions' }, [copyItToEnBtn, copyEnToItBtn]),
+      ]),
+      el('div', { className: 'bi-field__cols' }, [
+        makeLangCol('it', itInput),
+        makeLangCol('en', enInput),
+      ]),
+    ]);
+  }
+
+  function createWebpUploader({ label, getSrc, setSrc, getSlug, onClear }) {
+    const currentSrc = getSrc() || '';
+    const wrapper = el('div', { className: 'uploader' });
+    const previewBox = el('div', { className: 'uploader__preview' });
+    const pathInput = el('input', {
+      type: 'text',
+      className: 'input input--sm mono',
+      placeholder: './assets/projects/slug/immagine.webp',
+      value: currentSrc,
+    });
+    const metaRow = el('div', { className: 'uploader__meta' });
+    const fileInput = el('input', {
+      type: 'file',
+      accept: 'image/*',
+      hidden: true,
+    });
+
+    function refreshPreviewAndMeta() {
+      const val = (getSrc() || '').trim();
+      previewBox.innerHTML = '';
+      metaRow.innerHTML = '';
+
+      if (val) {
+        const img = el('img', {
+          src: resolveAssetUrlForDisplay(val),
+          alt: 'Anteprima immagine',
+        });
+        img.addEventListener('error', () => {
+          previewBox.innerHTML = '';
+          previewBox.appendChild(el('span', { text: 'Non trovata' }));
+        });
+        previewBox.appendChild(img);
+      } else {
+        previewBox.appendChild(el('span', { text: 'Nessuna immagine' }));
+      }
+
+      const pending =
+        state.pendingAssets.get(val) || state.pendingAssets.get(`./${toRepoPath(val)}`);
+      if (pending) {
+        metaRow.appendChild(
+          el('span', {
+            className: 'badge badge--blue',
+            text: `WebP pronta: ${pending.sizeKB} KB (${pending.width}×${pending.height}px, da ${pending.originalSizeKB} KB)`,
+          })
+        );
+      } else if (val) {
+        metaRow.appendChild(
+          el('span', { className: 'badge badge--neutral', text: 'Percorso repository' })
+        );
+      } else {
+        metaRow.appendChild(
+          el('span', {
+            className: 'muted',
+            text: 'Trascina un’immagine qui o clicca per comprimere in .webp (max 2000px, q 0.85)',
+          })
+        );
+      }
+    }
+
+    async function handleFiles(files) {
+      const file = files && files[0];
+      if (!file) return;
+      try {
+        metaRow.innerHTML = '';
+        metaRow.appendChild(el('span', { className: 'badge badge--amber', text: 'Compressione WebP in corso...' }));
+        const jsonPath = await processUploadedImageForProject(file, getSlug());
+        setSrc(jsonPath);
+        pathInput.value = jsonPath;
+        markDirty(true);
+        refreshPreviewAndMeta();
+        const asset = state.pendingAssets.get(jsonPath);
+        showToast(`Immagine WebP pronta (${asset.sizeKB} KB)`, 'success');
+      } catch (err) {
+        refreshPreviewAndMeta();
+        showToast(err.message || 'Errore compressione immagine', 'error');
+      }
+    }
+
+    pathInput.addEventListener('input', () => {
+      setSrc(pathInput.value.trim());
+      markDirty(true);
+      refreshPreviewAndMeta();
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files && fileInput.files.length) {
+        handleFiles(fileInput.files);
+        fileInput.value = '';
+      }
+    });
+
+    const uploadBtn = el('button', {
+      type: 'button',
+      className: 'btn btn--secondary btn--xs',
+      text: 'Carica / Sostituisci Immagine',
+      onClick: () => fileInput.click(),
+    });
+
+    const clearBtn = el('button', {
+      type: 'button',
+      className: 'btn btn--ghost btn--xs',
+      text: 'Rimuovi',
+      onClick: () => {
+        setSrc('');
+        pathInput.value = '';
+        markDirty(true);
+        refreshPreviewAndMeta();
+        if (onClear) onClear();
+      },
+    });
+
+    wrapper.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      wrapper.classList.add('is-dragover');
+    });
+    wrapper.addEventListener('dragleave', () => {
+      wrapper.classList.remove('is-dragover');
+    });
+    wrapper.addEventListener('drop', (e) => {
+      e.preventDefault();
+      wrapper.classList.remove('is-dragover');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        handleFiles(e.dataTransfer.files);
+      }
+    });
+
+    const topLabel = label
+      ? el('div', { className: 'field__label', text: label })
+      : null;
+
+    const mainRow = el('div', { className: 'uploader__main' }, [
+      previewBox,
+      el('div', { className: 'uploader__controls' }, [
+        el('div', { className: 'btn-group' }, [uploadBtn, clearBtn]),
+        pathInput,
+        metaRow,
+      ]),
+    ]);
+
+    if (topLabel) wrapper.appendChild(topLabel);
+    wrapper.appendChild(fileInput);
+    wrapper.appendChild(mainRow);
+    refreshPreviewAndMeta();
+
+    return wrapper;
+  }
+
+  /* ==========================================================================
+   * FLOATING LINK POPOVER ([parola](url))
+   * ========================================================================== */
+  function findMarkdownLinkAtSelection(text, start, end) {
+    const regex = /\[([^\]]*)\]\(([^)]*)\)/g;
+    let match;
+    while ((match = regex.exec(text)) !== null) {
+      const mStart = match.index;
+      const mEnd = match.index + match[0].length;
+      if (
+        (start >= mStart && start <= mEnd) ||
+        (end >= mStart && end <= mEnd) ||
+        (start <= mStart && end >= mEnd)
+      ) {
+        return {
+          start: mStart,
+          end: mEnd,
+          label: match[1],
+          url: match[2],
+        };
+      }
+    }
+    return null;
+  }
+
+  function detectWordBounds(text, pos) {
+    const leftSlice = text.slice(0, pos);
+    const rightSlice = text.slice(pos);
+    const leftMatch = leftSlice.match(/[^\s.,;:!?()[\]"'«»]+$/);
+    const rightMatch = rightSlice.match(/^[^\s.,;:!?()[\]"'«»]+/);
+    if (!leftMatch && !rightMatch) return null;
+    const start = leftMatch ? pos - leftMatch[0].length : pos;
+    const end = rightMatch ? pos + rightMatch[0].length : pos;
+    if (end <= start) return null;
+    return { start, end, text: text.slice(start, end) };
+  }
+
+  function populateLinkTargets(type, preselectUrl) {
+    els.lpTargetSelect.innerHTML = '';
+    const isCustom = type === 'custom';
+    els.lpTargetSelectWrap.hidden = isCustom;
+    els.lpCustomWrap.hidden = !isCustom;
+
+    if (type === 'category') {
+      const cats = (state.site && state.site.categories) || [];
+      cats.forEach((cat) => {
+        const val = `works.html?cat=${cat.id}`;
+        const label = `${cat.label.it || cat.label.en || cat.id} (${val})`;
+        els.lpTargetSelect.appendChild(el('option', { value: val, text: label }));
+      });
+    } else if (type === 'service') {
+      const svcs = (state.site && state.site.services) || [];
+      svcs.forEach((svc) => {
+        const val = `works.html?service=${svc.id}`;
+        const label = `${svc.label.it || svc.label.en || svc.id} (${val})`;
+        els.lpTargetSelect.appendChild(el('option', { value: val, text: label }));
+      });
+    } else if (type === 'project') {
+      state.projects.forEach((p) => {
+        const val = `project.html?slug=${p.slug}`;
+        const title = p.title.it || p.title.en || p.slug;
+        els.lpTargetSelect.appendChild(el('option', { value: val, text: `${title} (${p.slug})` }));
+      });
+    } else if (type === 'page') {
+      const pages = [
+        { url: 'index.html', label: 'Home (index.html)' },
+        { url: 'works.html', label: 'Archivio Progetti (works.html)' },
+        { url: 'about.html', label: 'About / Chi sono (about.html)' },
+        { url: 'contacts.html', label: 'Contatti (contacts.html)' },
+      ];
+      pages.forEach((pg) => {
+        els.lpTargetSelect.appendChild(el('option', { value: pg.url, text: pg.label }));
+      });
+    }
+
+    if (preselectUrl) {
+      if (isCustom) {
+        els.lpCustomInput.value = preselectUrl;
+        els.lpUrl.value = preselectUrl;
+      } else {
+        const found = Array.from(els.lpTargetSelect.options).some((opt) => opt.value === preselectUrl);
+        if (found) {
+          els.lpTargetSelect.value = preselectUrl;
+        }
+        els.lpUrl.value = preselectUrl;
+      }
+    } else if (!isCustom && els.lpTargetSelect.options.length > 0) {
+      els.lpUrl.value = els.lpTargetSelect.value;
+    } else if (isCustom) {
+      els.lpCustomInput.value = '';
+      els.lpUrl.value = '';
+    }
+  }
+
+  function inferLinkTypeFromUrl(url) {
+    const u = String(url || '').trim();
+    if (/^works\.html\?cat=/i.test(u)) return 'category';
+    if (/^works\.html\?(service|filter)=/i.test(u)) return 'service';
+    if (/^project\.html\?slug=/i.test(u)) return 'project';
+    if (/^(index|works|about|contacts)\.html$/i.test(u)) return 'page';
+    return 'custom';
+  }
+
+  function openLinkPopover(anchorEl, textarea, onChange) {
+    const value = textarea.value || '';
+    let selStart = typeof textarea.selectionStart === 'number' ? textarea.selectionStart : value.length;
+    let selEnd = typeof textarea.selectionEnd === 'number' ? textarea.selectionEnd : value.length;
+
+    const existing = findMarkdownLinkAtSelection(value, selStart, selEnd);
+    let initialText = '';
+    let initialUrl = '';
+
+    if (existing) {
+      selStart = existing.start;
+      selEnd = existing.end;
+      initialText = existing.label;
+      initialUrl = existing.url;
+    } else if (selEnd > selStart) {
+      initialText = value.slice(selStart, selEnd);
+    } else {
+      const word = detectWordBounds(value, selStart);
+      if (word) {
+        selStart = word.start;
+        selEnd = word.end;
+        initialText = word.text;
+      }
+    }
+
+    state.linkEditor = {
+      textarea,
+      onChange,
+      rangeStart: selStart,
+      rangeEnd: selEnd,
+      existingMatch: existing,
+    };
+
+    const inferredType = existing ? inferLinkTypeFromUrl(initialUrl) : 'category';
+    els.lpText.value = initialText;
+    els.lpType.value = inferredType;
+    populateLinkTargets(inferredType, existing ? initialUrl : null);
+    els.lpRemove.hidden = !existing;
+
+    els.linkPopover.hidden = false;
+
+    // Position near anchor button within viewport bounds
+    const rect = anchorEl.getBoundingClientRect();
+    const popRect = els.linkPopover.getBoundingClientRect();
+    const top = Math.min(
+      window.innerHeight - popRect.height - 12,
+      Math.max(12, rect.bottom + 6)
+    );
+    const left = Math.min(
+      window.innerWidth - popRect.width - 12,
+      Math.max(12, rect.right - popRect.width)
+    );
+    els.linkPopover.style.top = `${top}px`;
+    els.linkPopover.style.left = `${left}px`;
+
+    if (!initialText) {
+      els.lpText.focus();
+    } else if (inferredType === 'custom') {
+      els.lpCustomInput.focus();
+    } else {
+      els.lpTargetSelect.focus();
+    }
+  }
+
+  function closeLinkPopover() {
+    els.linkPopover.hidden = true;
+    state.linkEditor = null;
+  }
+
+  function applyLinkPopover() {
+    if (!state.linkEditor) return;
+    const { textarea, onChange, rangeStart, rangeEnd } = state.linkEditor;
+    const text = els.lpText.value.trim();
+    const url = els.lpUrl.value.trim();
+
+    if (!text) {
+      showToast('Inserisci la parola o il testo del link.', 'error');
+      els.lpText.focus();
+      return;
+    }
+    if (!url) {
+      showToast('Inserisci o seleziona una destinazione URL.', 'error');
+      els.lpUrl.focus();
+      return;
+    }
+
+    const md = `[${text}](${url})`;
+    const prev = textarea.value;
+    const next = prev.slice(0, rangeStart) + md + prev.slice(rangeEnd);
+    textarea.value = next;
+    onChange(next);
+
+    const cursorPos = rangeStart + md.length;
+    textarea.focus();
+    textarea.setSelectionRange(cursorPos, cursorPos);
+    closeLinkPopover();
+  }
+
+  function removeLinkPopover() {
+    if (!state.linkEditor || !state.linkEditor.existingMatch) return;
+    const { textarea, onChange, rangeStart, rangeEnd } = state.linkEditor;
+    const plain = els.lpText.value.trim() || state.linkEditor.existingMatch.label;
+    const prev = textarea.value;
+    const next = prev.slice(0, rangeStart) + plain + prev.slice(rangeEnd);
+    textarea.value = next;
+    onChange(next);
+    textarea.focus();
+    textarea.setSelectionRange(rangeStart, rangeStart + plain.length);
+    closeLinkPopover();
+  }
+
+  /* ==========================================================================
+   * TAB 1: SITO & TASSONOMIA
+   * ========================================================================== */
+  function renderSiteTab() {
+    const s = state.site;
+    if (!s) return;
+    const container = els.panelSite;
+    container.innerHTML = '';
+
+    const sections = [
+      { id: 'home', label: 'Hero & Home' },
+      { id: 'about', label: 'About / Chi sono' },
+      { id: 'contacts', label: 'Contatti & Footer' },
+      { id: 'taxonomy', label: 'Categorie, Servizi & Filtri' },
+      { id: 'ui', label: 'UI & Navigazione' },
+      { id: 'seo', label: 'SEO Pagine' },
+    ];
+
+    container.appendChild(
+      el('div', { className: 'section-header' }, [
+        el('h2', { text: 'Sito & Tassonomia' }),
+        el('span', {
+          className: 'muted',
+          text: 'Campi bilingue IT / EN affiancati. Usa “🔗 Link” per inserire link rapidi.',
+        }),
+      ])
+    );
+
+    const subnav = el(
+      'div',
+      { className: 'subnav' },
+      sections.map((sec) =>
+        el('button', {
+          type: 'button',
+          className: `subnav__btn ${state.activeSiteSection === sec.id ? 'is-active' : ''}`,
+          text: sec.label,
+          onClick: () => {
+            state.activeSiteSection = sec.id;
+            renderSiteTab();
+          },
+        })
+      )
+    );
+    container.appendChild(subnav);
+
+    const body = el('div', { className: 'stack' });
+    container.appendChild(body);
+
+    switch (state.activeSiteSection) {
+      case 'home':
+        renderSiteHomeSection(body, s);
+        break;
+      case 'about':
+        renderSiteAboutSection(body, s);
+        break;
+      case 'contacts':
+        renderSiteContactsSection(body, s);
+        break;
+      case 'taxonomy':
+        renderSiteTaxonomySection(body, s);
+        break;
+      case 'ui':
+        renderSiteUiSection(body, s);
+        break;
+      case 'seo':
+        renderSiteSeoSection(body, s);
+        break;
+    }
+  }
+
+  function renderSiteHomeSection(container, s) {
+    const brandInput = el('input', {
+      type: 'text',
+      className: 'input',
+      value: s.brandName,
+    });
+    brandInput.addEventListener('input', () => {
+      s.brandName = brandInput.value;
+      markDirty(true);
+    });
+
+    container.appendChild(
+      el('div', { className: 'card stack' }, [
+        el('div', { className: 'card__header' }, [
+          el('h3', { className: 'card__title', text: 'Brand & Home (Hero)' }),
+        ]),
+        el('div', { className: 'field' }, [
+          el('label', { className: 'field__label', text: 'Brand Name' }),
+          brandInput,
+        ]),
+        createBiField({
+          label: 'Hero Statement (supporta [parola](url))',
+          obj: s.home.heroStatement,
+          multiline: true,
+          rich: true,
+          rows: 3,
+        }),
+        createBiField({ label: 'Hero CTA (Selected Works)', obj: s.home.heroCta }),
+        createBiField({ label: 'Etichetta "Altri Progetti" (More Works)', obj: s.home.moreWorks }),
+        createBiField({ label: 'Etichetta Client', obj: s.home.clientLabel }),
+        createBiField({ label: 'Etichetta Service', obj: s.home.serviceLabel }),
+      ])
+    );
+  }
+
+  function renderRepeatableListCard({ title, items, createItem, renderItemFields, onRefresh }) {
+    const listWrap = el('div', { className: 'list-editor' });
+
+    function drawList() {
+      listWrap.innerHTML = '';
+      if (!items.length) {
+        listWrap.appendChild(el('p', { className: 'muted', text: 'Nessun elemento presente.' }));
+      }
+      items.forEach((item, idx) => {
+        const upBtn = el('button', {
+          type: 'button',
+          className: 'icon-btn',
+          text: '↑',
+          disabled: idx === 0,
+          title: 'Sposta su',
+          onClick: () => {
+            [items[idx - 1], items[idx]] = [items[idx], items[idx - 1]];
+            markDirty(true);
+            drawList();
+          },
+        });
+        const downBtn = el('button', {
+          type: 'button',
+          className: 'icon-btn',
+          text: '↓',
+          disabled: idx === items.length - 1,
+          title: 'Sposta giù',
+          onClick: () => {
+            [items[idx + 1], items[idx]] = [items[idx], items[idx + 1]];
+            markDirty(true);
+            drawList();
+          },
+        });
+        const delBtn = el('button', {
+          type: 'button',
+          className: 'icon-btn icon-btn--danger',
+          text: '✕',
+          title: 'Elimina voce',
+          onClick: () => {
+            items.splice(idx, 1);
+            markDirty(true);
+            drawList();
+            if (onRefresh) onRefresh();
+          },
+        });
+
+        const itemCard = el('div', { className: 'list-item-card' }, [
+          el('div', { className: 'list-item-card__bar' }, [
+            el('strong', { text: `#${idx + 1}` }),
+            el('div', { className: 'list-item-card__controls' }, [upBtn, downBtn, delBtn]),
+          ]),
+          ...renderItemFields(item, idx, drawList),
+        ]);
+        listWrap.appendChild(itemCard);
+      });
+    }
+
+    drawList();
+
+    return el('div', { className: 'card stack' }, [
+      el('div', { className: 'card__header' }, [
+        el('h3', { className: 'card__title', text: title }),
+        el('button', {
+          type: 'button',
+          className: 'btn btn--secondary btn--sm',
+          text: '+ Aggiungi voce',
+          onClick: () => {
+            items.push(createItem());
+            markDirty(true);
+            drawList();
+            if (onRefresh) onRefresh();
+          },
+        }),
+      ]),
+      listWrap,
+    ]);
+  }
+
+  function renderSiteAboutSection(container, s) {
+    container.appendChild(
+      el('div', { className: 'card stack' }, [
+        el('div', { className: 'card__header' }, [
+          el('h3', { className: 'card__title', text: 'Testi Principali About' }),
+        ]),
+        createBiField({
+          label: 'Paragrafo 1 (supporta [parola](url))',
+          obj: s.about.paragraph1,
+          multiline: true,
+          rich: true,
+          rows: 4,
+        }),
+        createBiField({
+          label: 'Paragrafo 2 (supporta [parola](url))',
+          obj: s.about.paragraph2,
+          multiline: true,
+          rich: true,
+          rows: 3,
+        }),
+        createBiField({ label: 'Bottone CTA About', obj: s.about.cta }),
+      ])
+    );
+
+    container.appendChild(
+      el('div', { className: 'card stack' }, [
+        el('div', { className: 'card__header' }, [
+          el('h3', { className: 'card__title', text: 'Titoli Sezioni About' }),
+        ]),
+        createBiField({ label: 'Titolo Esperienze', obj: s.about.headings.experience }),
+        createBiField({ label: 'Titolo Formazione', obj: s.about.headings.education }),
+        createBiField({ label: 'Titolo Lingue', obj: s.about.headings.language }),
+      ])
+    );
+
+    container.appendChild(
+      renderRepeatableListCard({
+        title: 'Esperienze (about.experiences)',
+        items: s.about.experiences,
+        createItem: () => ({
+          company: { it: '', en: '' },
+          url: '',
+          role: { it: '', en: '' },
+          type: { it: '', en: '' },
+          year: String(new Date().getFullYear()),
+        }),
+        renderItemFields: (item) => {
+          const urlInput = el('input', { type: 'text', className: 'input', value: item.url || '' });
+          urlInput.addEventListener('input', () => {
+            item.url = urlInput.value;
+            markDirty(true);
+          });
+          const yearInput = el('input', { type: 'text', className: 'input', value: item.year || '' });
+          yearInput.addEventListener('input', () => {
+            item.year = yearInput.value;
+            markDirty(true);
+          });
+          return [
+            el('div', { className: 'form-row-2' }, [
+              el('div', { className: 'field' }, [
+                el('label', { className: 'field__label', text: 'URL Azienda / Progetto' }),
+                urlInput,
+              ]),
+              el('div', { className: 'field' }, [
+                el('label', { className: 'field__label', text: 'Anno' }),
+                yearInput,
+              ]),
+            ]),
+            createBiField({ label: 'Azienda / Ente', obj: item.company }),
+            createBiField({ label: 'Ruolo', obj: item.role }),
+            createBiField({ label: 'Tipologia (es. Internship / Freelancer)', obj: item.type }),
+          ];
+        },
+      })
+    );
+
+    container.appendChild(
+      renderRepeatableListCard({
+        title: 'Formazione (about.education)',
+        items: s.about.education,
+        createItem: () => ({
+          school: { it: '', en: '' },
+          degree: { it: '', en: '' },
+        }),
+        renderItemFields: (item) => [
+          createBiField({ label: 'Scuola / Università', obj: item.school }),
+          createBiField({ label: 'Titolo di studio', obj: item.degree }),
+        ],
+      })
+    );
+
+    container.appendChild(
+      renderRepeatableListCard({
+        title: 'Lingue (about.languages)',
+        items: s.about.languages,
+        createItem: () => ({ it: '', en: '' }),
+        renderItemFields: (item) => [createBiField({ label: 'Lingua', obj: item })],
+      })
+    );
+  }
+
+  function renderSiteContactsSection(container, s) {
+    const emailInput = el('input', { type: 'email', className: 'input', value: s.contacts.email });
+    emailInput.addEventListener('input', () => {
+      s.contacts.email = emailInput.value;
+      markDirty(true);
+    });
+    const phoneInput = el('input', { type: 'text', className: 'input', value: s.contacts.phone });
+    phoneInput.addEventListener('input', () => {
+      s.contacts.phone = phoneInput.value;
+      markDirty(true);
+    });
+
+    container.appendChild(
+      el('div', { className: 'card stack' }, [
+        el('div', { className: 'card__header' }, [
+          el('h3', { className: 'card__title', text: 'Contatti Diretti' }),
+        ]),
+        el('div', { className: 'form-row-2' }, [
+          el('div', { className: 'field' }, [
+            el('label', { className: 'field__label', text: 'Indirizzo Email' }),
+            emailInput,
+          ]),
+          el('div', { className: 'field' }, [
+            el('label', { className: 'field__label', text: 'Telefono' }),
+            phoneInput,
+          ]),
+        ]),
+        createBiField({ label: 'Etichetta Email', obj: s.contacts.emailLabel }),
+        createBiField({ label: 'Etichetta Telefono', obj: s.contacts.phoneLabel }),
+        createBiField({
+          label: 'Nota / Credit Contatti (supporta [parola](url))',
+          obj: s.contacts.credit,
+          multiline: true,
+          rich: true,
+          rows: 2,
+        }),
+      ])
+    );
+
+    container.appendChild(
+      renderRepeatableListCard({
+        title: 'Social Links (contacts.socials)',
+        items: s.contacts.socials,
+        createItem: () => ({ label: { it: '', en: '' }, url: '' }),
+        renderItemFields: (item) => {
+          const urlInput = el('input', { type: 'text', className: 'input', value: item.url || '' });
+          urlInput.addEventListener('input', () => {
+            item.url = urlInput.value;
+            markDirty(true);
+          });
+          return [
+            createBiField({ label: 'Etichetta Social', obj: item.label }),
+            el('div', { className: 'field' }, [
+              el('label', { className: 'field__label', text: 'URL' }),
+              urlInput,
+            ]),
+          ];
+        },
+      })
+    );
+
+    container.appendChild(
+      renderRepeatableListCard({
+        title: 'Link Footer (footer.links)',
+        items: s.footer.links,
+        createItem: () => ({ label: { it: '', en: '' }, url: '' }),
+        renderItemFields: (item) => {
+          const urlInput = el('input', { type: 'text', className: 'input', value: item.url || '' });
+          urlInput.addEventListener('input', () => {
+            item.url = urlInput.value;
+            markDirty(true);
+          });
+          return [
+            createBiField({ label: 'Testo Link', obj: item.label }),
+            el('div', { className: 'field' }, [
+              el('label', { className: 'field__label', text: 'URL (mailto:, tel:, https://...)' }),
+              urlInput,
+            ]),
+          ];
+        },
+      })
+    );
+  }
+
+  function renderTaxonomyListCard({ title, items, placeholderId }) {
+    return renderRepeatableListCard({
+      title,
+      items,
+      createItem: () => ({ id: '', label: { it: '', en: '' } }),
+      renderItemFields: (item) => {
+        let manualId = Boolean(item.id);
+        const idInput = el('input', {
+          type: 'text',
+          className: 'input mono',
+          placeholder: placeholderId,
+          value: item.id || '',
+        });
+        idInput.addEventListener('input', () => {
+          manualId = true;
+          item.id = slugify(idInput.value);
+          markDirty(true);
+        });
+        idInput.addEventListener('blur', () => {
+          idInput.value = item.id;
+        });
+
+        return [
+          el('div', { className: 'field' }, [
+            el('label', { className: 'field__label', text: 'ID univoco (usato nei progetti e nei filtri URL)' }),
+            idInput,
+          ]),
+          createBiField({
+            label: 'Etichetta visibile',
+            obj: item.label,
+            onUpdate: () => {
+              if (!manualId) {
+                const auto = slugify(item.label.en || item.label.it);
+                item.id = auto;
+                idInput.value = auto;
+              }
+            },
+          }),
+        ];
+      },
+    });
+  }
+
+  function renderSiteTaxonomySection(container, s) {
+    container.appendChild(
+      renderTaxonomyListCard({
+        title: 'Categorie (site.categories)',
+        items: s.categories,
+        placeholderId: 'es. product',
+      })
+    );
+    container.appendChild(
+      renderTaxonomyListCard({
+        title: 'Servizi (site.services)',
+        items: s.services,
+        placeholderId: 'es. product-design',
+      })
+    );
+    container.appendChild(
+      renderTaxonomyListCard({
+        title: 'Filtri Pagina Works (site.works.filters)',
+        items: s.works.filters,
+        placeholderId: 'es. prototyping',
+      })
+    );
+  }
+
+  function renderSiteUiSection(container, s) {
+    container.appendChild(
+      el('div', { className: 'card stack' }, [
+        el('div', { className: 'card__header' }, [
+          el('h3', { className: 'card__title', text: 'Navigazione Principale (nav)' }),
+        ]),
+        createBiField({ label: 'Voce Works / Progetti', obj: s.nav.works }),
+        createBiField({ label: 'Voce About / Chi sono', obj: s.nav.about }),
+        createBiField({ label: 'Voce Contacts / Contatti', obj: s.nav.contacts }),
+        createBiField({ label: 'Etichetta Menu (mobile)', obj: s.nav.menu }),
+        createBiField({ label: 'Etichetta Chiudi (mobile)', obj: s.nav.close }),
+        createBiField({ label: 'ARIA Apri Menu', obj: s.nav.openMenuAria }),
+        createBiField({ label: 'ARIA Chiudi Menu', obj: s.nav.closeMenuAria }),
+      ])
+    );
+
+    container.appendChild(
+      el('div', { className: 'card stack' }, [
+        el('div', { className: 'card__header' }, [
+          el('h3', { className: 'card__title', text: 'Archivio Progetti UI (works)' }),
+        ]),
+        createBiField({ label: 'Tutte le categorie', obj: s.works.allCategories }),
+        createBiField({ label: 'Tutti i servizi', obj: s.works.allServices }),
+        createBiField({ label: 'Placeholder ricerca', obj: s.works.searchPlaceholder }),
+        createBiField({ label: 'ARIA ricerca', obj: s.works.searchAria }),
+        createBiField({ label: 'ARIA filtro servizio', obj: s.works.serviceAria }),
+        createBiField({ label: 'Reset filtri', obj: s.works.resetFilters }),
+        createBiField({ label: 'Contatore singolare', obj: s.works.countSingular }),
+        createBiField({ label: 'Contatore plurale', obj: s.works.countPlural }),
+        createBiField({ label: 'Stato vuoto (nessun risultato)', obj: s.works.emptyState }),
+        createBiField({ label: 'Bottone "Lavoriamo Insieme"', obj: s.works.workTogether }),
+      ])
+    );
+
+    container.appendChild(
+      el('div', { className: 'card stack' }, [
+        el('div', { className: 'card__header' }, [
+          el('h3', { className: 'card__title', text: 'Etichette Scheda Progetto (projectDetail)' }),
+        ]),
+        createBiField({ label: 'Client Label', obj: s.projectDetail.clientLabel }),
+        createBiField({ label: 'Category Label', obj: s.projectDetail.categoryLabel }),
+        createBiField({ label: 'Role Label', obj: s.projectDetail.roleLabel }),
+        createBiField({ label: 'Context Label', obj: s.projectDetail.contextLabel }),
+        createBiField({ label: 'Team Label', obj: s.projectDetail.teamLabel }),
+        createBiField({ label: 'Year Label', obj: s.projectDetail.yearLabel }),
+        createBiField({ label: 'Credits Label', obj: s.projectDetail.creditsLabel }),
+        createBiField({ label: 'See More Label', obj: s.projectDetail.seeMoreLabel }),
+        createBiField({ label: 'Precedente (Prev)', obj: s.projectDetail.prev }),
+        createBiField({ label: 'Successivo (Next)', obj: s.projectDetail.next }),
+        createBiField({ label: 'Titolo Progetto Non Trovato', obj: s.projectDetail.notFoundTitle }),
+        createBiField({
+          label: 'Testo Progetto Non Trovato (supporta [parola](url))',
+          obj: s.projectDetail.notFoundText,
+          multiline: true,
+          rich: true,
+          rows: 2,
+        }),
+      ])
+    );
+  }
+
+  function renderSiteSeoSection(container, s) {
+    container.appendChild(
+      el('div', { className: 'card stack' }, [
+        el('div', { className: 'card__header' }, [
+          el('h3', { className: 'card__title', text: 'Titoli & Meta Description SEO' }),
+        ]),
+        createBiField({ label: 'Home Title', obj: s.seo.homeTitle }),
+        createBiField({ label: 'Home Description', obj: s.seo.homeDescription, multiline: true, rows: 2 }),
+        createBiField({ label: 'Works Title', obj: s.seo.worksTitle }),
+        createBiField({ label: 'Works Description', obj: s.seo.worksDescription, multiline: true, rows: 2 }),
+        createBiField({ label: 'About Title', obj: s.seo.aboutTitle }),
+        createBiField({ label: 'About Description', obj: s.seo.aboutDescription, multiline: true, rows: 2 }),
+        createBiField({ label: 'Contacts Title', obj: s.seo.contactsTitle }),
+        createBiField({ label: 'Contacts Description', obj: s.seo.contactsDescription, multiline: true, rows: 2 }),
+        createBiField({ label: 'Suffisso Titolo Progetto', obj: s.seo.projectTitleSuffix }),
+      ])
+    );
+  }
+
+  /* ==========================================================================
+   * TAB 2: PROGETTI (LISTA, RIORDINO, DUPLICA, ELIMINA, TOGGLE RAPIDI)
+   * ========================================================================== */
+  function renormalizeOrders() {
+    state.projects.forEach((p, idx) => {
+      p.order = idx + 1;
+    });
+  }
+
+  function moveProject(index, delta) {
+    const target = index + delta;
+    if (target < 0 || target >= state.projects.length) return;
+    const selected = state.projects[state.selectedProjectIndex];
+    const [moved] = state.projects.splice(index, 1);
+    state.projects.splice(target, 0, moved);
+    renormalizeOrders();
+    if (selected) {
+      state.selectedProjectIndex = state.projects.indexOf(selected);
+    }
+    markDirty(true);
+    renderProjectsTab();
+  }
+
+  function duplicateProject(index) {
+    const src = state.projects[index];
+    if (!src) return;
+    const copy = deepClone(src);
+    copy.slug = ensureUniqueSlug(`${src.slug}-copy`, -1);
+    copy.id = ensureUniqueId(`${src.id}-copy`, -1);
+    copy.status = 'draft';
+    copy.featured = false;
+    copy.title = {
+      it: src.title.it ? `${src.title.it} (Copia)` : 'Nuova copia',
+      en: src.title.en ? `${src.title.en} (Copy)` : 'New copy',
+    };
+    // Keep same references or clear? Keeping existing non-pending paths is convenient for templates;
+    // if referencing pending asset, copy entry for new slug if needed.
+    state.projects.splice(index + 1, 0, copy);
+    renormalizeOrders();
+    state.selectedProjectIndex = index + 1;
+    markDirty(true);
+    renderProjectsTab();
+    showToast(`Progetto duplicato in bozza: ${copy.slug}`, 'success');
+  }
+
+  function deleteProject(index) {
+    const p = state.projects[index];
+    if (!p) return;
+    const label = p.title.it || p.title.en || p.slug;
+    if (!window.confirm(`Eliminare definitivamente il progetto "${label}"?`)) return;
+    state.projects.splice(index, 1);
+    renormalizeOrders();
+    if (state.selectedProjectIndex >= state.projects.length) {
+      state.selectedProjectIndex = Math.max(0, state.projects.length - 1);
+    }
+    markDirty(true);
+    renderProjectsTab();
+    showToast('Progetto eliminato.', 'info');
+  }
+
+  function createNewProjectAndOpen() {
+    const fresh = createDefaultProject();
+    state.projects.push(fresh);
+    renormalizeOrders();
+    state.selectedProjectIndex = state.projects.length - 1;
+    state.autoSync = { slug: true, id: true };
+    markDirty(true);
+    switchTab('editor');
+    showToast('Nuovo progetto creato con valori predefiniti.', 'success');
+  }
+
+  function renderProjectsTab() {
+    const container = els.panelProjects;
+    container.innerHTML = '';
+
+    container.appendChild(
+      el('div', { className: 'section-header' }, [
+        el('h2', { text: `Progetti (${state.projects.length})` }),
+        el('button', {
+          type: 'button',
+          className: 'btn btn--primary',
+          text: '+ Nuovo Progetto',
+          onClick: createNewProjectAndOpen,
+        }),
+      ])
+    );
+
+    const searchInput = el('input', {
+      type: 'search',
+      className: 'input',
+      style: 'max-width: 320px;',
+      placeholder: 'Filtra per titolo, slug, cliente, anno...',
+      value: state.projectFilterQuery,
+    });
+    const statusSelect = el('select', { className: 'select', style: 'width: auto;' }, [
+      el('option', { value: 'all', text: 'Tutti gli stati' }),
+      el('option', { value: 'published', text: 'Solo Published' }),
+      el('option', { value: 'draft', text: 'Solo Draft' }),
+      el('option', { value: 'featured', text: 'Solo Featured (Home)' }),
+    ]);
+    statusSelect.value = state.projectStatusFilter;
+
+    const listWrap = el('div', { className: 'projects-list' });
+
+    function drawRows() {
+      listWrap.innerHTML = '';
+      const q = state.projectFilterQuery.trim().toLowerCase();
+      const filterMode = state.projectStatusFilter;
+      const isFiltered = Boolean(q) || filterMode !== 'all';
+
+      const rows = state.projects
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => {
+          if (filterMode === 'published' && p.status !== 'published') return false;
+          if (filterMode === 'draft' && p.status !== 'draft') return false;
+          if (filterMode === 'featured' && !p.featured) return false;
+          if (!q) return true;
+          const hay = [
+            p.title.it,
+            p.title.en,
+            p.slug,
+            p.client.it,
+            p.client.en,
+            p.year,
+            p.service,
+          ]
+            .join(' ')
+            .toLowerCase();
+          return hay.includes(q);
+        });
+
+      if (!rows.length) {
+        listWrap.appendChild(
+          el('div', { className: 'card' }, [
+            el('p', { className: 'muted', text: 'Nessun progetto corrisponde ai filtri.' }),
+          ])
+        );
+        return;
+      }
+
+      rows.forEach(({ p, idx }) => {
+        const thumb = el('div', { className: 'project-row__thumb' });
+        if (p.cover) {
+          const img = el('img', { src: resolveAssetUrlForDisplay(p.cover), alt: p.title.it || p.slug });
+          img.addEventListener('error', () => {
+            thumb.textContent = 'No cover';
+          });
+          thumb.appendChild(img);
+        } else {
+          thumb.textContent = 'No cover';
+        }
+
+        const titleText = p.title.it || p.title.en || '(Senza titolo)';
+        const statusBtn = el('button', {
+          type: 'button',
+          className: `toggle-pill ${p.status === 'published' ? 'is-published' : 'is-draft'}`,
+          text: p.status === 'published' ? '● Published' : '○ Draft',
+          title: 'Cambia stato published / draft',
+          onClick: () => {
+            p.status = p.status === 'published' ? 'draft' : 'published';
+            markDirty(true);
+            drawRows();
+          },
+        });
+
+        const featuredBtn = el('button', {
+          type: 'button',
+          className: `toggle-pill ${p.featured ? 'is-featured' : ''}`,
+          text: p.featured ? '★ Featured' : '☆ Home',
+          title: 'Mostra o nascondi in Selected Works (Home)',
+          onClick: () => {
+            p.featured = !p.featured;
+            markDirty(true);
+            drawRows();
+          },
+        });
+
+        const orderInput = el('input', {
+          type: 'number',
+          min: '1',
+          className: 'input input--sm',
+          style: 'width: 58px; text-align: center;',
+          value: p.order,
+          title: 'Numero d’ordine',
+        });
+        orderInput.addEventListener('change', () => {
+          p.order = Math.max(1, parseInt(orderInput.value, 10) || 1);
+          sortProjectsByOrder();
+          markDirty(true);
+          drawRows();
+        });
+
+        const upBtn = el('button', {
+          type: 'button',
+          className: 'icon-btn',
+          text: '↑',
+          disabled: isFiltered || idx === 0,
+          title: isFiltered ? 'Pulisci i filtri per riordinare' : 'Sposta su',
+          onClick: () => moveProject(idx, -1),
+        });
+
+        const downBtn = el('button', {
+          type: 'button',
+          className: 'icon-btn',
+          text: '↓',
+          disabled: isFiltered || idx === state.projects.length - 1,
+          title: isFiltered ? 'Pulisci i filtri per riordinare' : 'Sposta giù',
+          onClick: () => moveProject(idx, 1),
+        });
+
+        const editBtn = el('button', {
+          type: 'button',
+          className: 'btn btn--primary btn--sm',
+          text: 'Modifica',
+          onClick: () => {
+            state.selectedProjectIndex = idx;
+            state.autoSync = { slug: false, id: false };
+            switchTab('editor');
+          },
+        });
+
+        const dupBtn = el('button', {
+          type: 'button',
+          className: 'btn btn--secondary btn--sm',
+          text: 'Duplica',
+          onClick: () => duplicateProject(idx),
+        });
+
+        const delBtn = el('button', {
+          type: 'button',
+          className: 'btn btn--danger-outline btn--sm',
+          text: 'Elimina',
+          onClick: () => deleteProject(idx),
+        });
+
+        const rowEl = el(
+          'div',
+          {
+            className: `project-row ${idx === state.selectedProjectIndex ? 'is-selected' : ''}`,
+          },
+          [
+            thumb,
+            el('div', { className: 'project-row__info' }, [
+              el('div', { className: 'project-row__title-line' }, [
+                el('span', { className: 'order-badge', text: `#${p.order}` }),
+                el('span', { className: 'project-row__title', text: titleText }),
+                el('span', { className: 'mono-pill', text: p.slug }),
+              ]),
+              el('div', { className: 'project-row__meta' }, [
+                el('span', { text: `${p.client.it || p.client.en || '—'} · ${p.year || '—'}` }),
+                el('span', { text: `Servizio: ${p.service || '—'}` }),
+                el('span', { text: `Categorie: ${(p.categories || []).join(', ') || '—'}` }),
+                el('span', { text: `${(p.blocks || []).length} blocchi` }),
+              ]),
+            ]),
+            el('div', { className: 'project-row__actions' }, [
+              statusBtn,
+              featuredBtn,
+              orderInput,
+              upBtn,
+              downBtn,
+              editBtn,
+              dupBtn,
+              delBtn,
+            ]),
+          ]
+        );
+        listWrap.appendChild(rowEl);
+      });
+    }
+
+    searchInput.addEventListener('input', () => {
+      state.projectFilterQuery = searchInput.value;
+      drawRows();
+    });
+    statusSelect.addEventListener('change', () => {
+      state.projectStatusFilter = statusSelect.value;
+      drawRows();
+    });
+
+    container.appendChild(
+      el('div', { className: 'projects-toolbar' }, [
+        el('div', { className: 'projects-toolbar__filters' }, [searchInput, statusSelect]),
+      ])
+    );
+    container.appendChild(listWrap);
+    drawRows();
+  }
+
+  /* ==========================================================================
+   * TAB 3: EDITOR PROGETTO & BLOCCHI
+   * ========================================================================== */
+  function copyProjectDirection(project, fromLang, toLang) {
+    const copyBi = (obj) => {
+      if (obj && typeof obj === 'object') {
+        obj[toLang] = obj[fromLang] || '';
+      }
+    };
+    copyBi(project.title);
+    copyBi(project.subtitle);
+    copyBi(project.client);
+    copyBi(project.credits);
+    if (project.meta) {
+      copyBi(project.meta.roleOrCourse);
+      copyBi(project.meta.context);
+      copyBi(project.meta.team);
+    }
+    (project.tags || []).forEach(copyBi);
+    (project.blocks || []).forEach((b) => {
+      copyBi(b.label);
+      copyBi(b.text);
+      copyBi(b.alt);
+      copyBi(b.caption);
+      if (Array.isArray(b.items)) {
+        b.items.forEach((it) => {
+          copyBi(it.alt);
+          copyBi(it.caption);
+        });
+      }
+    });
+  }
+
+  function renderEditorTab() {
+    const container = els.panelEditor;
+    container.innerHTML = '';
+
+    if (!state.projects.length) {
+      container.appendChild(
+        el('div', { className: 'card stack' }, [
+          el('h3', { className: 'card__title', text: 'Nessun progetto presente' }),
+          el('p', { className: 'muted', text: 'Crea il tuo primo progetto per iniziare.' }),
+          el('div', {}, [
+            el('button', {
+              type: 'button',
+              className: 'btn btn--primary',
+              text: '+ Crea Nuovo Progetto',
+              onClick: createNewProjectAndOpen,
+            }),
+          ]),
+        ])
+      );
+      return;
+    }
+
+    if (state.selectedProjectIndex >= state.projects.length) {
+      state.selectedProjectIndex = 0;
+    }
+    const proj = state.projects[state.selectedProjectIndex];
+
+    // Project selector topbar
+    const projSelect = el(
+      'select',
+      { className: 'select' },
+      state.projects.map((p, idx) =>
+        el('option', {
+          value: String(idx),
+          text: `#${p.order} · ${p.title.it || p.title.en || p.slug} [${p.status}]`,
+        })
+      )
+    );
+    projSelect.value = String(state.selectedProjectIndex);
+    projSelect.addEventListener('change', () => {
+      state.selectedProjectIndex = parseInt(projSelect.value, 10) || 0;
+      state.autoSync = { slug: false, id: false };
+      renderEditorTab();
+    });
+
+    const copyProjItEn = el('button', {
+      type: 'button',
+      className: 'btn btn--secondary btn--sm',
+      text: 'Copia Progetto IT → EN',
+      onClick: () => {
+        copyProjectDirection(proj, 'it', 'en');
+        markDirty(true);
+        renderEditorTab();
+        showToast('Tutti i campi del progetto copiati da IT a EN.', 'success');
+      },
+    });
+    const copyProjEnIt = el('button', {
+      type: 'button',
+      className: 'btn btn--secondary btn--sm',
+      text: 'Copia Progetto EN → IT',
+      onClick: () => {
+        copyProjectDirection(proj, 'en', 'it');
+        markDirty(true);
+        renderEditorTab();
+        showToast('Tutti i campi del progetto copiati da EN a IT.', 'success');
+      },
+    });
+    const previewProjBtn = el('button', {
+      type: 'button',
+      className: 'btn btn--primary btn--sm',
+      text: 'Anteprima Progetto',
+      onClick: () => openPreview('project'),
+    });
+
+    container.appendChild(
+      el('div', { className: 'editor-topbar' }, [
+        el('div', { className: 'editor-topbar__select' }, [
+          el('strong', { text: 'Progetto:' }),
+          projSelect,
+          el('button', {
+            type: 'button',
+            className: 'btn btn--ghost btn--sm',
+            text: '+ Nuovo',
+            onClick: createNewProjectAndOpen,
+          }),
+        ]),
+        el('div', { className: 'btn-group' }, [copyProjItEn, copyProjEnIt, previewProjBtn]),
+      ])
+    );
+
+    // METADATA CARD
+    const slugInput = el('input', {
+      type: 'text',
+      className: 'input mono',
+      value: proj.slug,
+      readOnly: state.autoSync.slug,
+    });
+    const idInput = el('input', {
+      type: 'text',
+      className: 'input mono',
+      value: proj.id,
+      readOnly: state.autoSync.id,
+    });
+
+    const slugToggleBtn = el('button', {
+      type: 'button',
+      className: 'btn btn--secondary btn--xs',
+      text: state.autoSync.slug ? 'Auto (Modifica)' : 'Manuale (Auto)',
+      onClick: () => {
+        state.autoSync.slug = !state.autoSync.slug;
+        slugInput.readOnly = state.autoSync.slug;
+        slugToggleBtn.textContent = state.autoSync.slug ? 'Auto (Modifica)' : 'Manuale (Auto)';
+        if (state.autoSync.slug) {
+          const oldSlug = proj.slug;
+          const nextSlug = ensureUniqueSlug(proj.title.en || proj.title.it || proj.slug, state.selectedProjectIndex);
+          proj.slug = nextSlug;
+          slugInput.value = nextSlug;
+          migrateProjectPendingAssetSlug(proj, oldSlug, nextSlug);
+          markDirty(true);
+        } else {
+          slugInput.focus();
+        }
+      },
+    });
+
+    const idToggleBtn = el('button', {
+      type: 'button',
+      className: 'btn btn--secondary btn--xs',
+      text: state.autoSync.id ? 'Auto (Modifica)' : 'Manuale (Auto)',
+      onClick: () => {
+        state.autoSync.id = !state.autoSync.id;
+        idInput.readOnly = state.autoSync.id;
+        idToggleBtn.textContent = state.autoSync.id ? 'Auto (Modifica)' : 'Manuale (Auto)';
+        if (state.autoSync.id) {
+          const nextId = ensureUniqueId(proj.title.en || proj.title.it || proj.id, state.selectedProjectIndex);
+          proj.id = nextId;
+          idInput.value = nextId;
+          markDirty(true);
+        } else {
+          idInput.focus();
+        }
+      },
+    });
+
+    slugInput.addEventListener('input', () => {
+      const oldSlug = proj.slug;
+      const nextSlug = slugify(slugInput.value);
+      proj.slug = nextSlug;
+      migrateProjectPendingAssetSlug(proj, oldSlug, nextSlug);
+      markDirty(true);
+    });
+    slugInput.addEventListener('blur', () => {
+      const oldSlug = proj.slug;
+      const unique = ensureUniqueSlug(proj.slug, state.selectedProjectIndex);
+      if (unique !== oldSlug) {
+        proj.slug = unique;
+        migrateProjectPendingAssetSlug(proj, oldSlug, unique);
+      }
+      slugInput.value = proj.slug;
+    });
+
+    idInput.addEventListener('input', () => {
+      proj.id = slugify(idInput.value);
+      markDirty(true);
+    });
+    idInput.addEventListener('blur', () => {
+      proj.id = ensureUniqueId(proj.id, state.selectedProjectIndex);
+      idInput.value = proj.id;
+    });
+
+    const statusSelect = el('select', { className: 'select' }, [
+      el('option', { value: 'published', text: 'Published (visibile)' }),
+      el('option', { value: 'draft', text: 'Draft (nascosto)' }),
+    ]);
+    statusSelect.value = proj.status;
+    statusSelect.addEventListener('change', () => {
+      proj.status = statusSelect.value === 'draft' ? 'draft' : 'published';
+      markDirty(true);
+    });
+
+    const yearInput = el('input', { type: 'text', className: 'input', value: proj.year || '' });
+    yearInput.addEventListener('input', () => {
+      proj.year = yearInput.value;
+      markDirty(true);
+    });
+
+    const orderInput = el('input', { type: 'number', min: '1', className: 'input', value: proj.order });
+    orderInput.addEventListener('change', () => {
+      proj.order = Math.max(1, parseInt(orderInput.value, 10) || 1);
+      markDirty(true);
+    });
+
+    const featuredCheckbox = el('input', { type: 'checkbox', checked: proj.featured });
+    featuredCheckbox.addEventListener('change', () => {
+      proj.featured = featuredCheckbox.checked;
+      markDirty(true);
+    });
+
+    // Categories checkboxes
+    const allCats = [...((state.site && state.site.categories) || [])];
+    (proj.categories || []).forEach((cid) => {
+      if (!allCats.some((c) => c.id === cid)) {
+        allCats.push({ id: cid, label: { it: cid, en: cid } });
+      }
+    });
+    const categoriesWrap = el(
+      'div',
+      { className: 'pill-checks' },
+      allCats.map((cat) => {
+        const cb = el('input', {
+          type: 'checkbox',
+          checked: proj.categories.includes(cat.id),
+        });
+        cb.addEventListener('change', () => {
+          if (cb.checked) {
+            if (!proj.categories.includes(cat.id)) proj.categories.push(cat.id);
+          } else {
+            proj.categories = proj.categories.filter((c) => c !== cat.id);
+          }
+          markDirty(true);
+        });
+        return el('label', { className: 'pill-check' }, [
+          cb,
+          el('span', { text: cat.label.it || cat.label.en || cat.id }),
+        ]);
+      })
+    );
+
+    // Service dropdown
+    const allServices = [...((state.site && state.site.services) || [])];
+    if (proj.service && !allServices.some((sv) => sv.id === proj.service)) {
+      allServices.push({ id: proj.service, label: { it: proj.service, en: proj.service } });
+    }
+    const serviceSelect = el(
+      'select',
+      { className: 'select' },
+      [
+        el('option', { value: '', text: '— Seleziona servizio —' }),
+        ...allServices.map((sv) =>
+          el('option', {
+            value: sv.id,
+            text: sv.label.it || sv.label.en || sv.id,
+          })
+        ),
+      ]
+    );
+    serviceSelect.value = proj.service || '';
+    serviceSelect.addEventListener('change', () => {
+      proj.service = serviceSelect.value;
+      markDirty(true);
+    });
+
+    // Comma-separated tags IT & EN
+    const tagsItInput = el('input', {
+      type: 'text',
+      className: 'input',
+      placeholder: 'es. prototipazione, acustica, modulare',
+      value: (proj.tags || []).map((tg) => tg.it).filter(Boolean).join(', '),
+    });
+    const tagsEnInput = el('input', {
+      type: 'text',
+      className: 'input',
+      placeholder: 'es. prototyping, acoustics, modular',
+      value: (proj.tags || []).map((tg) => tg.en).filter(Boolean).join(', '),
+    });
+
+    function syncTagsFromInputs() {
+      const parseCsv = (str) =>
+        str
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean);
+      const itArr = parseCsv(tagsItInput.value);
+      const enArr = parseCsv(tagsEnInput.value);
+      const len = Math.max(itArr.length, enArr.length);
+      const next = [];
+      for (let i = 0; i < len; i++) {
+        next.push({
+          it: itArr[i] != null ? itArr[i] : enArr[i] || '',
+          en: enArr[i] != null ? enArr[i] : itArr[i] || '',
+        });
+      }
+      proj.tags = next;
+      markDirty(true);
+    }
+    tagsItInput.addEventListener('input', syncTagsFromInputs);
+    tagsEnInput.addEventListener('input', syncTagsFromInputs);
+
+    // Cover & Hover slides
+    const coverUploader = createWebpUploader({
+      label: 'Immagine Cover (progetto & card Home/Works)',
+      getSrc: () => proj.cover,
+      setSrc: (val) => {
+        proj.cover = val;
+      },
+      getSlug: () => proj.slug || proj.id,
+    });
+
+    const hoverSlidesWrap = el('div', { className: 'stack' });
+    function renderHoverSlidesList() {
+      hoverSlidesWrap.innerHTML = '';
+      if (!proj.hoverSlides.length) {
+        hoverSlidesWrap.appendChild(
+          el('p', { className: 'muted', text: 'Nessuna hover slide impostata (opzionale).' })
+        );
+      }
+      proj.hoverSlides.forEach((slideSrc, sIdx) => {
+        const card = el('div', { className: 'list-item-card' }, [
+          el('div', { className: 'list-item-card__bar' }, [
+            el('strong', { text: `Hover Slide #${sIdx + 1}` }),
+            el('button', {
+              type: 'button',
+              className: 'icon-btn icon-btn--danger',
+              text: '✕',
+              title: 'Rimuovi slide',
+              onClick: () => {
+                proj.hoverSlides.splice(sIdx, 1);
+                markDirty(true);
+                renderHoverSlidesList();
+              },
+            }),
+          ]),
+          createWebpUploader({
+            getSrc: () => proj.hoverSlides[sIdx] || '',
+            setSrc: (val) => {
+              proj.hoverSlides[sIdx] = val;
+            },
+            getSlug: () => proj.slug || proj.id,
+          }),
+        ]);
+        hoverSlidesWrap.appendChild(card);
+      });
+    }
+    renderHoverSlidesList();
+
+    const metaCard = el('div', { className: 'card stack' }, [
+      el('div', { className: 'card__header' }, [
+        el('h3', { className: 'card__title', text: 'Metadati Progetto' }),
+      ]),
+      createBiField({
+        label: 'Titolo Progetto',
+        obj: proj.title,
+        onUpdate: () => {
+          const titleSeed = proj.title.en || proj.title.it;
+          if (!titleSeed) return;
+          if (state.autoSync.slug) {
+            const oldSlug = proj.slug;
+            const nextSlug = ensureUniqueSlug(titleSeed, state.selectedProjectIndex);
+            proj.slug = nextSlug;
+            slugInput.value = nextSlug;
+            migrateProjectPendingAssetSlug(proj, oldSlug, nextSlug);
+          }
+          if (state.autoSync.id) {
+            const nextId = ensureUniqueId(titleSeed, state.selectedProjectIndex);
+            proj.id = nextId;
+            idInput.value = nextId;
+          }
+        },
+      }),
+      el('div', { className: 'form-row-2' }, [
+        el('div', { className: 'field' }, [
+          el('label', { className: 'field__label', text: 'Slug URL (?slug=...)' }),
+          el('div', { className: 'input-with-action' }, [slugInput, slugToggleBtn]),
+        ]),
+        el('div', { className: 'field' }, [
+          el('label', { className: 'field__label', text: 'ID Univoco' }),
+          el('div', { className: 'input-with-action' }, [idInput, idToggleBtn]),
+        ]),
+      ]),
+      el('div', { className: 'form-row-4' }, [
+        el('div', { className: 'field' }, [
+          el('label', { className: 'field__label', text: 'Stato' }),
+          statusSelect,
+        ]),
+        el('div', { className: 'field' }, [
+          el('label', { className: 'field__label', text: 'Anno' }),
+          yearInput,
+        ]),
+        el('div', { className: 'field' }, [
+          el('label', { className: 'field__label', text: 'Ordine (order)' }),
+          orderInput,
+        ]),
+        el('div', { className: 'field', style: 'justify-content: flex-end; padding-bottom: 6px;' }, [
+          el('label', { className: 'checkbox-row' }, [
+            featuredCheckbox,
+            el('span', { text: 'Featured in Home' }),
+          ]),
+        ]),
+      ]),
+      createBiField({
+        label: 'Sottotitolo / Descrizione introduttiva (supporta [parola](url))',
+        obj: proj.subtitle,
+        multiline: true,
+        rich: true,
+        rows: 4,
+      }),
+      createBiField({ label: 'Cliente', obj: proj.client }),
+      el('div', { className: 'form-row-2' }, [
+        el('div', { className: 'field' }, [
+          el('label', { className: 'field__label', text: 'Categorie (categories[])' }),
+          categoriesWrap,
+        ]),
+        el('div', { className: 'field' }, [
+          el('label', { className: 'field__label', text: 'Servizio Principale (service)' }),
+          serviceSelect,
+        ]),
+      ]),
+      el('div', { className: 'bi-field' }, [
+        el('div', { className: 'bi-field__head' }, [
+          el('span', { className: 'bi-field__label', text: 'Tags (separati da virgola)' }),
+          el('div', { className: 'bi-field__actions' }, [
+            el('button', {
+              type: 'button',
+              className: 'btn btn--ghost btn--xs',
+              text: 'IT → EN',
+              onClick: () => {
+                tagsEnInput.value = tagsItInput.value;
+                syncTagsFromInputs();
+              },
+            }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn--ghost btn--xs',
+              text: 'EN → IT',
+              onClick: () => {
+                tagsItInput.value = tagsEnInput.value;
+                syncTagsFromInputs();
+              },
+            }),
+          ]),
+        ]),
+        el('div', { className: 'bi-field__cols' }, [
+          el('div', { className: 'lang-box' }, [
+            el('div', { className: 'lang-box__bar' }, [
+              el('span', { className: 'lang-tag', text: 'IT' }),
+            ]),
+            tagsItInput,
+          ]),
+          el('div', { className: 'lang-box' }, [
+            el('div', { className: 'lang-box__bar' }, [
+              el('span', { className: 'lang-tag', text: 'EN' }),
+            ]),
+            tagsEnInput,
+          ]),
+        ]),
+      ]),
+      createBiField({ label: 'Ruolo / Corso (meta.roleOrCourse)', obj: proj.meta.roleOrCourse }),
+      createBiField({ label: 'Contesto (meta.context)', obj: proj.meta.context }),
+      createBiField({ label: 'Team (meta.team)', obj: proj.meta.team }),
+      createBiField({
+        label: 'Crediti (credits)',
+        obj: proj.credits,
+        multiline: true,
+        rich: true,
+        rows: 2,
+      }),
+      coverUploader,
+      el('div', { className: 'stack' }, [
+        el('div', { className: 'bi-field__head' }, [
+          el('span', { className: 'field__label', text: 'Hover Slides (opzionale)' }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn--secondary btn--xs',
+            text: '+ Aggiungi Slide',
+            onClick: () => {
+              proj.hoverSlides.push('');
+              markDirty(true);
+              renderHoverSlidesList();
+            },
+          }),
+        ]),
+        hoverSlidesWrap,
+      ]),
+    ]);
+
+    container.appendChild(metaCard);
+
+    // PAGE BUILDER CARD (blocks[])
+    const blocksWrap = el('div', { className: 'blocks-list' });
+
+    function addBlockAt(type, insertIdx) {
+      const next = createEmptyBlock(type);
+      if (typeof insertIdx === 'number') {
+        proj.blocks.splice(insertIdx, 0, next);
+      } else {
+        proj.blocks.push(next);
+      }
+      markDirty(true);
+      drawBlocks();
+    }
+
+    function makeBlockPalette(titleText, insertIdx) {
+      return el('div', { className: 'block-palette' }, [
+        el('span', { className: 'block-palette__label', text: titleText }),
+        ...BLOCK_TYPES.map((bt) =>
+          el('button', {
+            type: 'button',
+            className: 'btn btn--secondary btn--sm',
+            text: `+ ${bt.label}`,
+            onClick: () => addBlockAt(bt.type, insertIdx),
+          })
+        ),
+      ]);
+    }
+
+    function drawBlocks() {
+      blocksWrap.innerHTML = '';
+      if (!proj.blocks.length) {
+        blocksWrap.appendChild(
+          el('div', { className: 'card' }, [
+            el('p', {
+              className: 'muted',
+              text: 'Nessun blocco inserito. Usa i pulsanti sopra o sotto per costruire la scheda progetto.',
+            }),
+          ])
+        );
+        return;
+      }
+
+      proj.blocks.forEach((block, bIdx) => {
+        const blockTypeLabel =
+          (BLOCK_TYPES.find((t) => t.type === block.type || (block.type === 'image-asymmetric' && t.type === 'special')) || {})
+            .label || block.type;
+        const isCollapsed = state.collapsedBlocks.has(bIdx);
+
+        const summaryText =
+          block.type === 'text' || block.type === 'split'
+            ? (block.text && (block.text.it || block.text.en)) || ''
+            : block.type === 'image-single'
+            ? block.src || 'Immagine vuota'
+            : block.type === 'image-grid'
+            ? `${block.columns || 2} colonne · ${(block.items || []).length} immagini`
+            : block.type === 'spacer'
+            ? `Spaziatura: ${(block.layout && block.layout.spacing) || 'medium'}`
+            : '3 slot asimmetrici';
+
+        const collapseBtn = el('button', {
+          type: 'button',
+          className: 'icon-btn',
+          text: isCollapsed ? '▸' : '▾',
+          title: isCollapsed ? 'Espandi blocco' : 'Comprimi blocco',
+          onClick: () => {
+            if (state.collapsedBlocks.has(bIdx)) state.collapsedBlocks.delete(bIdx);
+            else state.collapsedBlocks.add(bIdx);
+            drawBlocks();
+          },
+        });
+
+        const moveUpBtn = el('button', {
+          type: 'button',
+          className: 'icon-btn',
+          text: '↑',
+          disabled: bIdx === 0,
+          title: 'Sposta blocco su',
+          onClick: () => {
+            [proj.blocks[bIdx - 1], proj.blocks[bIdx]] = [proj.blocks[bIdx], proj.blocks[bIdx - 1]];
+            markDirty(true);
+            drawBlocks();
+          },
+        });
+
+        const moveDownBtn = el('button', {
+          type: 'button',
+          className: 'icon-btn',
+          text: '↓',
+          disabled: bIdx === proj.blocks.length - 1,
+          title: 'Sposta blocco giù',
+          onClick: () => {
+            [proj.blocks[bIdx + 1], proj.blocks[bIdx]] = [proj.blocks[bIdx], proj.blocks[bIdx + 1]];
+            markDirty(true);
+            drawBlocks();
+          },
+        });
+
+        const dupBtn = el('button', {
+          type: 'button',
+          className: 'btn btn--ghost btn--xs',
+          text: 'Duplica',
+          onClick: () => {
+            proj.blocks.splice(bIdx + 1, 0, deepClone(block));
+            markDirty(true);
+            drawBlocks();
+          },
+        });
+
+        const delBtn = el('button', {
+          type: 'button',
+          className: 'icon-btn icon-btn--danger',
+          text: '✕',
+          title: 'Elimina blocco',
+          onClick: () => {
+            proj.blocks.splice(bIdx, 1);
+            state.collapsedBlocks.clear();
+            markDirty(true);
+            drawBlocks();
+          },
+        });
+
+        const cardBody = el('div', { className: 'block-card__body', hidden: isCollapsed });
+        if (!isCollapsed) {
+          cardBody.appendChild(renderBlockLayoutControls(block, proj, drawBlocks));
+          cardBody.appendChild(renderBlockContentFields(block, proj, drawBlocks));
+        }
+
+        const blockCard = el('div', { className: 'block-card' }, [
+          el('div', { className: 'block-card__header' }, [
+            el('div', { className: 'block-card__title' }, [
+              collapseBtn,
+              el('span', { className: 'order-badge', text: `#${bIdx + 1}` }),
+              el('span', { className: 'badge badge--neutral', text: blockTypeLabel }),
+              el('span', { className: 'block-card__summary', text: summaryText }),
+            ]),
+            el('div', { className: 'block-card__actions' }, [
+              moveUpBtn,
+              moveDownBtn,
+              dupBtn,
+              delBtn,
+            ]),
+          ]),
+          cardBody,
+        ]);
+
+        blocksWrap.appendChild(blockCard);
+      });
+    }
+
+    drawBlocks();
+
+    const builderCard = el('div', { className: 'card stack' }, [
+      el('div', { className: 'card__header' }, [
+        el('h3', { className: 'card__title', text: `Page Builder Blocchi (${proj.blocks.length})` }),
+      ]),
+      makeBlockPalette('Aggiungi blocco:', undefined),
+      blocksWrap,
+      makeBlockPalette('Aggiungi in fondo:', undefined),
+    ]);
+
+    container.appendChild(builderCard);
+  }
+
+  function createSelectField(label, options, value, onChange) {
+    const sel = el(
+      'select',
+      { className: 'select select--sm' },
+      options.map((opt) => {
+        const val = typeof opt === 'object' ? opt.value : String(opt);
+        const txt = typeof opt === 'object' ? opt.label : String(opt);
+        return el('option', { value: val, text: txt });
+      })
+    );
+    sel.value = String(value);
+    sel.addEventListener('change', () => {
+      onChange(sel.value);
+      markDirty(true);
+    });
+    return el('div', { className: 'field' }, [
+      el('label', { className: 'field__label', text: label }),
+      sel,
+    ]);
+  }
+
+  function renderBlockLayoutControls(block, proj, drawBlocks) {
+    block.layout = block.layout || {};
+    const bar = el('div', { className: 'layout-bar' });
+    const normType = block.type === 'image-asymmetric' ? 'special' : block.type;
+
+    if (normType !== 'spacer') {
+      bar.appendChild(
+        createSelectField('Larghezza (width)', LAYOUT_WIDTHS, block.layout.width || 'wide', (v) => {
+          block.layout.width = v;
+        })
+      );
+    }
+
+    bar.appendChild(
+      createSelectField('Spaziatura (spacing)', LAYOUT_SPACINGS, block.layout.spacing || 'medium', (v) => {
+        block.layout.spacing = v;
+      })
+    );
+
+    if (normType === 'image-single' || normType === 'image-grid' || normType === 'split') {
+      bar.appendChild(
+        createSelectField(
+          'Aspect Ratio',
+          LAYOUT_ASPECTS,
+          block.layout.aspectRatio || 'auto',
+          (v) => {
+            block.layout.aspectRatio = v;
+          }
+        )
+      );
+    }
+
+    if (normType === 'text' || normType === 'split') {
+      bar.appendChild(
+        createSelectField(
+          'Allineamento testo',
+          LAYOUT_ALIGNS,
+          block.layout.textAlign || 'left',
+          (v) => {
+            block.layout.textAlign = v;
+          }
+        )
+      );
+    }
+
+    if (normType === 'image-grid') {
+      bar.appendChild(
+        createSelectField(
+          'Colonne griglia',
+          [
+            { value: '2', label: '2 colonne' },
+            { value: '3', label: '3 colonne' },
+            { value: '4', label: '4 colonne' },
+          ],
+          String(block.columns || 2),
+          (v) => {
+            block.columns = parseInt(v, 10) || 2;
+          }
+        )
+      );
+    }
+
+    if (normType === 'split') {
+      bar.appendChild(
+        createSelectField('Ratio Split', LAYOUT_RATIOS, block.layout.ratio || '50-50', (v) => {
+          block.layout.ratio = v;
+        })
+      );
+      const revCb = el('input', { type: 'checkbox', checked: Boolean(block.layout.reverse) });
+      revCb.addEventListener('change', () => {
+        block.layout.reverse = revCb.checked;
+        markDirty(true);
+      });
+      bar.appendChild(
+        el('div', { className: 'field', style: 'justify-content: flex-end; padding-bottom: 5px;' }, [
+          el('label', { className: 'checkbox-row' }, [
+            revCb,
+            el('span', { text: 'Inverti (reverse)' }),
+          ]),
+        ])
+      );
+    }
+
+    return bar;
+  }
+
+  function renderBlockContentFields(block, proj, drawBlocks) {
+    const wrap = el('div', { className: 'stack' });
+    const normType = block.type === 'image-asymmetric' ? 'special' : block.type;
+    const getSlug = () => proj.slug || proj.id;
+
+    if (normType === 'text') {
+      wrap.appendChild(createBiField({ label: 'Etichetta laterale (opzionale)', obj: block.label }));
+      wrap.appendChild(
+        createBiField({
+          label: 'Testo (supporta [parola](url))',
+          obj: block.text,
+          multiline: true,
+          rich: true,
+          rows: 4,
+        })
+      );
+      return wrap;
+    }
+
+    if (normType === 'image-single') {
+      wrap.appendChild(
+        createWebpUploader({
+          label: 'Immagine',
+          getSrc: () => block.src,
+          setSrc: (v) => {
+            block.src = v;
+          },
+          getSlug,
+        })
+      );
+      wrap.appendChild(createBiField({ label: 'Testo Alternativo (alt)', obj: block.alt }));
+      wrap.appendChild(
+        createBiField({
+          label: 'Didascalia / Caption (opzionale, supporta [parola](url))',
+          obj: block.caption,
+          multiline: true,
+          rich: true,
+          rows: 2,
+        })
+      );
+      return wrap;
+    }
+
+    if (normType === 'image-grid') {
+      const items = Array.isArray(block.items) ? block.items : (block.items = []);
+      const multiInput = el('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true });
+      multiInput.addEventListener('change', async () => {
+        const files = Array.from(multiInput.files || []);
+        if (!files.length) return;
+        for (const f of files) {
+          try {
+            const jsonPath = await processUploadedImageForProject(f, getSlug());
+            items.push({
+              src: jsonPath,
+              alt: { it: '', en: '' },
+              caption: { it: '', en: '' },
+            });
+          } catch (err) {
+            showToast(err.message || 'Errore immagine', 'error');
+          }
+        }
+        multiInput.value = '';
+        markDirty(true);
+        drawBlocks();
+        showToast(`Caricate ${files.length} immagini WebP nella griglia.`, 'success');
+      });
+
+      wrap.appendChild(
+        el('div', { className: 'bi-field__head' }, [
+          el('span', { className: 'field__label', text: `Elementi griglia (${items.length})` }),
+          el('div', { className: 'btn-group' }, [
+            multiInput,
+            el('button', {
+              type: 'button',
+              className: 'btn btn--secondary btn--xs',
+              text: '+ Carica più immagini WebP',
+              onClick: () => multiInput.click(),
+            }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn--secondary btn--xs',
+              text: '+ Aggiungi slot vuoto',
+              onClick: () => {
+                items.push({ src: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } });
+                markDirty(true);
+                drawBlocks();
+              },
+            }),
+          ]),
+        ])
+      );
+
+      const gridWrap = el('div', { className: 'grid-items-wrap' });
+      items.forEach((item, idx) => {
+        gridWrap.appendChild(
+          el('div', { className: 'grid-item-box' }, [
+            el('div', { className: 'list-item-card__bar' }, [
+              el('strong', { text: `Slot #${idx + 1}` }),
+              el('div', { className: 'list-item-card__controls' }, [
+                el('button', {
+                  type: 'button',
+                  className: 'icon-btn',
+                  text: '←',
+                  disabled: idx === 0,
+                  onClick: () => {
+                    [items[idx - 1], items[idx]] = [items[idx], items[idx - 1]];
+                    markDirty(true);
+                    drawBlocks();
+                  },
+                }),
+                el('button', {
+                  type: 'button',
+                  className: 'icon-btn',
+                  text: '→',
+                  disabled: idx === items.length - 1,
+                  onClick: () => {
+                    [items[idx + 1], items[idx]] = [items[idx], items[idx + 1]];
+                    markDirty(true);
+                    drawBlocks();
+                  },
+                }),
+                el('button', {
+                  type: 'button',
+                  className: 'icon-btn icon-btn--danger',
+                  text: '✕',
+                  onClick: () => {
+                    items.splice(idx, 1);
+                    markDirty(true);
+                    drawBlocks();
+                  },
+                }),
+              ]),
+            ]),
+            createWebpUploader({
+              getSrc: () => item.src,
+              setSrc: (v) => {
+                item.src = v;
+              },
+              getSlug,
+            }),
+            createBiField({ label: 'Alt', obj: item.alt }),
+            createBiField({
+              label: 'Didascalia (supporta [parola](url))',
+              obj: item.caption,
+              multiline: true,
+              rich: true,
+              rows: 2,
+            }),
+          ])
+        );
+      });
+      wrap.appendChild(gridWrap);
+      return wrap;
+    }
+
+    if (normType === 'special') {
+      const slotNames = [
+        'Slot 1 — Meta Sinistra Alto (halfTop)',
+        'Slot 2 — Meta Sinistra Basso (halfBottom)',
+        'Slot 3 — Colonna Destra Alta (tallRight)',
+      ];
+      const gridWrap = el('div', { className: 'grid-items-wrap' });
+      [0, 1, 2].forEach((idx) => {
+        if (!block.items[idx]) block.items[idx] = { src: '', alt: { it: '', en: '' } };
+        const item = block.items[idx];
+        gridWrap.appendChild(
+          el('div', { className: 'grid-item-box' }, [
+            el('strong', { text: slotNames[idx] }),
+            createWebpUploader({
+              getSrc: () => item.src,
+              setSrc: (v) => {
+                item.src = v;
+              },
+              getSlug,
+            }),
+            createBiField({ label: 'Alt', obj: item.alt }),
+          ])
+        );
+      });
+      wrap.appendChild(gridWrap);
+      return wrap;
+    }
+
+    if (normType === 'split') {
+      wrap.appendChild(
+        createWebpUploader({
+          label: 'Immagine Split',
+          getSrc: () => block.src,
+          setSrc: (v) => {
+            block.src = v;
+          },
+          getSlug,
+        })
+      );
+      wrap.appendChild(createBiField({ label: 'Alt Immagine', obj: block.alt }));
+      wrap.appendChild(
+        createBiField({
+          label: 'Didascalia Immagine (supporta [parola](url))',
+          obj: block.caption,
+          multiline: true,
+          rich: true,
+          rows: 2,
+        })
+      );
+      wrap.appendChild(createBiField({ label: 'Titolo / Etichetta Testo Split', obj: block.label }));
+      wrap.appendChild(
+        createBiField({
+          label: 'Testo Split (supporta [parola](url))',
+          obj: block.text,
+          multiline: true,
+          rich: true,
+          rows: 4,
+        })
+      );
+      return wrap;
+    }
+
+    if (normType === 'spacer') {
+      wrap.appendChild(
+        el('p', {
+          className: 'muted',
+          text: 'Blocco spaziatore verticale: controlla la dimensione tramite “Spaziatura (spacing)” qui sopra.',
+        })
+      );
+      return wrap;
+    }
+
+    return wrap;
+  }
+
+  /* ==========================================================================
+   * TAB SWITCHING
+   * ========================================================================== */
+  function switchTab(tabId) {
+    state.activeTab = tabId;
+    els.tabButtons.forEach((btn) => {
+      const active = btn.dataset.tab === tabId;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    els.panelSite.hidden = tabId !== 'site';
+    els.panelProjects.hidden = tabId !== 'projects';
+    els.panelEditor.hidden = tabId !== 'editor';
+
+    if (tabId === 'site') renderSiteTab();
+    else if (tabId === 'projects') renderProjectsTab();
+    else if (tabId === 'editor') renderEditorTab();
+  }
+
+  /* ==========================================================================
+   * EXPORT / IMPORT JSON
+   * ========================================================================== */
+  function downloadJsonFile(filename, dataObj) {
+    const jsonStr = JSON.stringify(dataObj, null, 2) + '\n';
+    const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function openJsonModal() {
+    els.jsonImportFeedback.hidden = true;
+    els.jsonImportFeedback.textContent = '';
+    els.jsonModal.hidden = false;
+  }
+
+  function closeJsonModal() {
+    els.jsonModal.hidden = true;
+  }
+
+  function handleJsonImportFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        if (Array.isArray(parsed)) {
+          state.projects = parsed.map((p, idx) => normalizeProject(p, idx));
+          sortProjectsByOrder();
+          state.selectedProjectIndex = 0;
+          markDirty(true);
+          switchTab(state.activeTab);
+          els.jsonImportFeedback.className = 'alert alert--success';
+          els.jsonImportFeedback.textContent = `Importati ${state.projects.length} progetti (projects.json). Ricorda di pubblicare su GitHub.`;
+          els.jsonImportFeedback.hidden = false;
+        } else if (parsed && typeof parsed === 'object' && parsed.site && Array.isArray(parsed.projects)) {
+          state.site = normalizeSiteData(parsed.site);
+          state.projects = parsed.projects.map((p, idx) => normalizeProject(p, idx));
+          sortProjectsByOrder();
+          state.selectedProjectIndex = 0;
+          markDirty(true);
+          switchTab(state.activeTab);
+          els.jsonImportFeedback.className = 'alert alert--success';
+          els.jsonImportFeedback.textContent = `Importato backup completo (site.json + ${state.projects.length} progetti). Ricorda di pubblicare su GitHub.`;
+          els.jsonImportFeedback.hidden = false;
+        } else if (parsed && typeof parsed === 'object' && (parsed.home || parsed.about || parsed.categories)) {
+          state.site = normalizeSiteData(parsed);
+          markDirty(true);
+          switchTab(state.activeTab);
+          els.jsonImportFeedback.className = 'alert alert--success';
+          els.jsonImportFeedback.textContent = 'Importato site.json. Ricorda di pubblicare su GitHub.';
+          els.jsonImportFeedback.hidden = false;
+        } else {
+          throw new Error('Formato JSON non riconosciuto come site.json, projects.json o backup completo.');
+        }
+      } catch (err) {
+        els.jsonImportFeedback.className = 'alert alert--error';
+        els.jsonImportFeedback.textContent = err.message || 'File JSON non valido.';
+        els.jsonImportFeedback.hidden = false;
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  /* ==========================================================================
+   * PUBLISH TO GITHUB (FRESH SHA + WEBP ASSETS + site.json + projects.json)
+   * ========================================================================== */
+  function validateBeforePublish() {
+    const errors = [];
+    const seenSlugs = new Set();
+    const seenIds = new Set();
+
+    state.projects.forEach((p, idx) => {
+      if (!p.slug) errors.push(`Progetto #${idx + 1}: slug mancante.`);
+      else if (seenSlugs.has(p.slug)) errors.push(`Slug duplicato: "${p.slug}".`);
+      seenSlugs.add(p.slug);
+
+      if (!p.id) errors.push(`Progetto #${idx + 1}: id mancante.`);
+      else if (seenIds.has(p.id)) errors.push(`ID duplicato: "${p.id}".`);
+      seenIds.add(p.id);
+    });
+
+    return errors;
+  }
+
+  function appendPublishLog(text) {
+    const line = el('div', { text });
+    els.publishLog.appendChild(line);
+    els.publishLog.scrollTop = els.publishLog.scrollHeight;
+  }
+
+  function openPublishModal() {
+    const errors = validateBeforePublish();
+    if (errors.length) {
+      showToast(errors[0], 'error');
+      return;
+    }
+
+    const pendingAssets = getReferencedPendingAssets();
+    els.publishLog.innerHTML = '';
+    els.publishDoneBanner.hidden = true;
+    els.publishConfirmBtn.hidden = false;
+    els.publishConfirmBtn.disabled = false;
+    els.publishCancelBtn.disabled = false;
+
+    els.publishSummary.innerHTML = '';
+    els.publishSummary.appendChild(
+      el('div', {
+        html: `Repository di destinazione: <code>${escapeHtml(state.auth.owner)}/${escapeHtml(state.auth.repo)}</code> (branch <code>${escapeHtml(state.auth.branch)}</code>)`,
+      })
+    );
+    els.publishSummary.appendChild(
+      el('div', {
+        text: `Verranno caricati: ${pendingAssets.length} nuove immagini WebP, data/site.json e data/projects.json (con recupero SHA aggiornato prima di ogni commit).`,
+      })
+    );
+
+    if (pendingAssets.length) {
+      const list = el(
+        'ul',
+        { style: 'margin: 4px 0 0 18px; padding: 0; font-size: 12px;' },
+        pendingAssets.map((a) =>
+          el('li', { text: `${a.repoPath} (${a.sizeKB} KB)` })
+        )
+      );
+      els.publishSummary.appendChild(list);
+    }
+
+    els.publishModal.hidden = false;
+  }
+
+  function closePublishModal() {
+    if (els.publishConfirmBtn.disabled && !els.publishConfirmBtn.hidden) return;
+    els.publishModal.hidden = true;
+  }
+
+  async function executePublishToGithub() {
+    const pendingAssets = getReferencedPendingAssets();
+    els.publishConfirmBtn.disabled = true;
+    els.publishCancelBtn.disabled = true;
+    els.publishLog.innerHTML = '';
+    els.publishDoneBanner.hidden = true;
+
+    try {
+      // 1. Upload pending WebP images sequentially into assets/projects/<slug>/
+      for (let i = 0; i < pendingAssets.length; i++) {
+        const asset = pendingAssets[i];
+        appendPublishLog(`[${i + 1}/${pendingAssets.length}] Controllo SHA per ${asset.repoPath}...`);
+        const existingSha = await fetchOptionalFileSha(asset.repoPath);
+        appendPublishLog(`[${i + 1}/${pendingAssets.length}] Caricamento ${asset.repoPath} (${asset.sizeKB} KB)...`);
+        await putRepoFile(
+          asset.repoPath,
+          asset.base64,
+          `assets(admin): upload ${asset.repoPath}`,
+          existingSha
+        );
+        URL.revokeObjectURL(asset.objectUrl);
+        state.pendingAssets.delete(asset.jsonPath);
+      }
+
+      // 2. Always fetch fresh SHA and commit data/site.json
+      appendPublishLog('Recupero SHA aggiornato per data/site.json...');
+      const latestSiteSha = await fetchOptionalFileSha('data/site.json');
+      const siteJsonStr = JSON.stringify(state.site, null, 2) + '\n';
+      appendPublishLog('Commit data/site.json...');
+      const siteRes = await putRepoFile(
+        'data/site.json',
+        utf8ToBase64(siteJsonStr),
+        'content(admin): update data/site.json',
+        latestSiteSha
+      );
+      if (siteRes && siteRes.content && siteRes.content.sha) {
+        state.shas.site = siteRes.content.sha;
+      }
+
+      // 3. Always fetch fresh SHA and commit data/projects.json
+      appendPublishLog('Recupero SHA aggiornato per data/projects.json...');
+      const latestProjectsSha = await fetchOptionalFileSha('data/projects.json');
+      sortProjectsByOrder();
+      const projectsJsonStr = JSON.stringify(state.projects, null, 2) + '\n';
+      appendPublishLog('Commit data/projects.json...');
+      const projRes = await putRepoFile(
+        'data/projects.json',
+        utf8ToBase64(projectsJsonStr),
+        'content(admin): update data/projects.json',
+        latestProjectsSha
+      );
+      if (projRes && projRes.content && projRes.content.sha) {
+        state.shas.projects = projRes.content.sha;
+      }
+
+      appendPublishLog('Pubblicazione completata con successo!');
+      markDirty(false);
+      els.publishConfirmBtn.hidden = true;
+      els.publishCancelBtn.disabled = false;
+
+      els.publishDoneBanner.innerHTML =
+        '<strong>Pubblicato su GitHub!</strong><br>GitHub Pages ricostruisce e aggiorna il sito pubblico automaticamente in <strong>30–60 secondi</strong>.';
+      els.publishDoneBanner.hidden = false;
+      showToast('Pubblicato! GitHub Pages aggiorna il sito in 30–60s.', 'success');
+
+      // Refresh active tab thumbnails/status
+      switchTab(state.activeTab);
+    } catch (err) {
+      appendPublishLog(`ERRORE: ${err.message || 'pubblicazione fallita'}`);
+      els.publishConfirmBtn.disabled = false;
+      els.publishCancelBtn.disabled = false;
+      showToast(err.message || 'Errore durante la pubblicazione.', 'error');
+    }
+  }
+
+  /* ==========================================================================
+   * LIVE PREVIEW (USING ../css/style.css & ../js/renderer.js)
+   * ========================================================================== */
+  function replacePendingMediaSrcInHtml(html) {
+    if (!state.pendingAssets.size) return html;
+    const temp = document.createElement('div');
+    temp.innerHTML = html;
+    temp.querySelectorAll('img').forEach((img) => {
+      const attrSrc = img.getAttribute('src');
+      if (!attrSrc) return;
+      const pending =
+        state.pendingAssets.get(attrSrc) ||
+        state.pendingAssets.get(`./${toRepoPath(attrSrc)}`);
+      if (pending) {
+        img.setAttribute('src', pending.objectUrl);
+      }
+    });
+    return temp.innerHTML;
+  }
+
+  function renderPreviewDocument() {
+    const R = window.PortfolioRenderer;
+    const lang = state.preview.lang;
+    const s = state.site;
+    const siteRootUrl = getSiteRootUrl();
+    const page = state.preview.page;
+
+    let bodyHtml = '';
+
+    const navHtml = `
+      <header class="pv-nav">
+        <div class="pv-nav__brand">${escapeHtml(s.brandName)}</div>
+        <nav class="pv-nav__links">
+          <a href="works.html">${escapeHtml(R.t(s.nav.works, lang))}</a>
+          <a href="about.html">${escapeHtml(R.t(s.nav.about, lang))}</a>
+          <a href="contacts.html">${escapeHtml(R.t(s.nav.contacts, lang))}</a>
+        </nav>
+      </header>
+    `;
+
+    const footerHtml = `
+      <footer class="pv-footer">
+        ${(s.footer.links || [])
+          .map((lk) => {
+            const safe = R.sanitizeUrl(lk.url);
+            const lbl = escapeHtml(R.t(lk.label, lang));
+            if (!safe) return `<span>${lbl}</span>`;
+            const target = safe.isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+            return `<a href="${escapeHtml(safe.href)}"${target}>${lbl}</a>`;
+          })
+          .join('')}
+      </footer>
+    `;
+
+    if (page === 'project') {
+      const proj = state.projects[state.selectedProjectIndex] || state.projects[0];
+      if (!proj) {
+        bodyHtml = `<main class="pv-main"><p>Nessun progetto disponibile.</p></main>`;
+      } else {
+        const pd = s.projectDetail;
+        const catLabels = (proj.categories || [])
+          .map((cid) => {
+            const found = (s.categories || []).find((c) => c.id === cid);
+            return found ? R.t(found.label, lang) : cid;
+          })
+          .join(', ');
+        const svcObj = (s.services || []).find((sv) => sv.id === proj.service);
+        const svcLabel = svcObj ? R.t(svcObj.label, lang) : proj.service;
+        const tagLabels = (proj.tags || []).map((tg) => R.t(tg, lang)).filter(Boolean).join(', ');
+        const coverHtml = proj.cover
+          ? `<div class="pv-cover"><img src="${escapeHtml(proj.cover)}" alt="${escapeHtml(R.t(proj.title, lang))}"></div>`
+          : '';
+
+        const blocksHtml = R.renderProjectBlocks(proj.blocks, lang, { animate: false });
+
+        bodyHtml = `
+          ${navHtml}
+          <main class="pv-main">
+            ${
+              proj.status === 'draft'
+                ? '<div class="pv-draft-banner">ANTEPRIMA BOZZA (status: draft)</div>'
+                : ''
+            }
+            <section class="pv-project-hero">
+              <h1 class="pv-project-title">${escapeHtml(R.t(proj.title, lang))}</h1>
+              <p class="pv-project-subtitle">${R.renderRichText(R.t(proj.subtitle, lang), { linkClass: 'rich-link' })}</p>
+              <div class="pv-meta-grid">
+                <div><span>${escapeHtml(R.t(pd.clientLabel, lang))}</span><strong>${escapeHtml(R.t(proj.client, lang) || '—')}</strong></div>
+                <div><span>${escapeHtml(R.t(pd.categoryLabel, lang))}</span><strong>${escapeHtml(catLabels || '—')}</strong></div>
+                <div><span>Service:</span><strong>${escapeHtml(svcLabel || '—')}</strong></div>
+                <div><span>${escapeHtml(R.t(pd.roleLabel, lang))}</span><strong>${escapeHtml(R.t(proj.meta && proj.meta.roleOrCourse, lang) || '—')}</strong></div>
+                <div><span>${escapeHtml(R.t(pd.contextLabel, lang))}</span><strong>${escapeHtml(R.t(proj.meta && proj.meta.context, lang) || '—')}</strong></div>
+                <div><span>${escapeHtml(R.t(pd.teamLabel, lang))}</span><strong>${escapeHtml(R.t(proj.meta && proj.meta.team, lang) || '—')}</strong></div>
+                <div><span>${escapeHtml(R.t(pd.yearLabel, lang))}</span><strong>${escapeHtml(proj.year || '—')}</strong></div>
+                <div><span>${escapeHtml(R.t(pd.creditsLabel, lang))}</span><strong>${R.renderRichText(R.t(proj.credits, lang) || '—', { linkClass: 'rich-link' })}</strong></div>
+                ${tagLabels ? `<div><span>Tags:</span><strong>${escapeHtml(tagLabels)}</strong></div>` : ''}
+              </div>
+              ${coverHtml}
+            </section>
+            <section class="pv-blocks">
+              ${blocksHtml}
+            </section>
+          </main>
+          ${footerHtml}
+        `;
+      }
+    } else if (page === 'home') {
+      const featuredProjects = state.projects
+        .filter((p) => p.status === 'published' && p.featured)
+        .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+      const cardsHtml = featuredProjects
+        .map((p) => {
+          const svcObj = (s.services || []).find((sv) => sv.id === p.service);
+          const svcLabel = svcObj ? R.t(svcObj.label, lang) : p.service;
+          return `
+            <a class="pv-work-card" href="project.html?slug=${encodeURIComponent(p.slug)}">
+              <div class="pv-work-card__media">
+                ${
+                  p.cover
+                    ? `<img src="${escapeHtml(p.cover)}" alt="${escapeHtml(R.t(p.title, lang))}">`
+                    : '<div class="project-detail__gallery-placeholder"></div>'
+                }
+              </div>
+              <div class="pv-work-card__body">
+                <strong>${escapeHtml(R.t(p.title, lang))}</strong>
+                <div class="pv-work-card__meta">
+                  <span>${escapeHtml(R.t(s.home.clientLabel, lang))} ${escapeHtml(R.t(p.client, lang))}</span>
+                  <span>${escapeHtml(R.t(s.home.serviceLabel, lang))} ${escapeHtml(svcLabel)}</span>
+                </div>
+              </div>
+            </a>
+          `;
+        })
+        .join('');
+
+      bodyHtml = `
+        ${navHtml}
+        <main class="pv-main">
+          <section class="pv-hero">
+            <h1 class="pv-hero-statement">${R.renderRichText(R.t(s.home.heroStatement, lang), {
+              linkClass: 'hero__word hero__word--underline',
+            })}</h1>
+            <p class="pv-section-label">${escapeHtml(R.t(s.home.heroCta, lang))}</p>
+          </section>
+          <section class="pv-works-grid">
+            ${cardsHtml || '<p>Nessun progetto featured pubblicato.</p>'}
+          </section>
+        </main>
+        ${footerHtml}
+      `;
+    } else if (page === 'about') {
+      const expHtml = (s.about.experiences || [])
+        .map(
+          (ex) => `
+          <div class="pv-list-row">
+            <span>${escapeHtml(R.t(ex.company, lang))}</span>
+            <span>${escapeHtml(R.t(ex.role, lang))}</span>
+            <span>${escapeHtml(R.t(ex.type, lang))}</span>
+            <span>${escapeHtml(ex.year)}</span>
+          </div>`
+        )
+        .join('');
+      const eduHtml = (s.about.education || [])
+        .map(
+          (ed) => `
+          <div class="pv-list-row">
+            <strong>${escapeHtml(R.t(ed.school, lang))}</strong>
+            <span>${escapeHtml(R.t(ed.degree, lang))}</span>
+          </div>`
+        )
+        .join('');
+
+      bodyHtml = `
+        ${navHtml}
+        <main class="pv-main">
+          <section class="pv-about-text">
+            <p class="pv-about-p">${R.renderRichText(R.t(s.about.paragraph1, lang), {
+              linkClass: 'about-hero__link',
+            })}</p>
+            <p class="pv-about-p">${R.renderRichText(R.t(s.about.paragraph2, lang), {
+              linkClass: 'about-hero__link',
+            })}</p>
+          </section>
+          <section class="pv-about-section">
+            <h2>${escapeHtml(R.t(s.about.headings.experience, lang))}</h2>
+            ${expHtml}
+          </section>
+          <section class="pv-about-section">
+            <h2>${escapeHtml(R.t(s.about.headings.education, lang))}</h2>
+            ${eduHtml}
+          </section>
+          <section class="pv-about-section">
+            <h2>${escapeHtml(R.t(s.about.headings.language, lang))}</h2>
+            <p>${(s.about.languages || []).map((l) => escapeHtml(R.t(l, lang))).join(' / ')}</p>
+          </section>
+        </main>
+        ${footerHtml}
+      `;
+    } else if (page === 'contacts') {
+      bodyHtml = `
+        ${navHtml}
+        <main class="pv-main">
+          <section class="pv-contacts">
+            <div class="pv-contact-item">
+              <span>${escapeHtml(R.t(s.contacts.emailLabel, lang))}</span>
+              <a class="rich-link" href="mailto:${escapeHtml(s.contacts.email)}">${escapeHtml(s.contacts.email)}</a>
+            </div>
+            <div class="pv-contact-item">
+              <span>${escapeHtml(R.t(s.contacts.phoneLabel, lang))}</span>
+              <a class="rich-link" href="tel:${escapeHtml(s.contacts.phone.replace(/\s+/g, ''))}">${escapeHtml(s.contacts.phone)}</a>
+            </div>
+            <div class="pv-contact-item">
+              <span>Socials:</span>
+              <div class="pv-socials">
+                ${(s.contacts.socials || [])
+                  .map((sc) => `<a class="rich-link" href="${escapeHtml(sc.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(R.t(sc.label, lang))}</a>`)
+                  .join(' · ')}
+              </div>
+            </div>
+            <p class="pv-credit">${R.renderRichText(R.t(s.contacts.credit, lang), { linkClass: 'rich-link' })}</p>
+          </section>
+        </main>
+        ${footerHtml}
+      `;
+    }
+
+    const resolvedBodyHtml = replacePendingMediaSrcInHtml(bodyHtml);
+
+    const docHtml = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="${escapeHtml(siteRootUrl)}">
+  <style>
+    .pv-nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid rgba(0,0,0,0.08); }
+    .pv-nav__brand { font-weight: 600; }
+    .pv-nav__links { display: flex; gap: 18px; }
+    .pv-nav__links a { color: inherit; text-decoration: none; }
+    .pv-main { padding: 32px 24px 60px; max-width: 1400px; margin: 0 auto; }
+    .pv-draft-banner { background: #fef3c7; color: #92400e; padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; margin-bottom: 18px; }
+    .pv-project-hero { margin-bottom: 32px; }
+    .pv-project-title { margin: 0 0 12px; font-size: clamp(28px, 4vw, 48px); line-height: 1.05; }
+    .pv-project-subtitle { margin: 0 0 24px; max-width: 72ch; font-size: 16px; line-height: 1.5; }
+    .pv-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; padding: 16px 0; border-top: 1px solid rgba(0,0,0,0.1); border-bottom: 1px solid rgba(0,0,0,0.1); margin-bottom: 24px; font-size: 13px; }
+    .pv-meta-grid > div { display: flex; flex-direction: column; gap: 3px; }
+    .pv-meta-grid span { opacity: 0.6; font-size: 11px; text-transform: uppercase; }
+    .pv-cover img { width: 100%; max-height: 70vh; object-fit: cover; display: block; }
+    .pv-hero-statement { font-size: clamp(26px, 4.2vw, 52px); line-height: 1.12; font-weight: 400; max-width: 24ch; margin: 0 0 24px; }
+    .pv-section-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.65; margin: 24px 0 16px; }
+    .pv-works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+    .pv-work-card { color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 10px; }
+    .pv-work-card__media { aspect-ratio: 4 / 3; background: #eee; overflow: hidden; }
+    .pv-work-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pv-work-card__meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; opacity: 0.7; margin-top: 4px; }
+    .pv-about-p { font-size: clamp(20px, 2.5vw, 32px); line-height: 1.28; max-width: 44ch; margin: 0 0 20px; }
+    .pv-about-section { margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.1); }
+    .pv-about-section h2 { font-size: 14px; text-transform: uppercase; opacity: 0.6; margin: 0 0 12px; }
+    .pv-list-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.06); font-size: 14px; }
+    .pv-contacts { display: flex; flex-direction: column; gap: 18px; font-size: 18px; }
+    .pv-contact-item { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+    .pv-contact-item > span { font-size: 13px; opacity: 0.6; min-width: 80px; }
+    .pv-credit { font-size: 13px; opacity: 0.7; margin-top: 20px; }
+    .pv-footer { display: flex; flex-wrap: wrap; gap: 18px; padding: 20px 24px; border-top: 1px solid rgba(0,0,0,0.08); font-size: 13px; }
+    .pv-footer a { color: inherit; }
+  </style>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pv-shell">
+  ${resolvedBodyHtml}
+  <script src="js/renderer.js"><\/script>
+</body>
+</html>`;
+
+    els.pvFrame.srcdoc = docHtml;
+    els.pvFrame.onload = () => {
+      try {
+        const doc = els.pvFrame.contentDocument;
+        if (!doc) return;
+        doc.addEventListener('click', (e) => {
+          const anchor = e.target.closest('a');
+          if (!anchor) return;
+          const href = anchor.getAttribute('href') || '';
+          if (/^https?:\/\//i.test(href) || /^(mailto:|tel:)/i.test(href)) return;
+          e.preventDefault();
+          if (href.startsWith('project.html?slug=')) {
+            const slug = decodeURIComponent(href.split('slug=')[1].split('&')[0]);
+            const idx = state.projects.findIndex((p) => p.slug === slug);
+            if (idx >= 0) {
+              state.selectedProjectIndex = idx;
+              state.preview.page = 'project';
+              syncPreviewToolbar();
+              renderPreviewDocument();
+            } else {
+              showToast(`Anteprima: progetto "${slug}" non trovato.`, 'info');
+            }
+          } else if (href.startsWith('about.html')) {
+            state.preview.page = 'about';
+            syncPreviewToolbar();
+            renderPreviewDocument();
+          } else if (href.startsWith('contacts.html')) {
+            state.preview.page = 'contacts';
+            syncPreviewToolbar();
+            renderPreviewDocument();
+          } else if (href.startsWith('index.html')) {
+            state.preview.page = 'home';
+            syncPreviewToolbar();
+            renderPreviewDocument();
+          } else if (href.startsWith('works.html')) {
+            showToast(`Link filtro attivo: ${href}`, 'info');
+          }
+        });
+      } catch (_) {
+        // Ignore cross-origin frame access if blocked
+      }
+    };
+  }
+
+  function syncPreviewToolbar() {
+    els.pvPageSelect.value = state.preview.page;
+    els.pvProjectSelect.innerHTML = '';
+    state.projects.forEach((p, idx) => {
+      els.pvProjectSelect.appendChild(
+        el('option', {
+          value: String(idx),
+          text: `${p.title.it || p.title.en || p.slug}`,
+        })
+      );
+    });
+    els.pvProjectSelect.value = String(state.selectedProjectIndex);
+    els.pvProjectSelect.hidden = state.preview.page !== 'project';
+
+    document.querySelectorAll('[data-pv-device]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.pvDevice === state.preview.device);
+    });
+    document.querySelectorAll('[data-pv-lang]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.pvLang === state.preview.lang);
+    });
+
+    els.pvStage.classList.toggle('preview-stage--desktop', state.preview.device === 'desktop');
+    els.pvStage.classList.toggle('preview-stage--mobile', state.preview.device === 'mobile');
+  }
+
+  function openPreview(defaultPage) {
+    if (!state.site) return;
+    if (defaultPage) {
+      state.preview.page = defaultPage;
+    } else if (state.activeTab === 'editor') {
+      state.preview.page = 'project';
+    } else if (state.activeTab === 'site') {
+      if (state.activeSiteSection === 'about') state.preview.page = 'about';
+      else if (state.activeSiteSection === 'contacts') state.preview.page = 'contacts';
+      else state.preview.page = 'home';
+    } else {
+      state.preview.page = 'project';
+    }
+
+    state.preview.open = true;
+    els.previewOverlay.hidden = false;
+    syncPreviewToolbar();
+    renderPreviewDocument();
+  }
+
+  function closePreview() {
+    state.preview.open = false;
+    els.previewOverlay.hidden = true;
+  }
+
+  /* ==========================================================================
+   * EVENT WIRING & BOOTSTRAP
+   * ========================================================================== */
+  function bindEvents() {
+    // Password show/hide
+    els.toggleTokenVisibility.addEventListener('click', () => {
+      const isPwd = els.loginToken.type === 'password';
+      els.loginToken.type = isPwd ? 'text' : 'password';
+      els.toggleTokenVisibility.textContent = isPwd ? 'Nascondi' : 'Mostra';
+    });
+
+    // Login form submit
+    els.loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showLoginError('');
+      const owner = els.loginOwner.value.trim();
+      const repo = els.loginRepo.value.trim();
+      const branch = els.loginBranch.value.trim();
+      const token = els.loginToken.value.trim();
+      const remember = els.loginRemember.checked;
+
+      if (!owner || !repo || !branch || !token) {
+        showLoginError('Compila Username, Repo, Branch e Token GitHub.');
+        return;
+      }
+
+      els.loginSubmitBtn.disabled = true;
+      els.loginSubmitBtn.textContent = 'Verifica in corso...';
+
+      try {
+        await verifyAndLoadFromGithub({ owner, repo, branch, token, remember });
+        writeStoredAuth(state.auth);
+        openEditorShell();
+        showToast(`Connesso come ${state.auth.userLogin}`, 'success');
+      } catch (err) {
+        showLoginError(err.message || 'Verifica GitHub fallita.');
+      } finally {
+        els.loginSubmitBtn.disabled = false;
+        els.loginSubmitBtn.textContent = 'Verifica Token e Accedi';
+      }
+    });
+
+    // Topbar actions
+    els.tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    els.btnLogout.addEventListener('click', logoutAndClearToken);
+    els.btnPublish.addEventListener('click', openPublishModal);
+    els.btnPreview.addEventListener('click', () => openPreview());
+    els.btnJsonMenu.addEventListener('click', openJsonModal);
+
+    els.btnReload.addEventListener('click', async () => {
+      if (state.isDirty && !window.confirm('Ricaricando da GitHub perderai le modifiche non pubblicate. Continuare?')) {
+        return;
+      }
+      els.btnReload.disabled = true;
+      try {
+        await verifyAndLoadFromGithub(state.auth);
+        switchTab(state.activeTab);
+        showToast('Dati ricaricati da GitHub.', 'success');
+      } catch (err) {
+        showToast(err.message || 'Errore ricaricamento.', 'error');
+      } finally {
+        els.btnReload.disabled = false;
+      }
+    });
+
+    // Link Popover controls
+    els.lpClose.addEventListener('click', closeLinkPopover);
+    els.lpCancel.addEventListener('click', closeLinkPopover);
+    els.lpApply.addEventListener('click', applyLinkPopover);
+    els.lpRemove.addEventListener('click', removeLinkPopover);
+
+    els.lpType.addEventListener('change', () => {
+      populateLinkTargets(els.lpType.value, null);
+    });
+    els.lpTargetSelect.addEventListener('change', () => {
+      els.lpUrl.value = els.lpTargetSelect.value;
+    });
+    els.lpCustomInput.addEventListener('input', () => {
+      let val = els.lpCustomInput.value.trim();
+      if (val && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) && !val.startsWith('mailto:')) {
+        val = `mailto:${val}`;
+      }
+      els.lpUrl.value = val;
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!els.linkPopover.hidden) closeLinkPopover();
+        else if (!els.jsonModal.hidden) closeJsonModal();
+        else if (!els.publishModal.hidden) closePublishModal();
+        else if (!els.previewOverlay.hidden) closePreview();
+      }
+    });
+
+    // JSON modal
+    els.jsonModalClose.addEventListener('click', closeJsonModal);
+    els.jsonModal.addEventListener('click', (e) => {
+      if (e.target === els.jsonModal) closeJsonModal();
+    });
+    els.btnExportSite.addEventListener('click', () => {
+      if (state.site) downloadJsonFile('site.json', state.site);
+    });
+    els.btnExportProjects.addEventListener('click', () => {
+      sortProjectsByOrder();
+      downloadJsonFile('projects.json', state.projects);
+    });
+    els.btnExportBundle.addEventListener('click', () => {
+      sortProjectsByOrder();
+      downloadJsonFile('portfolio-backup.json', {
+        exportedAt: new Date().toISOString(),
+        site: state.site,
+        projects: state.projects,
+      });
+    });
+    els.jsonImportInput.addEventListener('change', () => {
+      const f = els.jsonImportInput.files && els.jsonImportInput.files[0];
+      if (f) handleJsonImportFile(f);
+      els.jsonImportInput.value = '';
+    });
+
+    // Publish modal
+    els.publishModalClose.addEventListener('click', closePublishModal);
+    els.publishCancelBtn.addEventListener('click', closePublishModal);
+    els.publishConfirmBtn.addEventListener('click', executePublishToGithub);
+
+    // Live Preview controls
+    els.pvCloseBtn.addEventListener('click', closePreview);
+    els.pvRefreshBtn.addEventListener('click', renderPreviewDocument);
+    els.pvPageSelect.addEventListener('change', () => {
+      state.preview.page = els.pvPageSelect.value;
+      syncPreviewToolbar();
+      renderPreviewDocument();
+    });
+    els.pvProjectSelect.addEventListener('change', () => {
+      state.selectedProjectIndex = parseInt(els.pvProjectSelect.value, 10) || 0;
+      renderPreviewDocument();
+    });
+    document.querySelectorAll('[data-pv-device]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.preview.device = btn.dataset.pvDevice;
+        syncPreviewToolbar();
+      });
+    });
+    document.querySelectorAll('[data-pv-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.preview.lang = btn.dataset.pvLang;
+        syncPreviewToolbar();
+        renderPreviewDocument();
+      });
+    });
+
+    // Unsaved changes guard
+    window.addEventListener('beforeunload', (e) => {
+      if (state.isDirty || getReferencedPendingAssets().length > 0) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+  }
+
+  async function init() {
+    bindEvents();
+
+    const stored = readStoredAuth();
+    if (stored && stored.token) {
+      els.loginOwner.value = stored.owner || 'francescobertolo03-dev';
+      els.loginRepo.value = stored.repo || 'Prova-portfolio-1';
+      els.loginBranch.value = stored.branch || 'main';
+      els.loginToken.value = stored.token;
+      els.loginRemember.checked = Boolean(stored.remember);
+
+      els.loginSubmitBtn.disabled = true;
+      els.loginSubmitBtn.textContent = 'Verifica sessione in corso...';
+      try {
+        await verifyAndLoadFromGithub({
+          owner: els.loginOwner.value,
+          repo: els.loginRepo.value,
+          branch: els.loginBranch.value,
+          token: stored.token,
+          remember: stored.remember,
+        });
+        openEditorShell();
+      } catch (err) {
+        clearStoredAuth();
+        els.loginToken.value = '';
+        showLoginError(`Sessione precedente non valida: ${err.message}`);
+      } finally {
+        els.loginSubmitBtn.disabled = false;
+        els.loginSubmitBtn.textContent = 'Verifica Token e Accedi';
+      }
+    }
+  }
+
+  init();
+})();

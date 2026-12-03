@@ -6,37 +6,37 @@
   <title>Project — Francesco Bertolo</title>
   <meta name="description" content="Project detail by Francesco Bertolo.">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="./css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body data-page="project">
 
   <!-- Navbar -->
   <nav class="navbar" id="navbar">
-    <a href="index.html" class="logo">Francesco Bertolo</a>
+    <a href="./index.html" class="logo" id="siteLogo">Francesco Bertolo</a>
     <div class="nav-links nav-links--desktop">
-      <a href="works.html" class="nav-link nav-link--active" data-i18n="navWorks">works</a>
-      <a href="about.html" class="nav-link" data-i18n="navAbout">about</a>
-      <a href="contacts.html" class="nav-link" data-i18n="navContacts">contacts</a>
+      <a href="./works.html" class="nav-link nav-link--active" data-nav="works">works</a>
+      <a href="./about.html" class="nav-link" data-nav="about">about</a>
+      <a href="./contacts.html" class="nav-link" data-nav="contacts">contacts</a>
     </div>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">menu</button>
   </nav>
 
   <!-- Mobile Menu Overlay -->
   <div class="mobile-menu" id="mobileMenu">
-    <a href="works.html" class="mobile-menu__link" data-i18n="navWorks">works</a>
-    <a href="about.html" class="mobile-menu__link" data-i18n="navAbout">about</a>
-    <a href="contacts.html" class="mobile-menu__link" data-i18n="navContacts">contacts</a>
+    <a href="./works.html" class="mobile-menu__link" data-nav="works">works</a>
+    <a href="./about.html" class="mobile-menu__link" data-nav="about">about</a>
+    <a href="./contacts.html" class="mobile-menu__link" data-nav="contacts">contacts</a>
   </div>
 
   <main>
     <!-- Project Detail -->
-    <section class="project-detail">
+    <section class="project-detail" id="projectDetailSection">
       <!-- Hero Image -->
       <div class="project-detail__hero" data-anim="fade-up">
-        <div class="project-detail__hero-image" data-hover="true">
+        <div class="project-detail__hero-image" id="projectHeroImage" data-hover="true">
           <div class="project-detail__hero-placeholder">1</div>
         </div>
       </div>
@@ -44,103 +44,41 @@
       <!-- Project Info -->
       <div class="project-detail__info" data-anim="fade-up">
         <div class="project-detail__info-left">
-          <h1 class="project-detail__title" id="projectTitle">Multi [3][5]</h1>
+          <h1 class="project-detail__title" id="projectTitle"></h1>
         </div>
-        <div class="project-detail__info-right">
-          <p class="project-detail__description" id="projectDescription">Lorem ipsum dolor sit amet consectetur. Nec sollicitudin arcu sit a ipsum ut mi est fames. Feugiat ut ipsum consectetur lacus semper vivamus amet lacinia. Amet cursus viverra lobortis ac tortor lectus arcu. Eget metus.</p>
-          <p class="project-detail__description" id="projectDescription2">Lorem ipsum dolor sit amet consectetur. Nec sollicitudin arcu sit a ipsum ut mi est fames. Feugiat ut ipsum consectetur lacus semper vivamus amet lacinia. Amet cursus viverra lobortis ac tortor lectus arcu. Eget metus.</p>
+        <div class="project-detail__info-right" id="projectSubtitleWrap">
+          <p class="project-detail__description" id="projectSubtitle"></p>
         </div>
       </div>
 
       <!-- Meta Row -->
       <div class="project-detail__meta-row" data-anim="fade-up">
-        <div class="project-detail__meta-left">
-          <span class="project-detail__meta-item"><span class="project__meta-label">Client:</span> <em id="projectClient">Ambienti Sonori</em></span>
-          <span class="project-detail__meta-item"><span class="project__meta-label">Category:</span> <em id="projectCategory">Freelance</em></span>
-        </div>
-        <div class="project-detail__meta-right">
-          <span class="project-detail__meta-item"><span class="project__meta-label">Role:</span> <em id="projectRole">Product design / Brand identity / visual Design / Editorial</em></span>
-          <span class="project-detail__meta-item"><span class="project__meta-label">Year:</span> <em id="projectYear">2025</em></span>
-        </div>
+        <div class="project-detail__meta-left" id="projectMetaLeft"></div>
+        <div class="project-detail__meta-right" id="projectMetaRight"></div>
       </div>
 
-      <!-- Gallery -->
-      <div class="project-detail__gallery">
-        <div class="project-detail__gallery-full" data-anim="fade-up">
-          <div class="project-detail__gallery-placeholder"></div>
-        </div>
-        <div class="project-detail__gallery-full" data-anim="fade-up">
-          <div class="project-detail__gallery-placeholder"></div>
-        </div>
-
-        <!-- Description Block -->
-        <div class="project-detail__desc-block" data-anim="fade-up">
-          <div class="project-detail__desc-left">
-            <span class="project-detail__desc-label">Description:</span>
-          </div>
-          <div class="project-detail__desc-right">
-            <p>Lorem ipsum dolor sit amet consectetur. Ut fusce tortor montes in scelerisque mauris integer non facilisis. Eget dictum natoque etiam mauris urna ornare molestie. Donec pretium odio suspendisse sit lectus eu nisl. Odio viverra tempor sit in. Proin facilisi sed scelerisque eu molestie integer varius. Elit tellus vitae.</p>
-          </div>
-        </div>
-
-        <div class="project-detail__gallery-duo" data-anim="fade-up">
-          <div class="project-detail__gallery-placeholder"></div>
-          <div class="project-detail__gallery-placeholder"></div>
-        </div>
-
-        <div class="project-detail__gallery-special" data-anim="fade-up">
-          <div class="project-detail__gallery-col">
-            <div class="project-detail__gallery-placeholder project-detail__gallery-placeholder--half"></div>
-            <div class="project-detail__gallery-placeholder project-detail__gallery-placeholder--half"></div>
-          </div>
-          <div class="project-detail__gallery-placeholder project-detail__gallery-placeholder--tall"></div>
-        </div>
-
-        <div class="project-detail__gallery-trio" data-anim="fade-up">
-          <div class="project-detail__gallery-placeholder"></div>
-          <div class="project-detail__gallery-placeholder"></div>
-          <div class="project-detail__gallery-placeholder"></div>
-        </div>
-
-        <div class="project-detail__gallery-full" data-anim="fade-up">
-          <div class="project-detail__gallery-placeholder"></div>
-        </div>
-      </div>
+      <!-- Gallery (Modular Blocks) -->
+      <div class="project-detail__gallery" id="projectGallery"></div>
 
       <!-- Credits & See More -->
       <div class="project-detail__footer" data-anim="fade-up">
-        <div class="project-detail__credits">
-          <p class="project-detail__credits-label">Credits:</p>
-          <p>Product design, Brand identity, Visual Design, Editorial Design</p>
-        </div>
-        <div class="project-detail__see-more">
-          <span class="project-detail__see-more-label">See more:</span>
-          <a href="project.html?project=multi-3-5" class="project-detail__see-more-link">Multi [3][5]</a>
-          <a href="project.html?project=sottosuola" class="project-detail__see-more-link">Sottosuola [Research]</a>
-          <a href="project.html?project=ursus" class="project-detail__see-more-link">Ursus</a>
-          <a href="project.html?project=vnc-ring" class="project-detail__see-more-link">Vnc 925 Silver ring</a>
-          <a href="project.html?project=cubo" class="project-detail__see-more-link">Cubo</a>
-          <a href="project.html?project=kodama" class="project-detail__see-more-link">Kodama</a>
-        </div>
+        <div class="project-detail__credits" id="projectCredits"></div>
+        <div class="project-detail__see-more" id="projectSeeMore"></div>
       </div>
 
-      <!-- Footer CTA -->
+      <!-- Footer CTA (Prev / Next) -->
       <div class="project-detail__cta" data-anim="fade-up">
-        <a href="works.html" class="project-detail__cta-link" data-i18n="backToWorks"><span class="arrow arrow--left">←</span> Prev</a>
-        <a href="project.html?project=sottosuola" class="project-detail__cta-link" id="nextProjectLink" data-i18n="nextProject">Next <span class="arrow arrow--right">→</span></a>
+        <a href="./works.html" class="project-detail__cta-link" id="prevProjectLink"><span class="arrow arrow--left">←</span> Prev</a>
+        <a href="./works.html" class="project-detail__cta-link" id="nextProjectLink">Next <span class="arrow arrow--right">→</span></a>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
   <footer class="site-footer">
-    <div class="site-footer__inner">
-      <a href="mailto:work.francescobertolo@gmail.com" class="site-footer__link">work.francescobertolo@gmail.com</a>
-      <a href="tel:+393348779118" class="site-footer__link">+39 334 877 9118</a>
-      <a href="https://www.linkedin.com/in/francesco-bertolo-4ba6282b8/" target="_blank" rel="noopener noreferrer" class="site-footer__link">Linkedin</a>
-      <a href="https://www.instagram.com/francesco.bertolo__/" target="_blank" rel="noopener noreferrer" class="site-footer__link">Instagram</a>
-    </div>
+    <div class="site-footer__inner" id="siteFooter"></div>
   </footer>
+
   <!-- Language Selector -->
   <div class="lang-selector" role="group" aria-label="Language selection">
     <button class="lang-btn" data-lang="it" type="button">IT</button>
@@ -148,6 +86,7 @@
     <button class="lang-btn lang-btn--active" data-lang="en" type="button">EN</button>
   </div>
 
-  <script src="js/main.js?v=18"></script>
+  <script src="./js/renderer.js"></script>
+  <script src="./js/main.js"></script>
 </body>
 </html>

@@ -6,51 +6,34 @@
   <title>Contacts — Francesco Bertolo</title>
   <meta name="description" content="Contacts for Francesco Bertolo.">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="./css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body data-page="contacts">
 
   <!-- Navbar -->
   <nav class="navbar" id="navbar">
-    <a href="index.html" class="logo">Francesco Bertolo</a>
+    <a href="./index.html" class="logo" id="siteLogo">Francesco Bertolo</a>
     <div class="nav-links nav-links--desktop">
-      <a href="works.html" class="nav-link" data-i18n="navWorks">works</a>
-      <a href="about.html" class="nav-link" data-i18n="navAbout">about</a>
-      <a href="contacts.html" class="nav-link nav-link--active" data-i18n="navContacts">contacts</a>
+      <a href="./works.html" class="nav-link" data-nav="works">works</a>
+      <a href="./about.html" class="nav-link" data-nav="about">about</a>
+      <a href="./contacts.html" class="nav-link nav-link--active" data-nav="contacts">contacts</a>
     </div>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">menu</button>
   </nav>
 
   <!-- Mobile Menu Overlay -->
   <div class="mobile-menu" id="mobileMenu">
-    <a href="works.html" class="mobile-menu__link" data-i18n="navWorks">works</a>
-    <a href="about.html" class="mobile-menu__link" data-i18n="navAbout">about</a>
-    <a href="contacts.html" class="mobile-menu__link" data-i18n="navContacts">contacts</a>
+    <a href="./works.html" class="mobile-menu__link" data-nav="works">works</a>
+    <a href="./about.html" class="mobile-menu__link" data-nav="about">about</a>
+    <a href="./contacts.html" class="mobile-menu__link" data-nav="contacts">contacts</a>
   </div>
 
   <main class="page-contacts">
-    <h1 class="sr-only">Contacts — Francesco Bertolo</h1>
-
-    <section class="contacts-block" data-anim="fade-up">
-      <div class="contacts-block__group">
-        <p class="contacts-block__line">
-          Email: <a href="mailto:work.francescobertolo@gmail.com" class="contacts-link contacts-link--underline">work.francescobertolo@gmail.com</a>
-        </p>
-        <p class="contacts-block__line">
-          Tel: <a href="tel:+393348779118" class="contacts-link">+39 334 877 9118</a>
-        </p>
-      </div>
-
-      <div class="contacts-block__social">
-        <a href="https://www.linkedin.com/in/francesco-bertolo-4ba6282b8/" target="_blank" rel="noopener noreferrer" class="contacts-link contacts-link--underline">Linkedin</a>
-        <a href="https://www.instagram.com/francesco.bertolo__/" target="_blank" rel="noopener noreferrer" class="contacts-link contacts-link--underline">Instagram</a>
-      </div>
-
-      <p class="contacts-block__credit">(Website made by me using Figma and AI tools.)</p>
-    </section>
+    <h1 class="sr-only" id="contactsSrTitle">Contacts — Francesco Bertolo</h1>
+    <section class="contacts-block" id="contactsBlock" data-anim="fade-up"></section>
   </main>
 
   <!-- Language Selector -->
@@ -60,6 +43,7 @@
     <button class="lang-btn lang-btn--active" data-lang="en" type="button">EN</button>
   </div>
 
-  <script src="js/main.js?v=18"></script>
+  <script src="./js/renderer.js"></script>
+  <script src="./js/main.js"></script>
 </body>
 </html>

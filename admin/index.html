@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Portfolio CMS</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- ================= LOGIN VIEW ================= -->
+  <section id="loginView" class="login-screen">
+    <div class="login-card">
+      <div class="login-card__header">
+        <span class="badge badge--neutral">GitHub CMS</span>
+        <h1 class="login-card__title">Portfolio Admin</h1>
+        <p class="login-card__subtitle">
+          Gestisci testi bilingue, tassonomia, progetti, immagini WebP e pubblica direttamente su GitHub Pages.
+        </p>
+      </div>
+
+      <div class="security-note" role="note">
+        <strong>Sicurezza Repository Pubblico:</strong> il token non viene mai salvato nel codice o nei file JSON. Resta solo nel tuo browser.
+      </div>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <div class="form-row-2">
+          <div class="field">
+            <label class="field__label" for="loginOwner">Username / Owner</label>
+            <input id="loginOwner" class="input" type="text" value="francescobertolo03-dev" required autocomplete="username">
+          </div>
+          <div class="field">
+            <label class="field__label" for="loginRepo">Repository</label>
+            <input id="loginRepo" class="input" type="text" value="Prova-portfolio-1" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="loginBranch">Branch</label>
+          <input id="loginBranch" class="input" type="text" value="main" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="loginToken">GitHub Personal Access Token</label>
+          <div class="input-with-action">
+            <input id="loginToken" class="input" type="password" placeholder="ghp_... oppure github_pat_..." required autocomplete="off" spellcheck="false">
+            <button type="button" id="toggleTokenVisibility" class="btn btn--ghost btn--sm" aria-label="Mostra o nascondi token">Mostra</button>
+          </div>
+          <span class="field__hint">Richiede permesso <code>Contents: Read and write</code> (Fine-grained PAT) oppure scope <code>repo</code>.</span>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="loginRemember" type="checkbox">
+          <span>Ricorda su questo dispositivo <small class="muted">(off = solo questa sessione, on = localStorage)</small></span>
+        </label>
+
+        <div id="loginStatus" class="alert alert--error" hidden></div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn--primary btn--full">
+          Verifica Token e Accedi
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= APP SHELL ================= -->
+  <div id="appView" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar__left">
+        <div class="topbar__brand">
+          <span class="topbar__logo">CMS</span>
+          <div>
+            <div class="topbar__title">Portfolio Admin</div>
+            <div class="topbar__meta">
+              <span id="repoBadge" class="mono-pill"></span>
+              <span id="syncBadge" class="status-pill status-pill--clean">Sincronizzato</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="topbar__tabs" role="tablist" aria-label="Sezioni editor">
+        <button type="button" class="tab-btn is-active" data-tab="site" role="tab" aria-selected="true">
+          1. Sito &amp; Tassonomia
+        </button>
+        <button type="button" class="tab-btn" data-tab="projects" role="tab" aria-selected="false">
+          2. Progetti <span id="projectsCountBadge" class="tab-count">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="editor" role="tab" aria-selected="false">
+          3. Editor Progetto &amp; Blocchi
+        </button>
+      </nav>
+
+      <div class="topbar__actions">
+        <button type="button" id="btnPreview" class="btn btn--secondary btn--sm">
+          Anteprima Live
+        </button>
+        <button type="button" id="btnJsonMenu" class="btn btn--secondary btn--sm">
+          Esporta / Importa JSON
+        </button>
+        <button type="button" id="btnReload" class="btn btn--ghost btn--sm" title="Ricarica dati aggiornati da GitHub">
+          Ricarica
+        </button>
+        <button type="button" id="btnPublish" class="btn btn--primary btn--sm">
+          Pubblica su GitHub
+        </button>
+        <button type="button" id="btnLogout" class="btn btn--danger-outline btn--sm">
+          Disconnetti / Cancella Token
+        </button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- TAB 1: SITO & TASSONOMIA -->
+      <section id="panelSite" class="tab-panel" role="tabpanel"></section>
+
+      <!-- TAB 2: PROGETTI -->
+      <section id="panelProjects" class="tab-panel" role="tabpanel" hidden></section>
+
+      <!-- TAB 3: EDITOR PROGETTO & BLOCCHI -->
+      <section id="panelEditor" class="tab-panel" role="tabpanel" hidden></section>
+    </main>
+  </div>
+
+  <!-- ================= FLOATING LINK POPOVER ================= -->
+  <div id="linkPopover" class="popover" role="dialog" aria-label="Inserisci o modifica link" hidden>
+    <div class="popover__header">
+      <strong>Link rapido <code>[testo](url)</code></strong>
+      <button type="button" id="lpClose" class="icon-btn" aria-label="Chiudi">✕</button>
+    </div>
+    <div class="popover__body">
+      <div class="field">
+        <label class="field__label" for="lpText">Parola / Testo del link</label>
+        <input id="lpText" class="input input--sm" type="text" placeholder="es. prodotto">
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="lpType">Destinazione rapida</label>
+        <select id="lpType" class="select select--sm">
+          <option value="category">Filtro Categoria</option>
+          <option value="service">Filtro Servizio</option>
+          <option value="project">Progetto</option>
+          <option value="page">Pagina interna</option>
+          <option value="custom">URL / Email</option>
+        </select>
+      </div>
+
+      <div id="lpTargetSelectWrap" class="field">
+        <label class="field__label" for="lpTargetSelect">Seleziona voce</label>
+        <select id="lpTargetSelect" class="select select--sm"></select>
+      </div>
+
+      <div id="lpCustomWrap" class="field" hidden>
+        <label class="field__label" for="lpCustomInput">URL, Email o Tel</label>
+        <input id="lpCustomInput" class="input input--sm" type="text" placeholder="https://... oppure mailto:...">
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="lpUrl">URL finale generato</label>
+        <input id="lpUrl" class="input input--sm mono" type="text" placeholder="works.html?cat=...">
+      </div>
+    </div>
+    <div class="popover__footer">
+      <button type="button" id="lpRemove" class="btn btn--danger-outline btn--sm" hidden>Rimuovi Link</button>
+      <div class="popover__footer-right">
+        <button type="button" id="lpCancel" class="btn btn--ghost btn--sm">Annulla</button>
+        <button type="button" id="lpApply" class="btn btn--primary btn--sm">Applica</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= EXPORT / IMPORT MODAL ================= -->
+  <div id="jsonModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-card__header">
+        <h2 id="jsonModalTitle">Esporta / Importa JSON</h2>
+        <button type="button" id="jsonModalClose" class="icon-btn" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="modal-card__body">
+        <div class="modal-section">
+          <h3>Esporta (Download locale)</h3>
+          <p class="muted">Scarica i file JSON aggiornati con le modifiche correnti in memoria.</p>
+          <div class="btn-group">
+            <button type="button" id="btnExportSite" class="btn btn--secondary btn--sm">Scarica site.json</button>
+            <button type="button" id="btnExportProjects" class="btn btn--secondary btn--sm">Scarica projects.json</button>
+            <button type="button" id="btnExportBundle" class="btn btn--ghost btn--sm">Scarica Backup Completo</button>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="modal-section">
+          <h3>Importa JSON</h3>
+          <p class="muted">
+            Seleziona un file <code>site.json</code>, <code>projects.json</code> oppure un backup completo esportato dall'admin.
+            I dati verranno caricati nell'editor (ricorda poi di cliccare <strong>Pubblica su GitHub</strong>).
+          </p>
+          <label class="file-drop-mini">
+            <input id="jsonImportInput" type="file" accept=".json,application/json">
+            <span>Scegli un file <code>.json</code> dal computer</span>
+          </label>
+          <div id="jsonImportFeedback" class="alert" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PUBLISH MODAL ================= -->
+  <div id="publishModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="publishModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-card__header">
+        <h2 id="publishModalTitle">Pubblicazione su GitHub</h2>
+        <button type="button" id="publishModalClose" class="icon-btn" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="modal-card__body">
+        <div id="publishSummary" class="publish-summary"></div>
+        <div id="publishLog" class="publish-log"></div>
+        <div id="publishDoneBanner" class="alert alert--success" hidden></div>
+      </div>
+      <div class="modal-card__footer">
+        <button type="button" id="publishCancelBtn" class="btn btn--ghost btn--sm">Chiudi</button>
+        <button type="button" id="publishConfirmBtn" class="btn btn--primary btn--sm">Conferma e Pubblica</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIVE PREVIEW OVERLAY ================= -->
+  <div id="previewOverlay" class="preview-overlay" hidden>
+    <div class="preview-toolbar">
+      <div class="preview-toolbar__left">
+        <strong>Anteprima Live</strong>
+        <select id="pvPageSelect" class="select select--sm">
+          <option value="project">Scheda Progetto</option>
+          <option value="home">Home (Hero + Selected)</option>
+          <option value="about">About</option>
+          <option value="contacts">Contatti</option>
+        </select>
+        <select id="pvProjectSelect" class="select select--sm"></select>
+      </div>
+      <div class="preview-toolbar__center">
+        <div class="segmented" role="group" aria-label="Dispositivo">
+          <button type="button" class="segmented__btn is-active" data-pv-device="desktop">Desktop</button>
+          <button type="button" class="segmented__btn" data-pv-device="mobile">Mobile</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Lingua anteprima">
+          <button type="button" class="segmented__btn is-active" data-pv-lang="it">IT</button>
+          <button type="button" class="segmented__btn" data-pv-lang="en">EN</button>
+        </div>
+      </div>
+      <div class="preview-toolbar__right">
+        <button type="button" id="pvRefreshBtn" class="btn btn--ghost btn--sm">Aggiorna</button>
+        <button type="button" id="pvCloseBtn" class="btn btn--primary btn--sm">Torna all'Editor</button>
+      </div>
+    </div>
+    <div id="pvStage" class="preview-stage preview-stage--desktop">
+      <div class="preview-viewport">
+        <iframe id="pvFrame" class="preview-frame" title="Anteprima Live Portfolio"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATIONS ================= -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="../js/renderer.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

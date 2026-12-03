@@ -1,12 +1,59 @@
 /**
  * Francesco Bertolo — Portfolio
- * Main interactions, stable scroll animations, mobile menu, works filter, dynamic project data, and IT/EN toggle
+ * JSON-driven, bilingual (IT/EN) portfolio with modular blocks, live filtering, and stable animations.
  */
 
 (function () {
   'use strict';
 
+  const R = window.PortfolioRenderer;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const state = {
+    lang: 'en',
+    site: null,
+    projects: [],
+    worksFilter: {
+      selected: new Set(),
+    },
+    scrollObserver: null,
+    mobileMenuBound: false,
+    navbarScrollBound: false,
+    worksControlsBound: false,
+  };
+
+  function t(val) {
+    return R ? R.t(val, state.lang) : (typeof val === 'string' ? val : '');
+  }
+
+  function esc(str) {
+    return R ? R.escapeHtml(str) : String(str || '');
+  }
+
+  function sanitizeMediaUrl(src) {
+    if (!src || !R) return '';
+    const safe = R.sanitizeUrl(src);
+    return safe ? safe.href : '';
+  }
+
+  function getPublishedProjects() {
+    return state.projects
+      .filter((p) => p && p.status === 'published')
+      .slice()
+      .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+  }
+
+  function getCategoryLabel(catId) {
+    const list = (state.site && state.site.categories) || [];
+    const found = list.find((c) => c.id === catId);
+    return found ? t(found.label) : catId;
+  }
+
+  function getServiceLabel(serviceId) {
+    const list = (state.site && state.site.services) || [];
+    const found = list.find((s) => s.id === serviceId);
+    return found ? t(found.label) : serviceId;
+  }
 
   /* ----------------------------------------
      1. Scroll Reveal Animations (Stable)
@@ -20,7 +67,11 @@
       return;
     }
 
-    const observer = new IntersectionObserver(
+    if (state.scrollObserver) {
+      state.scrollObserver.disconnect();
+    }
+
+    state.scrollObserver = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
@@ -33,13 +84,11 @@
           obs.unobserve(el);
         });
       },
-      {
-        threshold: 0.01,
-        rootMargin: '0px',
-      }
+      { threshold: 0.01, rootMargin: '0px' }
     );
 
     animatedEls.forEach((el) => {
+      if (el.classList.contains('is-visible')) return;
       const rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.98) {
         const delay = parseInt(el.dataset.delay || '0', 10);
@@ -48,7 +97,7 @@
         }
         requestAnimationFrame(() => el.classList.add('is-visible'));
       } else {
-        observer.observe(el);
+        state.scrollObserver.observe(el);
       }
     });
   }
@@ -56,27 +105,32 @@
   /* ----------------------------------------
      2. Mobile Menu Toggle
      ---------------------------------------- */
-  let currentLang = 'en';
-
   function getMenuLabel(isOpen) {
-    if (currentLang === 'it') {
+    if (state.site && state.site.nav) {
+      return isOpen ? t(state.site.nav.closeMenuAria) : t(state.site.nav.openMenuAria);
+    }
+    if (state.lang === 'it') {
       return isOpen ? 'Chiudi menu' : 'Apri menu';
     }
     return isOpen ? 'Close menu' : 'Open menu';
   }
 
   function initMobileMenu() {
+    if (state.mobileMenuBound) return;
     const navToggle = document.getElementById('navToggle');
     const mobileMenu = document.getElementById('mobileMenu');
     if (!navToggle || !mobileMenu) return;
 
+    state.mobileMenuBound = true;
     const menuLinks = mobileMenu.querySelectorAll('.mobile-menu__link');
 
     function setMenuOpen(isOpen) {
       mobileMenu.classList.toggle('is-open', isOpen);
       navToggle.setAttribute('aria-expanded', String(isOpen));
       navToggle.setAttribute('aria-label', getMenuLabel(isOpen));
-      navToggle.textContent = isOpen ? 'close' : 'menu';
+      const openText = state.site && state.site.nav ? t(state.site.nav.menu) : 'menu';
+      const closeText = state.site && state.site.nav ? t(state.site.nav.close) : 'close';
+      navToggle.textContent = isOpen ? closeText : openText;
       document.body.style.overflow = isOpen ? 'hidden' : '';
     }
 
@@ -104,352 +158,23 @@
   }
 
   /* ----------------------------------------
-     3. Works Page Category Filter
-     ---------------------------------------- */
-  function initWorksFilter() {
-    const filterTags = document.querySelectorAll('.filter-tag[data-filter]');
-    const gridItems = document.querySelectorAll('.works-grid__item[data-category]');
-    const resetBtn = document.getElementById('filterReset');
-    if (!filterTags.length || !gridItems.length) return;
-
-    const validFilters = new Set(Array.from(filterTags).map((t) => t.dataset.filter));
-    let activeFilters = new Set();
-
-    function renderFilters() {
-      const isAll = activeFilters.size === 0;
-
-      filterTags.forEach((t) => {
-        const slug = t.dataset.filter;
-        const active = isAll ? slug === 'all' : activeFilters.has(slug);
-        t.classList.toggle('filter-tag--active', active);
-      });
-
-      gridItems.forEach((item) => {
-        const categories = (item.dataset.category || '').split(/\s+/);
-        const matches = isAll || categories.some((cat) => activeFilters.has(cat));
-        item.classList.toggle('is-hidden', !matches);
-        if (matches) {
-          item.classList.add('is-visible');
-        }
-      });
-
-      if (resetBtn) {
-        resetBtn.hidden = isAll;
-      }
-    }
-
-    function resetAll() {
-      activeFilters.clear();
-      renderFilters();
-    }
-
-    const initialFilter = new URLSearchParams(window.location.search).get('filter');
-    if (initialFilter) {
-      initialFilter
-        .split(',')
-        .map((s) => s.trim())
-        .filter((s) => s && s !== 'all' && validFilters.has(s))
-        .forEach((s) => activeFilters.add(s));
-    }
-    renderFilters();
-
-    filterTags.forEach((tag) => {
-      tag.addEventListener('click', (e) => {
-        e.preventDefault();
-        const slug = tag.dataset.filter;
-
-        if (slug === 'all') {
-          resetAll();
-          return;
-        }
-
-        if (activeFilters.has(slug)) {
-          activeFilters.delete(slug);
-        } else {
-          activeFilters.add(slug);
-        }
-        renderFilters();
-      });
-    });
-
-    if (resetBtn) {
-      resetBtn.addEventListener('click', resetAll);
-    }
-  }
-
-  /* ----------------------------------------
-     4. Dynamic Project Detail Loader
-     ---------------------------------------- */
-    const projectsData = {
-    'multi-3-5': {
-      title: 'Multi [3][5]',
-      description: 'Ambienti Sonori explores the intersection of sound and spatial acoustics through modular product architecture.',
-      client: 'Ambienti Sonori',
-      category: 'Freelance',
-      role: 'Product design / Brand identity / visual Design / Editorial',
-      year: '2025',
-      next: 'sottosuola',
-    },
-    sottosuola: {
-      title: 'Sottosuola [Research]',
-      description: 'An experimental research project studying circular construction techniques and bio-based soles for everyday urban footwear.',
-      client: 'Personal Research',
-      category: 'Case Study',
-      role: 'Product design / Material research / Brand identity',
-      year: '2025',
-      next: 'ursus',
-    },
-    ursus: {
-      title: 'Ursus — Work experience',
-      description: 'Art direction, editorial layout, and technical graphic system developed during work experience for precision cycling hardware.',
-      client: 'Ursus Cycling',
-      category: 'Work Experience',
-      role: 'Graphic Design / Editorial / Art Direction',
-      year: '2024',
-      next: 'vnc-ring',
-    },
-    'vnc-ring': {
-      title: 'Vnc 925 Silver ring',
-      description: 'Lost-wax cast 925 sterling silver ring combining organic surface erosion with architectural geometry.',
-      client: 'High Society',
-      category: 'Freelance',
-      role: 'Product Design / 3D Modeling / Prototyping',
-      year: '2025',
-      next: 'cubo',
-    },
-    cubo: {
-      title: 'Cubo — Sottosuola',
-      description: 'Interlocking raw aluminum and recycled rubber display system designed for pop-up installations.',
-      client: 'Sottosuola',
-      category: 'Exhibit Design',
-      role: 'Product Design / Exhibit Design',
-      year: '2025',
-      next: 'vnc-bracelet',
-    },
-    'vnc-bracelet': {
-      title: 'Vnc 925 Silver bracelet',
-      description: 'Custom-engineered clasp and modular silver links crafted for balanced weight and daily wear.',
-      client: 'High Society',
-      category: 'Freelance',
-      role: 'Product Design / 3D / Prototyping',
-      year: '2025',
-      next: 'flintstones',
-    },
-    flintstones: {
-      title: 'Flintstones',
-      description: 'Generative motion study translating stone-carved proportions into responsive web graphics.',
-      client: 'Personal Project',
-      category: 'Experimental',
-      role: 'Digital / Experimental / Graphic Design',
-      year: '2024',
-      next: 'la-voce-del-sid',
-    },
-    'la-voce-del-sid': {
-      title: 'La voce del Sid',
-      description: 'Visual identity and print poster series built around bold typographic contrast and rhythm.',
-      client: 'Sid Studio',
-      category: 'Adv',
-      role: 'Adv / Poster / Brand Identity',
-      year: '2024',
-      next: 'kodama',
-    },
-    kodama: {
-      title: 'Kodama',
-      description: 'Minimalist identity system pairing tactile paper stocks with restrained typographic hierarchy.',
-      client: 'Kodama',
-      category: 'Brand Identity',
-      role: 'Brand Identity / Editorial / Packaging',
-      year: '2025',
-      next: 'texture-research',
-    },
-    'texture-research': {
-      title: 'Texture Research',
-      description: 'Exploration of raw minerals, casting textures, and surface treatments for industrial applications.',
-      client: 'Personal Research',
-      category: 'Experimental',
-      role: 'Material Research / Experimental',
-      year: '2025',
-      next: 'area-ecotonale',
-    },
-    'area-ecotonale': {
-      title: 'Area Ecotonale',
-      description: 'Site-specific exhibition structure investigating ecological transitions between alpine materials.',
-      client: 'DC× Cortina Design Weekend',
-      category: 'Exhibit Design',
-      role: 'Exhibit Design / Spatial Architecture',
-      year: '2025',
-      next: 'cx-01',
-    },
-    'cx-01': {
-      title: 'CX-01',
-      description: 'Precision-milled aluminum housing and ergonomic interface engineered for studio environments.',
-      client: 'Personal Project',
-      category: 'Product Design',
-      role: 'Product Design / Prototyping',
-      year: '2025',
-      next: '816-custom',
-    },
-    '816-custom': {
-      title: '816 custom — Ambienti Sonori',
-      description: 'Bespoke acoustic enclosure balancing warm timber resonance with modular metal hardware.',
-      client: 'Ambienti Sonori',
-      category: 'Product Design',
-      role: 'Product Design / Acoustic Engineering',
-      year: '2026',
-      next: 'anatomia-del-peccato',
-    },
-    'anatomia-del-peccato': {
-      title: 'Anatomia Del Peccato',
-      description: 'Editorial advertising series built around dramatic chiaroscuro photography and stark typography.',
-      client: 'Editorial Campaign',
-      category: 'Adv',
-      role: 'Adv / Art Direction / Graphic Design',
-      year: '2024',
-      next: 'traforo-belts',
-    },
-    'traforo-belts': {
-      title: 'Traforo Belts — High Society',
-      description: 'Custom-cast metal hardware paired with precision-punched vegetable-tanned leather.',
-      client: 'High Society',
-      category: 'Product Design',
-      role: 'Product Design / Hardware Design',
-      year: '2025',
-      next: 'interferenza',
-    },
-    interferenza: {
-      title: 'Interferenza',
-      description: 'Architectural installation exploring perception, acoustic reflections, and visitor movement.',
-      client: 'DC× Cortina Design Weekend',
-      category: 'Exhibit Design',
-      role: 'Exhibit Design / Spatial Design',
-      year: '2024',
-      next: 'multi-3-5',
-    },
-  };
-
-  function initProjectDetail() {
-    const titleEl = document.getElementById('projectTitle');
-    if (!titleEl) return;
-
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get('project') || 'multi-3-5';
-    const data = projectsData[slug] || projectsData['multi-3-5'];
-
-    titleEl.textContent = data.title;
-    const descEl = document.getElementById('projectDescription');
-    const desc2El = document.getElementById('projectDescription2');
-    const clientEl = document.getElementById('projectClient');
-    const categoryEl = document.getElementById('projectCategory');
-    const roleEl = document.getElementById('projectRole');
-    const yearEl = document.getElementById('projectYear');
-    const nextLink = document.getElementById('nextProjectLink');
-
-    if (descEl) descEl.textContent = data.description;
-    if (desc2El && data.description2) {
-      desc2El.textContent = data.description2;
-    }
-    if (clientEl) clientEl.textContent = data.client;
-    if (categoryEl) categoryEl.textContent = data.category;
-    if (roleEl) roleEl.textContent = data.role;
-    if (yearEl) yearEl.textContent = data.year;
-    if (nextLink && data.next) {
-      nextLink.href = `project.html?project=${data.next}`;
-    }
-  }
-
-  /* ----------------------------------------
-     5. Language Selector (IT / EN)
-     ---------------------------------------- */
-  const translations = {
-    en: {
-      navWorks: 'works',
-      navAbout: 'about',
-      navContacts: 'contacts',
-      heroCta: 'Selected Works<br><span class="arrow arrow--down">↓</span>',
-      moreWorks: '<span class="arrow arrow--right">→</span> More Works <span class="arrow arrow--left">←</span>',
-      workTogether: '<span class="arrow arrow--right">→</span> Work Together <span class="arrow arrow--left">←</span>',
-      aboutExperience: 'Experience',
-      aboutEducation: 'Education',
-      aboutLanguage: 'Language',
-      aboutWorkTogether: '<span class="arrow arrow--down">↓</span><br>Work Together',
-      contactsTitle: 'Contacts',
-      filterAll: 'All',
-      filterReset: 'Reset filters ✕',
-      backToWorks: '<span class="arrow arrow--left">←</span> Prev',
-      nextProject: 'Next <span class="arrow arrow--right">→</span>',
-    },
-    it: {
-      navWorks: 'progetti',
-      navAbout: 'chi sono',
-      navContacts: 'contatti',
-      heroCta: 'Progetti Selezionati<br><span class="arrow arrow--down">↓</span>',
-      moreWorks: '<span class="arrow arrow--right">→</span> Altri Progetti <span class="arrow arrow--left">←</span>',
-      workTogether: '<span class="arrow arrow--right">→</span> Lavoriamo Insieme <span class="arrow arrow--left">←</span>',
-      aboutExperience: 'Esperienze',
-      aboutEducation: 'Formazione',
-      aboutLanguage: 'Lingue',
-      aboutWorkTogether: '<span class="arrow arrow--down">↓</span><br>Lavoriamo Insieme',
-      contactsTitle: 'Contatti',
-      filterAll: 'Tutti',
-      filterReset: 'Reset filtri ✕',
-      backToWorks: '<span class="arrow arrow--left">←</span> Prec',
-      nextProject: 'Succ <span class="arrow arrow--right">→</span>',
-    },
-  };
-
-  function initLanguageSelector() {
-    const buttons = document.querySelectorAll('.lang-btn[data-lang]');
-    const navToggle = document.getElementById('navToggle');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (!buttons.length) return;
-
-    function applyLanguage(lang) {
-      currentLang = translations[lang] ? lang : 'en';
-      const dict = translations[currentLang];
-      document.documentElement.lang = currentLang;
-      localStorage.setItem('fb_lang', currentLang);
-
-      buttons.forEach((btn) => {
-        btn.classList.toggle('lang-btn--active', btn.dataset.lang === currentLang);
-      });
-
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.dataset.i18n;
-        if (dict[key]) {
-          el.innerHTML = dict[key];
-        }
-      });
-
-      if (navToggle && mobileMenu) {
-        const isOpen = mobileMenu.classList.contains('is-open');
-        navToggle.setAttribute('aria-label', getMenuLabel(isOpen));
-      }
-    }
-
-    const savedLang = localStorage.getItem('fb_lang') || 'en';
-    applyLanguage(savedLang);
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyLanguage(btn.dataset.lang);
-      });
-    });
-  }
-
-  /* ----------------------------------------
-     6. Project Hover Preview Slideshow
+     3. Hover Preview Slideshow
      ---------------------------------------- */
   function initHoverSlideshow() {
-    const hoverContainers = document.querySelectorAll('.project__image[data-hover="true"], .project-detail__hero-image[data-hover="true"]');
+    const hoverContainers = document.querySelectorAll(
+      '.project__image[data-hover="true"], .works-grid__image[data-hover="true"], .project-detail__hero-image[data-hover="true"]'
+    );
     if (!hoverContainers.length) return;
 
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (!canHover || prefersReducedMotion) return;
 
     hoverContainers.forEach((container) => {
+      if (container.dataset.hoverBound === 'true') return;
+      container.dataset.hoverBound = 'true';
+
       let slides = container.querySelectorAll('.project__slide');
-      if (!slides.length) {
-        // Build 4-step preview cycle dynamically matching the Figma component
+      if (!slides.length && !container.querySelector('img')) {
         const baseLabel =
           container.querySelector('.project__image-placeholder, .works-grid__placeholder, .project-detail__hero-placeholder')?.textContent?.trim() || '1';
         const frag = document.createDocumentFragment();
@@ -462,6 +187,8 @@
         container.appendChild(frag);
         slides = container.querySelectorAll('.project__slide');
       }
+
+      if (!slides.length) return;
 
       let index = 0;
       let timer = null;
@@ -493,13 +220,15 @@
   }
 
   /* ----------------------------------------
-     7. Hide Navbar on Scroll Down, Show on Scroll Up
+     4. Hide Navbar on Scroll Down
      ---------------------------------------- */
   function initNavbarScroll() {
+    if (state.navbarScrollBound) return;
     const navbar = document.getElementById('navbar');
     const mobileMenu = document.getElementById('mobileMenu');
     if (!navbar) return;
 
+    state.navbarScrollBound = true;
     let lastY = Math.max(window.scrollY || window.pageYOffset || 0, 0);
     let ticking = false;
 
@@ -540,15 +269,662 @@
   }
 
   /* ----------------------------------------
-     Init
+     5. Shared Chrome (Nav, Footer, SEO)
      ---------------------------------------- */
-  document.addEventListener('DOMContentLoaded', () => {
-    initScrollAnimations();
-    initMobileMenu();
-    initWorksFilter();
-    initProjectDetail();
-    initLanguageSelector();
+  function renderSharedChrome() {
+    const site = state.site;
+    if (!site) return;
+
+    const logo = document.getElementById('siteLogo');
+    if (logo && site.brandName) {
+      logo.textContent = site.brandName;
+    }
+
+    document.querySelectorAll('[data-nav]').forEach((el) => {
+      const key = el.dataset.nav;
+      if (site.nav && site.nav[key]) {
+        el.textContent = t(site.nav[key]);
+      }
+    });
+
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (navToggle && mobileMenu && site.nav) {
+      const isOpen = mobileMenu.classList.contains('is-open');
+      navToggle.textContent = isOpen ? t(site.nav.close) : t(site.nav.menu);
+      navToggle.setAttribute('aria-label', getMenuLabel(isOpen));
+    }
+
+    const footerEl = document.getElementById('siteFooter');
+    if (footerEl && site.footer && Array.isArray(site.footer.links)) {
+      footerEl.innerHTML = site.footer.links
+        .map((item) => {
+          const safe = R.sanitizeUrl(item.url);
+          if (!safe) return '';
+          const targetAttr = safe.isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+          return `<a href="${esc(safe.href)}"${targetAttr} class="site-footer__link">${esc(t(item.label))}</a>`;
+        })
+        .join('');
+    }
+
+    // Update page <title> and <meta name="description"> for non-project pages
+    const page = document.body.dataset.page;
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (site.seo) {
+      if (page === 'home') {
+        document.title = t(site.seo.homeTitle);
+        if (descMeta) descMeta.setAttribute('content', t(site.seo.homeDescription));
+      } else if (page === 'works') {
+        document.title = t(site.seo.worksTitle);
+        if (descMeta) descMeta.setAttribute('content', t(site.seo.worksDescription));
+      } else if (page === 'about') {
+        document.title = t(site.seo.aboutTitle);
+        if (descMeta) descMeta.setAttribute('content', t(site.seo.aboutDescription));
+      } else if (page === 'contacts') {
+        document.title = t(site.seo.contactsTitle);
+        if (descMeta) descMeta.setAttribute('content', t(site.seo.contactsDescription));
+      }
+    }
+  }
+
+  /* ----------------------------------------
+     6. Media Helper (Cover + Hover Slides)
+     ---------------------------------------- */
+  function renderCardMedia(project, indexNumber, placeholderClass) {
+    const coverSrc = sanitizeMediaUrl(project.cover);
+    const slides = Array.isArray(project.hoverSlides)
+      ? project.hoverSlides.map(sanitizeMediaUrl).filter(Boolean)
+      : [];
+
+    if (coverSrc) {
+      const altText = esc(t(project.title));
+      const slidesHtml = slides.length
+        ? [coverSrc, ...slides]
+            .map(
+              (src, idx) =>
+                `<div class="project__slide${idx === 0 ? ' is-active' : ''}"><img src="${esc(src)}" alt="${altText}" loading="lazy"></div>`
+            )
+            .join('')
+        : '';
+      return `<img src="${esc(coverSrc)}" alt="${altText}" loading="lazy">${slidesHtml}`;
+    }
+
+    return `<div class="${placeholderClass}">${indexNumber}</div>`;
+  }
+
+  /* ----------------------------------------
+     7. Home Page
+     ---------------------------------------- */
+  function renderHome() {
+    const site = state.site;
+    if (!site) return;
+
+    const heroStatementEl = document.getElementById('heroStatement');
+    if (heroStatementEl && site.home) {
+      heroStatementEl.innerHTML = R.renderRichText(t(site.home.heroStatement), {
+        linkClass: 'hero__word hero__word--underline',
+        breaks: false,
+      });
+    }
+
+    const heroCtaEl = document.getElementById('heroCta');
+    if (heroCtaEl && site.home) {
+      heroCtaEl.innerHTML = `${esc(t(site.home.heroCta))}<br><span class="arrow arrow--down">↓</span>`;
+    }
+
+    const moreWorksEl = document.getElementById('moreWorksLink');
+    if (moreWorksEl && site.home) {
+      moreWorksEl.innerHTML = `<span class="arrow arrow--right">→</span> ${esc(t(site.home.moreWorks))} <span class="arrow arrow--left">←</span>`;
+    }
+
+    const listEl = document.getElementById('selectedWorksList');
+    if (listEl) {
+      const featured = getPublishedProjects().filter((p) => p.featured === true);
+      const clientLabel = esc(t(site.home && site.home.clientLabel) || 'Client:');
+      const serviceLabel = esc(t(site.home && site.home.serviceLabel) || 'Service:');
+
+      listEl.innerHTML = featured
+        .map((p, idx) => {
+          const num = idx + 1;
+          const title = esc(t(p.title));
+          const client = esc(t(p.client));
+          const service = esc(getServiceLabel(p.service));
+          const href = `./project.html?slug=${encodeURIComponent(p.slug)}`;
+
+          return `
+            <article class="project" data-anim="fade-up">
+              <div class="project__header">
+                <h2 class="project__title">${title}</h2>
+                <div class="project__meta">
+                  <span class="project__meta-item"><span class="project__meta-label">${clientLabel}</span> <em>${client}</em></span>
+                  <span class="project__meta-item"><span class="project__meta-label">${serviceLabel}</span> <em>${service}</em></span>
+                </div>
+              </div>
+              <a href="${href}" class="project__image-link">
+                <div class="project__image" data-hover="true">
+                  ${renderCardMedia(p, num, 'project__image-placeholder')}
+                </div>
+              </a>
+            </article>
+          `;
+        })
+        .join('');
+    }
+  }
+
+  /* ----------------------------------------
+     8. Works Page (Multi-select Prototype Filter Bar + URL Sync)
+     ---------------------------------------- */
+  const CATEGORY_TO_FILTERS = {
+    product: ['product-design', '3d', 'prototyping', 'exhibit-design'],
+    communication: ['graphic-design', 'brand-identity', 'adv', 'editorial', 'poster', 'digital'],
+    experimental: ['experimental'],
+  };
+
+  function normalizeSlug(val) {
+    return String(val || '')
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, '-');
+  }
+
+  function getProjectFilterTokens(project) {
+    const tokens = new Set();
+    if (project.service) tokens.add(normalizeSlug(project.service));
+    (project.categories || []).forEach((c) => tokens.add(normalizeSlug(c)));
+    (project.tags || []).forEach((tag) => {
+      if (typeof tag === 'string') {
+        tokens.add(normalizeSlug(tag));
+      } else if (tag && typeof tag === 'object') {
+        if (tag.en) tokens.add(normalizeSlug(tag.en));
+        if (tag.it) tokens.add(normalizeSlug(tag.it));
+      }
+    });
+    const ctxEn = project.meta && project.meta.context && project.meta.context.en;
+    if (ctxEn) {
+      const ctxSlug = normalizeSlug(ctxEn);
+      tokens.add(ctxSlug);
+      if (ctxSlug === 'freelance') tokens.add('freelancer');
+    }
+    if (tokens.has('freelance')) tokens.add('freelancer');
+    return tokens;
+  }
+
+  function syncWorksUrl() {
+    const params = new URLSearchParams(window.location.search);
+    params.delete('cat');
+    if (state.worksFilter.selected.size > 0) {
+      params.set('filter', Array.from(state.worksFilter.selected).join(','));
+    } else {
+      params.delete('filter');
+    }
+    const qs = params.toString();
+    const newUrl = `${window.location.pathname}${qs ? '?' + qs : ''}`;
+    window.history.replaceState(null, '', newUrl);
+  }
+
+  function matchesWorksFilter(project) {
+    const selected = state.worksFilter.selected;
+    if (selected.size === 0) return true;
+    const tokens = getProjectFilterTokens(project);
+    for (const slug of selected) {
+      if (tokens.has(slug)) return true;
+    }
+    return false;
+  }
+
+  function renderWorksGridOnly() {
+    const gridEl = document.getElementById('worksGridContainer');
+    const resetBtn = document.getElementById('filterReset');
+    if (!gridEl) return;
+
+    const published = getPublishedProjects();
+    const filtered = published.filter(matchesWorksFilter);
+
+    if (resetBtn) {
+      resetBtn.hidden = state.worksFilter.selected.size === 0;
+    }
+
+    if (!filtered.length) {
+      const emptyText = state.site && state.site.works ? t(state.site.works.emptyState) : 'No projects found.';
+      gridEl.innerHTML = `<p class="works-empty">${esc(emptyText)}</p>`;
+      return;
+    }
+
+    gridEl.innerHTML = filtered
+      .map((p, idx) => {
+        const title = esc(t(p.title));
+        const serviceLabel = esc(getServiceLabel(p.service));
+        const href = `./project.html?slug=${encodeURIComponent(p.slug)}`;
+
+        return `
+          <article class="works-grid__item is-visible" data-anim="fade-up">
+            <a href="${href}" class="works-grid__image-link">
+              <div class="works-grid__image" data-hover="true">
+                ${renderCardMedia(p, idx + 1, 'works-grid__placeholder')}
+              </div>
+            </a>
+            <div class="works-grid__info">
+              <h2 class="works-grid__title">${title}</h2>
+              <span class="works-grid__category">${serviceLabel}</span>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
     initHoverSlideshow();
+  }
+
+  function renderWorks() {
+    const site = state.site;
+    if (!site) return;
+
+    const catRow = document.getElementById('worksCategoryFilters');
+    const resetBtn = document.getElementById('filterReset');
+    const bottomCta = document.getElementById('worksBottomCta');
+    const srTitle = document.getElementById('worksSrTitle');
+
+    if (srTitle && site.seo) {
+      srTitle.textContent = t(site.seo.worksTitle);
+    }
+
+    if (bottomCta && site.works) {
+      bottomCta.innerHTML = `<span class="arrow arrow--right">→</span> ${esc(t(site.works.workTogether))} <span class="arrow arrow--left">←</span>`;
+    }
+
+    if (resetBtn && site.works) {
+      resetBtn.textContent = t(site.works.resetFilters);
+    }
+
+    if (catRow) {
+      const allLabel = esc(t(site.works.allCategories));
+      const filterList = (site.works && Array.isArray(site.works.filters)) ? site.works.filters : [];
+      const items = [{ id: 'all', label: allLabel }].concat(
+        filterList.map((f) => ({ id: f.id, label: esc(t(f.label)) }))
+      );
+      const isAll = state.worksFilter.selected.size === 0;
+
+      catRow.innerHTML = items
+        .map((item, idx) => {
+          const isActive = item.id === 'all' ? isAll : state.worksFilter.selected.has(item.id);
+          const activeClass = isActive ? ' filter-tag--active' : ' filter-tag--underline';
+          const sep = idx > 0 ? '<span class="filter-sep">/</span>' : '';
+          return `${sep}<a href="#" class="filter-tag${activeClass}" data-filter="${esc(item.id)}">${item.label}</a>`;
+        })
+        .join('');
+
+      catRow.querySelectorAll('.filter-tag[data-filter]').forEach((tag) => {
+        tag.addEventListener('click', (e) => {
+          e.preventDefault();
+          const slug = tag.dataset.filter;
+          if (slug === 'all') {
+            state.worksFilter.selected.clear();
+          } else if (state.worksFilter.selected.has(slug)) {
+            state.worksFilter.selected.delete(slug);
+          } else {
+            state.worksFilter.selected.add(slug);
+          }
+          syncWorksUrl();
+          renderWorks();
+        });
+      });
+    }
+
+    if (!state.worksControlsBound) {
+      state.worksControlsBound = true;
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.worksFilter.selected.clear();
+          syncWorksUrl();
+          renderWorks();
+        });
+      }
+    }
+
+    renderWorksGridOnly();
+  }
+
+  function initWorksParamsFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const filterList = (state.site.works && Array.isArray(state.site.works.filters)) ? state.site.works.filters : [];
+    const validFilters = new Set(filterList.map((f) => f.id));
+
+    const filterParam = params.get('filter');
+    if (filterParam) {
+      filterParam
+        .split(',')
+        .map((s) => s.trim())
+        .filter((s) => s && s !== 'all' && validFilters.has(s))
+        .forEach((s) => state.worksFilter.selected.add(s));
+    }
+
+    const catParam = params.get('cat');
+    if (catParam && CATEGORY_TO_FILTERS[catParam]) {
+      CATEGORY_TO_FILTERS[catParam].forEach((slug) => {
+        if (validFilters.has(slug)) state.worksFilter.selected.add(slug);
+      });
+    }
+  }
+
+  /* ----------------------------------------
+     9. Project Detail Page
+     ---------------------------------------- */
+  function renderProjectDetail() {
+    const site = state.site;
+    const published = getPublishedProjects();
+    if (!site || !published.length) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedSlug = params.get('slug') || params.get('project');
+    let currentIndex = requestedSlug
+      ? published.findIndex((p) => p.slug === requestedSlug || p.id === requestedSlug)
+      : 0;
+
+    const titleEl = document.getElementById('projectTitle');
+    const subtitleEl = document.getElementById('projectSubtitle');
+    const heroImageEl = document.getElementById('projectHeroImage');
+    const metaLeftEl = document.getElementById('projectMetaLeft');
+    const metaRightEl = document.getElementById('projectMetaRight');
+    const galleryEl = document.getElementById('projectGallery');
+    const creditsEl = document.getElementById('projectCredits');
+    const seeMoreEl = document.getElementById('projectSeeMore');
+    const prevLink = document.getElementById('prevProjectLink');
+    const nextLink = document.getElementById('nextProjectLink');
+
+    if (currentIndex === -1) {
+      if (titleEl) titleEl.textContent = t(site.projectDetail.notFoundTitle);
+      if (subtitleEl) {
+        subtitleEl.innerHTML = R.renderRichText(t(site.projectDetail.notFoundText), { linkClass: 'rich-link' });
+      }
+      if (galleryEl) galleryEl.innerHTML = '';
+      if (metaLeftEl) metaLeftEl.innerHTML = '';
+      if (metaRightEl) metaRightEl.innerHTML = '';
+      if (creditsEl) creditsEl.innerHTML = '';
+      return;
+    }
+
+    const project = published[currentIndex];
+    const pd = site.projectDetail || {};
+
+    document.title = `${t(project.title)}${t(site.seo && site.seo.projectTitleSuffix)}`;
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) descMeta.setAttribute('content', t(project.subtitle));
+
+    if (heroImageEl) {
+      heroImageEl.dataset.hoverBound = '';
+      heroImageEl.innerHTML = renderCardMedia(project, currentIndex + 1, 'project-detail__hero-placeholder');
+    }
+
+    if (titleEl) titleEl.textContent = t(project.title);
+    const subtitleWrapEl = document.getElementById('projectSubtitleWrap');
+    if (subtitleWrapEl) {
+      const rawSubtitle = t(project.subtitle);
+      const paragraphs = rawSubtitle ? rawSubtitle.split(/\n\s*\n/) : [];
+      subtitleWrapEl.innerHTML = paragraphs
+        .map((p) => `<p class="project-detail__description">${R.renderRichText(p.trim(), { linkClass: 'rich-link' })}</p>`)
+        .join('');
+    } else if (subtitleEl) {
+      subtitleEl.innerHTML = R.renderRichText(t(project.subtitle), { linkClass: 'rich-link' });
+    }
+
+    if (metaLeftEl && metaRightEl) {
+      const catNames = (project.categories || []).map(getCategoryLabel).join(' / ');
+      const serviceName = getServiceLabel(project.service);
+      const roleText = t(project.meta && project.meta.roleOrCourse);
+      const contextText = t(project.meta && project.meta.context);
+
+      metaLeftEl.innerHTML = `
+        <span class="project-detail__meta-item"><span class="project__meta-label">${esc(t(pd.clientLabel))}</span> <em>${esc(t(project.client))}</em></span>
+        <span class="project-detail__meta-item"><span class="project__meta-label">${esc(t(pd.categoryLabel))}</span> <em>${esc(contextText || catNames || serviceName)}</em></span>
+      `;
+
+      metaRightEl.innerHTML = `
+        <span class="project-detail__meta-item"><span class="project__meta-label">${esc(t(pd.roleLabel))}</span> <em>${esc(roleText || serviceName)}</em></span>
+        <span class="project-detail__meta-item"><span class="project__meta-label">${esc(t(pd.yearLabel))}</span> <em>${esc(project.year)}</em></span>
+      `;
+    }
+
+    if (galleryEl) {
+      galleryEl.innerHTML = R.renderProjectBlocks(project.blocks, state.lang);
+    }
+
+    if (creditsEl) {
+      const creditsText = t(project.credits) || t(project.meta && project.meta.roleOrCourse);
+      creditsEl.innerHTML = creditsText
+        ? `<p class="project-detail__credits-label">${esc(t(pd.creditsLabel))}</p><p>${esc(creditsText)}</p>`
+        : '';
+    }
+
+    if (seeMoreEl) {
+      const others = published.filter((p) => p.slug !== project.slug).slice(0, 6);
+      seeMoreEl.innerHTML = `
+        <span class="project-detail__see-more-label">${esc(t(pd.seeMoreLabel))}</span>
+        ${others
+          .map(
+            (p) =>
+              `<a href="./project.html?slug=${encodeURIComponent(p.slug)}" class="project-detail__see-more-link">${esc(t(p.title))}</a>`
+          )
+          .join('')}
+      `;
+    }
+
+    const prevIndex = (currentIndex - 1 + published.length) % published.length;
+    const nextIndex = (currentIndex + 1) % published.length;
+    const prevProj = published[prevIndex];
+    const nextProj = published[nextIndex];
+
+    if (prevLink && prevProj) {
+      prevLink.href = `./project.html?slug=${encodeURIComponent(prevProj.slug)}`;
+      prevLink.innerHTML = `<span class="arrow arrow--left">←</span> ${esc(t(pd.prev))}`;
+    }
+
+    if (nextLink && nextProj) {
+      nextLink.href = `./project.html?slug=${encodeURIComponent(nextProj.slug)}`;
+      nextLink.innerHTML = `${esc(t(pd.next))} <span class="arrow arrow--right">→</span>`;
+    }
+  }
+
+  /* ----------------------------------------
+     10. About Page
+     ---------------------------------------- */
+  function renderAbout() {
+    const about = state.site && state.site.about;
+    if (!about) return;
+
+    const p1 = document.getElementById('aboutParagraph1');
+    const p2 = document.getElementById('aboutParagraph2');
+    if (p1) {
+      p1.innerHTML = R.renderRichText(t(about.paragraph1), { linkClass: 'about-hero__link', breaks: false });
+    }
+    if (p2) {
+      p2.innerHTML = R.renderRichText(t(about.paragraph2), { linkClass: 'about-hero__link', breaks: false });
+    }
+
+    const expHead = document.getElementById('aboutExperienceHeading');
+    const eduHead = document.getElementById('aboutEducationHeading');
+    const langHead = document.getElementById('aboutLanguageHeading');
+    if (expHead && about.headings) expHead.textContent = t(about.headings.experience);
+    if (eduHead && about.headings) eduHead.textContent = t(about.headings.education);
+    if (langHead && about.headings) langHead.textContent = t(about.headings.language);
+
+    const expTable = document.getElementById('aboutExperienceTable');
+    if (expTable && Array.isArray(about.experiences)) {
+      expTable.innerHTML = about.experiences
+        .map((exp) => {
+          const safe = R.sanitizeUrl(exp.url);
+          const companyHtml = safe
+            ? `<a href="${esc(safe.href)}"${safe.isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''} class="about-table__cell about-table__cell--strong">${esc(t(exp.company))}</a>`
+            : `<span class="about-table__cell about-table__cell--strong">${esc(t(exp.company))}</span>`;
+
+          return `
+            <div class="about-table__row">
+              ${companyHtml}
+              <span class="about-table__cell">${esc(t(exp.role))}</span>
+              <span class="about-table__cell about-table__cell--italic">${esc(t(exp.type))}</span>
+              <span class="about-table__cell">${esc(exp.year)}</span>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    const eduList = document.getElementById('aboutEducationList');
+    if (eduList && Array.isArray(about.education)) {
+      eduList.innerHTML = about.education
+        .map(
+          (edu) => `
+          <div class="about-edu__item">
+            <p class="about-edu__school">${esc(t(edu.school))}</p>
+            <p class="about-edu__degree">${esc(t(edu.degree))}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    const langList = document.getElementById('aboutLanguageList');
+    if (langList && Array.isArray(about.languages)) {
+      langList.innerHTML = about.languages.map((l) => `<li>${esc(t(l))}</li>`).join('');
+    }
+
+    const ctaLink = document.getElementById('aboutWorkTogetherLink');
+    if (ctaLink) {
+      ctaLink.innerHTML = `<span class="arrow arrow--down">↓</span><br>${esc(t(about.cta))}`;
+    }
+  }
+
+  /* ----------------------------------------
+     11. Contacts Page
+     ---------------------------------------- */
+  function renderContacts() {
+    const contacts = state.site && state.site.contacts;
+    if (!contacts) return;
+
+    const srTitle = document.getElementById('contactsSrTitle');
+    if (srTitle && state.site.seo) {
+      srTitle.textContent = t(state.site.seo.contactsTitle);
+    }
+
+    const block = document.getElementById('contactsBlock');
+    if (!block) return;
+
+    const socialsHtml = (contacts.socials || [])
+      .map((soc) => {
+        const safe = R.sanitizeUrl(soc.url);
+        if (!safe) return '';
+        const target = safe.isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a href="${esc(safe.href)}"${target} class="contacts-link contacts-link--underline">${esc(t(soc.label))}</a>`;
+      })
+      .join('');
+
+    block.innerHTML = `
+      <div class="contacts-block__group">
+        <p class="contacts-block__line">
+          ${esc(t(contacts.emailLabel))} <a href="mailto:${esc(contacts.email)}" class="contacts-link contacts-link--underline">${esc(contacts.email)}</a>
+        </p>
+        <p class="contacts-block__line">
+          ${esc(t(contacts.phoneLabel))} <a href="tel:${esc(contacts.phone.replace(/\s+/g, ''))}" class="contacts-link">${esc(contacts.phone)}</a>
+        </p>
+      </div>
+      <div class="contacts-block__social">${socialsHtml}</div>
+      <p class="contacts-block__credit">${R.renderRichText(t(contacts.credit), { linkClass: 'rich-link' })}</p>
+    `;
+  }
+
+  /* ----------------------------------------
+     12. Language Selector & Page Render Dispatch
+     ---------------------------------------- */
+  function renderCurrentPage() {
+    renderSharedChrome();
+
+    const page = document.body.dataset.page;
+    if (page === 'home') renderHome();
+    else if (page === 'works') renderWorks();
+    else if (page === 'project') renderProjectDetail();
+    else if (page === 'about') renderAbout();
+    else if (page === 'contacts') renderContacts();
+
+    initScrollAnimations();
+    initHoverSlideshow();
+  }
+
+  function applyLanguage(lang, updateUrl) {
+    state.lang = lang === 'it' ? 'it' : 'en';
+    document.documentElement.lang = state.lang;
+    localStorage.setItem('fb_lang', state.lang);
+
+    document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
+      btn.classList.toggle('lang-btn--active', btn.dataset.lang === state.lang);
+    });
+
+    if (updateUrl) {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('lang')) {
+        params.set('lang', state.lang);
+        const qs = params.toString();
+        window.history.replaceState(null, '', `${window.location.pathname}${qs ? '?' + qs : ''}`);
+      }
+    }
+
+    if (state.site) {
+      renderCurrentPage();
+    }
+  }
+
+  function initLanguageSelector() {
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = params.get('lang');
+    const savedLang = localStorage.getItem('fb_lang');
+    const initialLang =
+      urlLang === 'it' || urlLang === 'en'
+        ? urlLang
+        : savedLang === 'it' || savedLang === 'en'
+          ? savedLang
+          : 'en';
+
+    applyLanguage(initialLang, false);
+
+    document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.dataset.lang, true);
+      });
+    });
+  }
+
+  /* ----------------------------------------
+     13. Bootstrap (Fetch JSON with anti-cache)
+     ---------------------------------------- */
+  async function loadData() {
+    const cacheBust = Date.now();
+    const [siteRes, projectsRes] = await Promise.all([
+      fetch(`./data/site.json?t=${cacheBust}`, { cache: 'no-store' }),
+      fetch(`./data/projects.json?t=${cacheBust}`, { cache: 'no-store' }),
+    ]);
+
+    if (!siteRes.ok || !projectsRes.ok) {
+      throw new Error('Failed to load portfolio JSON data');
+    }
+
+    state.site = await siteRes.json();
+    const projectsJson = await projectsRes.json();
+    state.projects = Array.isArray(projectsJson) ? projectsJson : [];
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    initMobileMenu();
     initNavbarScroll();
+    initLanguageSelector();
+
+    try {
+      await loadData();
+      if (document.body.dataset.page === 'works') {
+        initWorksParamsFromUrl();
+      }
+      renderCurrentPage();
+    } catch (err) {
+      console.error(err);
+      initScrollAnimations();
+    }
   });
 })();

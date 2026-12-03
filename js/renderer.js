@@ -1,0 +1,252 @@
+/**
+ * Francesco Bertolo — Portfolio Modular Renderer
+ * Reusable in the public site and future /admin live preview.
+ */
+(function (global) {
+  'use strict';
+
+  const ALLOWED_WIDTHS = new Set(['full-bleed', 'wide', 'narrow']);
+  const ALLOWED_RATIOS = new Set(['50-50', '40-60', '60-40', '30-70']);
+  const ALLOWED_SPACINGS = new Set(['none', 'small', 'medium', 'large']);
+  const ALLOWED_ALIGNS = new Set(['left', 'center', 'right']);
+  const ALLOWED_ASPECTS = new Set(['auto', '16-9', '4-3', '1-1', '4-5', '7-8', '9-16']);
+
+  function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function sanitizeUrl(rawUrl) {
+    if (typeof rawUrl !== 'string') return null;
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return null;
+
+    // Strip control chars and whitespace before checking scheme
+    const normalized = trimmed.replace(/[\u0000-\u0020]+/g, '').toLowerCase();
+    if (
+      normalized.startsWith('javascript:') ||
+      normalized.startsWith('data:') ||
+      normalized.startsWith('vbscript:')
+    ) {
+      return null;
+    }
+
+    const isHttp = /^https?:\/\//i.test(trimmed);
+    const isContact = /^(mailto:|tel:)/i.test(trimmed);
+    const isRelative =
+      trimmed.startsWith('./') ||
+      trimmed.startsWith('../') ||
+      trimmed.startsWith('/') ||
+      trimmed.startsWith('#') ||
+      !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed);
+
+    if (!isHttp && !isContact && !isRelative) {
+      return null;
+    }
+
+    return {
+      href: trimmed,
+      isExternal: isHttp,
+    };
+  }
+
+  /**
+   * Resolve a bilingual value { it, en } with fallback to the other language.
+   */
+  function t(value, lang) {
+    if (value == null) return '';
+    if (typeof value === 'string' || typeof value === 'number') {
+      return String(value);
+    }
+    if (typeof value === 'object') {
+      const targetLang = lang === 'it' ? 'it' : 'en';
+      const fallbackLang = targetLang === 'it' ? 'en' : 'it';
+      const primary = typeof value[targetLang] === 'string' ? value[targetLang].trim() : '';
+      if (primary) return value[targetLang];
+      const fallback = typeof value[fallbackLang] === 'string' ? value[fallbackLang].trim() : '';
+      return fallback ? value[fallbackLang] : '';
+    }
+    return '';
+  }
+
+  /**
+   * Safely render rich text with inline [label](url) links.
+   * Escapes HTML and blocks javascript:/data:/vbscript: URLs.
+   */
+  function renderRichText(str, options) {
+    if (str == null) return '';
+    const opts = options || {};
+    const linkClass = opts.linkClass ? String(opts.linkClass) : 'rich-link';
+    const allowBreaks = opts.breaks !== false;
+    const input = String(str);
+    const pattern = /\[([^\]]+)\]\(([^)]+)\)/g;
+
+    let result = '';
+    let lastIndex = 0;
+    let match;
+
+    while ((match = pattern.exec(input)) !== null) {
+      const plainChunk = escapeHtml(input.slice(lastIndex, match.index));
+      result += allowBreaks ? plainChunk.replace(/\n/g, '<br>') : plainChunk;
+
+      const linkText = escapeHtml(match[1]);
+      const safe = sanitizeUrl(match[2]);
+      if (safe) {
+        const targetAttr = safe.isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+        const classAttr = linkClass ? ` class="${escapeHtml(linkClass)}"` : '';
+        result += `<a href="${escapeHtml(safe.href)}"${classAttr}${targetAttr}>${linkText}</a>`;
+      } else {
+        result += linkText;
+      }
+
+      lastIndex = pattern.lastIndex;
+    }
+
+    const tail = escapeHtml(input.slice(lastIndex));
+    result += allowBreaks ? tail.replace(/\n/g, '<br>') : tail;
+    return result;
+  }
+
+  function buildBlockClasses(baseClass, layout, extraClasses) {
+    const cfg = layout || {};
+    const width = ALLOWED_WIDTHS.has(cfg.width) ? cfg.width : 'wide';
+    const spacing = ALLOWED_SPACINGS.has(cfg.spacing) ? cfg.spacing : 'medium';
+    const textAlign = ALLOWED_ALIGNS.has(cfg.textAlign) ? cfg.textAlign : 'left';
+    const aspectRatio = ALLOWED_ASPECTS.has(cfg.aspectRatio) ? cfg.aspectRatio : 'auto';
+
+    const classes = [
+      'project-block',
+      baseClass,
+      `block--width-${width}`,
+      `block--spacing-${spacing}`,
+      `block--align-${textAlign}`,
+      `block--aspect-${aspectRatio}`,
+    ];
+
+    if (Array.isArray(extraClasses)) {
+      extraClasses.forEach((cls) => {
+        if (cls) classes.push(cls);
+      });
+    }
+
+    return classes.join(' ');
+  }
+
+  function renderMediaFrame(item, lang) {
+    const src = item && typeof item.src === 'string' ? item.src.trim() : '';
+    const safeMedia = src ? sanitizeUrl(src) : null;
+    const alt = escapeHtml(t(item && item.alt, lang));
+    const captionRaw = t(item && item.caption, lang);
+    const captionHtml = captionRaw
+      ? `<figcaption class="project-block__caption">${renderRichText(captionRaw, { linkClass: 'rich-link' })}</figcaption>`
+      : '';
+
+    const mediaEl = safeMedia
+      ? `<div class="project-block__media"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}" loading="lazy"></div>`
+      : '<div class="project-block__media"><div class="project-detail__gallery-placeholder"></div></div>';
+
+    return `<figure class="project-block__figure">${mediaEl}${captionHtml}</figure>`;
+  }
+
+  function renderBlock(block, lang, options) {
+    if (!block || typeof block !== 'object') return '';
+    const animateAttr = options && options.animate === false ? '' : ' data-anim="fade-up"';
+    const layout = block.layout || {};
+
+    switch (block.type) {
+      case 'text': {
+        const label = t(block.label, lang);
+        const text = t(block.text, lang);
+        const cls = buildBlockClasses('project-block--text', layout);
+        const labelHtml = label
+          ? `<div class="project-detail__desc-left"><span class="project-detail__desc-label">${escapeHtml(label)}</span></div>`
+          : '';
+        const bodyHtml = `<div class="project-detail__desc-right"><p>${renderRichText(text, { linkClass: 'rich-link' })}</p></div>`;
+        return `<div class="${cls}"${animateAttr}><div class="project-detail__desc-block project-block__text-inner">${labelHtml}${bodyHtml}</div></div>`;
+      }
+
+      case 'image-single': {
+        const cls = buildBlockClasses('project-block--image-single', layout);
+        return `<div class="${cls}"${animateAttr}>${renderMediaFrame(block, lang)}</div>`;
+      }
+
+      case 'image-grid': {
+        const colsRaw = parseInt(block.columns, 10);
+        const cols = colsRaw >= 2 && colsRaw <= 4 ? colsRaw : 2;
+        const items = Array.isArray(block.items) ? block.items : [];
+        const cls = buildBlockClasses('project-block--image-grid', layout, [`block--cols-${cols}`]);
+        const frames = items.map((item) => renderMediaFrame(item, lang)).join('');
+        return `<div class="${cls}"${animateAttr}><div class="project-block__grid">${frames}</div></div>`;
+      }
+
+      case 'special':
+      case 'image-asymmetric': {
+        const items = Array.isArray(block.items) ? block.items : [];
+        const cls = buildBlockClasses('project-block--special', layout);
+        const renderSlot = (item, extraClass) => {
+          const src = item && typeof item.src === 'string' ? item.src.trim() : '';
+          const safeMedia = src ? sanitizeUrl(src) : null;
+          const alt = escapeHtml(t(item && item.alt, lang));
+          if (safeMedia) {
+            return `<div class="project-block__media ${extraClass}"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}" loading="lazy"></div>`;
+          }
+          return `<div class="project-detail__gallery-placeholder ${extraClass}"></div>`;
+        };
+        return `<div class="${cls}"${animateAttr}>
+          <div class="project-detail__gallery-special project-block__special-inner">
+            <div class="project-detail__gallery-col">
+              ${renderSlot(items[0], 'project-detail__gallery-placeholder--half')}
+              ${renderSlot(items[1], 'project-detail__gallery-placeholder--half')}
+            </div>
+            ${renderSlot(items[2], 'project-detail__gallery-placeholder--tall')}
+          </div>
+        </div>`;
+      }
+
+      case 'split': {
+        const ratio = ALLOWED_RATIOS.has(layout.ratio) ? layout.ratio : '50-50';
+        const extra = [`block--ratio-${ratio}`];
+        if (layout.reverse) extra.push('block--reverse');
+        const cls = buildBlockClasses('project-block--split', layout, extra);
+        const label = t(block.label, lang);
+        const text = t(block.text, lang);
+        const labelHtml = label ? `<h3 class="project-block__split-label">${escapeHtml(label)}</h3>` : '';
+        const textHtml = `<p class="project-block__split-text">${renderRichText(text, { linkClass: 'rich-link' })}</p>`;
+
+        return `<div class="${cls}"${animateAttr}>
+          <div class="project-block__split-inner">
+            <div class="project-block__split-media">${renderMediaFrame(block, lang)}</div>
+            <div class="project-block__split-content">${labelHtml}${textHtml}</div>
+          </div>
+        </div>`;
+      }
+
+      case 'spacer': {
+        const spacing = ALLOWED_SPACINGS.has(layout.spacing) ? layout.spacing : 'medium';
+        return `<div class="project-block project-block--spacer block--spacing-${spacing}" aria-hidden="true"></div>`;
+      }
+
+      default:
+        return '';
+    }
+  }
+
+  function renderProjectBlocks(blocks, lang, options) {
+    if (!Array.isArray(blocks) || !blocks.length) return '';
+    return blocks.map((block) => renderBlock(block, lang, options)).join('');
+  }
+
+  global.PortfolioRenderer = {
+    escapeHtml: escapeHtml,
+    sanitizeUrl: sanitizeUrl,
+    t: t,
+    renderRichText: renderRichText,
+    renderBlock: renderBlock,
+    renderProjectBlocks: renderProjectBlocks,
+  };
+})(window);
