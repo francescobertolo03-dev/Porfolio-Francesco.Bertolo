@@ -95,6 +95,12 @@
         navToggle.focus();
       }
     });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 767 && mobileMenu.classList.contains('is-open')) {
+        setMenuOpen(false);
+      }
+    });
   }
 
   /* ----------------------------------------
@@ -331,6 +337,7 @@
 
     titleEl.textContent = data.title;
     const descEl = document.getElementById('projectDescription');
+    const desc2El = document.getElementById('projectDescription2');
     const clientEl = document.getElementById('projectClient');
     const categoryEl = document.getElementById('projectCategory');
     const roleEl = document.getElementById('projectRole');
@@ -338,6 +345,9 @@
     const nextLink = document.getElementById('nextProjectLink');
 
     if (descEl) descEl.textContent = data.description;
+    if (desc2El && data.description2) {
+      desc2El.textContent = data.description2;
+    }
     if (clientEl) clientEl.textContent = data.client;
     if (categoryEl) categoryEl.textContent = data.category;
     if (roleEl) roleEl.textContent = data.role;

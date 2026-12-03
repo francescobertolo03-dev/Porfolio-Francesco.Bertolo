@@ -485,9 +485,9 @@ img {
 }
 
 .filter-reset {
-  font-size: 16px;
+  font-size: 22.4px;
   font-weight: var(--font-weight-regular);
-  letter-spacing: -0.32px;
+  letter-spacing: -0.45px;
   color: var(--color-accent);
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
@@ -651,6 +651,11 @@ img {
   font-weight: var(--font-weight-regular);
   line-height: 22px;
   letter-spacing: -0.4px;
+}
+
+.project-detail__meta-right > .project-detail__meta-item:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .project-detail__meta-item em {
@@ -1060,6 +1065,15 @@ a.about-table__cell--strong:hover {
   gap: 4px;
 }
 
+.contacts-block__credit {
+  margin-top: 28px;
+  font-size: 16.8px;
+  font-weight: var(--font-weight-regular);
+  line-height: 22px;
+  letter-spacing: -0.34px;
+  color: var(--color-muted);
+}
+
 .contacts-link {
   font-size: clamp(24px, 3.1vw, 50px);
   font-weight: var(--font-weight-regular);
@@ -1338,6 +1352,15 @@ a.about-table__cell--strong:hover {
     text-decoration-thickness: 3px;
   }
 
+  .works-filter__actions {
+    margin-top: 14px;
+  }
+
+  .filter-reset {
+    font-size: 22.4px;
+    padding: 6px 0;
+  }
+
   /* Works grid */
   .works-grid {
     padding-top: 58px;
@@ -1420,6 +1443,7 @@ a.about-table__cell--strong:hover {
 
   .about-cta__link {
     font-size: 47px;
+    letter-spacing: -0.94px;
   }
 
   /* Contacts */
@@ -1443,6 +1467,11 @@ a.about-table__cell--strong:hover {
     font-size: 38px;
     line-height: 49px;
     letter-spacing: -0.76px;
+  }
+
+  .contacts-block__line .contacts-link[href^="mailto:"] {
+    display: block;
+    margin-top: 4px;
   }
 
   .contacts-block__social {
@@ -1533,6 +1562,11 @@ a.about-table__cell--strong:hover {
 
   .project-detail__cta-link {
     font-size: 47px;
+    letter-spacing: -0.94px;
+  }
+
+  .projects__more-link {
+    letter-spacing: -0.94px;
   }
 
   .project-detail__gallery-trio {
@@ -1686,7 +1720,7 @@ a.about-table__cell--strong:hover {
   }
 
   .project__meta-item:first-child,
-  .project__meta-label {
+  .project__meta .project__meta-label {
     display: none;
   }
 
@@ -1733,6 +1767,19 @@ a.about-table__cell--strong:hover {
   .filter-tag--active,
   .filter-tag--active:hover {
     text-decoration-thickness: 2px;
+  }
+
+  .works-filter__actions {
+    margin-top: 12px;
+  }
+
+  .filter-reset {
+    font-size: 19.6px;
+    letter-spacing: -0.39px;
+    padding: 8px 0;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   /* Works grid */
@@ -1866,6 +1913,7 @@ a.about-table__cell--strong:hover {
 
   .about-cta__link {
     font-size: 31px;
+    letter-spacing: -0.62px;
   }
 
   .about-cta__link .arrow--down {
@@ -1944,48 +1992,55 @@ a.about-table__cell--strong:hover {
     padding-top: 64px;
   }
 
-  .project-detail__hero-placeholder {
+  .project-detail__hero-placeholder,
+  .project-detail__hero-image .project__slide {
     font-size: 72px;
   }
 
   .project-detail__info {
     grid-template-columns: 1fr;
-    padding: 106px 16px 26px;
-    gap: 28px;
+    padding: 40px 16px 36px;
+    gap: 24px;
   }
 
   .project-detail__info-right {
     padding-top: 0;
+    gap: 20px;
   }
 
   .project-detail__title {
-    font-size: 28px;
-    line-height: 36px;
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.64px;
   }
 
   .project-detail__description {
     padding-top: 0;
-    font-size: 16px;
-    line-height: 21px;
-    letter-spacing: -0.32px;
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: -0.36px;
   }
 
   .project-detail__meta-row {
     grid-template-columns: 1fr;
-    padding: 0 16px 16px;
-    gap: 10px;
+    padding: 0 16px 24px;
+    gap: 12px;
   }
 
   .project-detail__meta-left,
   .project-detail__meta-right {
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
+  }
+
+  .project-detail__meta-right > .project-detail__meta-item:last-child {
+    order: -1;
   }
 
   .project-detail__meta-item {
-    font-size: 14px;
-    line-height: 18px;
-    letter-spacing: -0.28px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.32px;
   }
 
   .project-detail__gallery {
@@ -2055,6 +2110,7 @@ a.about-table__cell--strong:hover {
 
   .project-detail__cta-link {
     font-size: 31px;
+    letter-spacing: -0.62px;
   }
 
   .projects__more {
@@ -2062,7 +2118,8 @@ a.about-table__cell--strong:hover {
   }
 
   .projects__more-link {
-    font-size: 31px;
+    font-size: clamp(24px, 7.2vw, 31px);
+    letter-spacing: -0.62px;
   }
 
   .projects__more-link .arrow--right {
