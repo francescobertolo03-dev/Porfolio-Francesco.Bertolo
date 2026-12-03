@@ -869,6 +869,35 @@ img {
   color: #bdbdbd;
 }
 
+/* --- Site Footer --- */
+.site-footer {
+  width: 100%;
+  padding: 20px 100px 20px 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.site-footer__link {
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  line-height: 20px;
+  letter-spacing: -0.28px;
+  color: var(--color-meta);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.site-footer__link:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* --- About Page --- */
 .page-about {
   padding: var(--navbar-height-desktop) 20px 0;
@@ -1596,6 +1625,10 @@ a.about-table__cell--strong:hover {
   .projects__more-link {
     font-size: 47px;
   }
+
+  .site-footer {
+    padding: 18px 90px 18px 20px;
+  }
 }
 
 /* ========================================
@@ -2172,6 +2205,20 @@ a.about-table__cell--strong:hover {
     font-size: 16px;
     line-height: 17.6px;
     letter-spacing: -0.32px;
+  }
+
+  .site-footer {
+    padding: 16px 84px 16px 16px;
+  }
+
+  .site-footer__inner {
+    gap: 6px 16px;
+  }
+
+  .site-footer__link {
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: -0.26px;
   }
 }
 
