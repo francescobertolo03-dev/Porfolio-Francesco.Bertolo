@@ -149,7 +149,7 @@ img {
 }
 
 .logo {
-  font-size: 28px;
+  font-size: 20pt;
   font-weight: var(--font-weight-medium);
   letter-spacing: -0.28px;
   white-space: nowrap;
@@ -167,7 +167,7 @@ img {
 }
 
 .nav-link {
-  font-size: 24px;
+  font-size: 20pt;
   font-weight: var(--font-weight-regular);
   letter-spacing: -0.12px;
   color: var(--color-text);
@@ -482,7 +482,7 @@ img {
 
 /* Works Grid */
 .works-grid {
-  padding: 60px 0 100px;
+  padding: 60px 0 0;
 }
 
 .works-grid__container {
@@ -778,7 +778,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 114px 40px;
+  padding: 0 40px;
   height: 310px;
 }
 
@@ -991,7 +991,7 @@ a.about-table__cell--strong:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 400px;
+  height: 310px;
 }
 
 .about-cta__link {
@@ -1230,12 +1230,12 @@ a.about-table__cell--strong:hover {
   }
 
   .logo {
-    font-size: 22px;
+    font-size: 20pt;
     letter-spacing: -0.22px;
   }
 
   .nav-link {
-    font-size: 20px;
+    font-size: 20pt;
     letter-spacing: -0.1px;
   }
 
@@ -1332,7 +1332,7 @@ a.about-table__cell--strong:hover {
 
   /* About */
   .page-about {
-    padding: 62px 20px 60px;
+    padding: 62px 20px 0;
   }
 
   .about-hero {
@@ -1390,8 +1390,8 @@ a.about-table__cell--strong:hover {
   }
 
   .about-cta {
-    height: auto;
-    padding: 80px 0 60px;
+    height: 310px;
+    padding: 0;
   }
 
   .about-cta__link {
@@ -1502,6 +1502,11 @@ a.about-table__cell--strong:hover {
     line-height: 21px;
   }
 
+  .project-detail__cta {
+    height: 310px;
+    padding: 0 20px;
+  }
+
   .project-detail__cta-link {
     font-size: 36px;
   }
@@ -1520,6 +1525,8 @@ a.about-table__cell--strong:hover {
   .lang-selector {
     right: 20px;
     bottom: 20px;
+    background: transparent;
+    padding: 0;
   }
 
   .lang-btn, .lang-sep {
@@ -1543,7 +1550,7 @@ a.about-table__cell--strong:hover {
   }
 
   .logo {
-    font-size: 17px;
+    font-size: 20pt;
     font-weight: var(--font-weight-medium);
     letter-spacing: -0.17px;
   }
@@ -1557,7 +1564,7 @@ a.about-table__cell--strong:hover {
     align-items: center;
     justify-content: flex-end;
     height: 44px;
-    font-size: 17px;
+    font-size: 20pt;
     color: var(--color-text);
     letter-spacing: -0.34px;
     padding: 0 0 0 12px;
@@ -1697,7 +1704,7 @@ a.about-table__cell--strong:hover {
 
   /* About */
   .page-about {
-    padding: 64px 16px 60px;
+    padding: 64px 16px 0;
   }
 
   .about-hero {
@@ -1799,11 +1806,31 @@ a.about-table__cell--strong:hover {
   }
 
   .about-cta {
-    padding: 60px 0;
+    height: 160px;
+    padding: 0;
   }
 
   .about-cta__link {
     font-size: 24px;
+  }
+
+  .about-cta__link .arrow--down {
+    margin-bottom: 8px;
+    animation-name: arrowDownBounceMobile;
+  }
+
+  .hero__cta-link .arrow--down {
+    margin-top: 6px;
+    animation-name: arrowDownBounceMobile;
+  }
+
+  @keyframes arrowDownBounceMobile {
+    0%, 42.8%, 100% {
+      transform: translate3d(0, -2px, 0);
+    }
+    50%, 92.8% {
+      transform: translate3d(0, 4px, 0);
+    }
   }
 
   /* Contacts */
@@ -1819,6 +1846,12 @@ a.about-table__cell--strong:hover {
     gap: 48px;
   }
 
+  .contacts-block__group {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
   .contacts-block__line {
     font-size: 24px;
     line-height: 31px;
@@ -1826,12 +1859,19 @@ a.about-table__cell--strong:hover {
     word-break: break-word;
   }
 
-  .contacts-block__line .contacts-link {
+  .contacts-block__line .contacts-link[href^="mailto:"] {
     display: block;
     font-size: 21px;
     line-height: 27px;
     letter-spacing: -0.42px;
     margin-top: 6px;
+  }
+
+  .contacts-block__line .contacts-link[href^="tel:"] {
+    display: inline;
+    font-size: 24px;
+    line-height: 31px;
+    letter-spacing: -0.48px;
   }
 
   .contacts-block__social .contacts-link {
@@ -1955,8 +1995,8 @@ a.about-table__cell--strong:hover {
     flex-direction: row;
     justify-content: space-between;
     gap: 20px;
-    height: auto;
-    padding: 40px 16px 60px;
+    height: 160px;
+    padding: 0 16px;
   }
 
   .project-detail__cta-link {
@@ -1971,12 +2011,50 @@ a.about-table__cell--strong:hover {
     font-size: 24px;
   }
 
+  .projects__more-link .arrow--right {
+    margin-right: 10px;
+    animation-name: arrowRightBounceMobile;
+  }
+
+  .projects__more-link .arrow--left {
+    margin-left: 10px;
+    animation-name: arrowLeftBounceMobile;
+  }
+
+  .project-detail__cta-link .arrow--left {
+    margin-right: 8px;
+    animation-name: arrowLeftBounceMobile;
+  }
+
+  .project-detail__cta-link .arrow--right {
+    margin-left: 8px;
+    animation-name: arrowRightBounceMobile;
+  }
+
+  @keyframes arrowRightBounceMobile {
+    0%, 42.8%, 100% {
+      transform: translate3d(-2px, 0, 0);
+    }
+    50%, 92.8% {
+      transform: translate3d(4px, 0, 0);
+    }
+  }
+
+  @keyframes arrowLeftBounceMobile {
+    0%, 42.8%, 100% {
+      transform: translate3d(2px, 0, 0);
+    }
+    50%, 92.8% {
+      transform: translate3d(-4px, 0, 0);
+    }
+  }
+
   /* Lang selector */
   .lang-selector {
     right: 16px;
     bottom: 16px;
-    background: var(--color-bg);
-    padding: 6px;
+    background: transparent;
+    padding: 0;
   }
 
   .lang-btn, .lang-sep {
