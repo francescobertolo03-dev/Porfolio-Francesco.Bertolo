@@ -1590,7 +1590,7 @@ a.about-table__cell--strong:hover {
   .hero {
     padding: 64px 16px 0;
     min-height: 100svh;
-    justify-content: flex-start;
+    justify-content: space-between;
     gap: 0;
   }
 
@@ -1617,7 +1617,7 @@ a.about-table__cell--strong:hover {
     height: auto;
     min-height: 0;
     max-height: none;
-    padding: 48px 0 48px;
+    padding: 40px 0 110px;
     opacity: 1;
     transform: none;
     transition: none;
@@ -1640,9 +1640,11 @@ a.about-table__cell--strong:hover {
 
   .project__header {
     padding: 0 16px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
   }
 
   .project__title {
@@ -1652,16 +1654,27 @@ a.about-table__cell--strong:hover {
   }
 
   .project__meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: flex-end;
+    text-align: right;
+    flex: 1 0 0;
+    gap: 0;
+  }
+
+  .project__meta-item:first-child {
+    display: none;
   }
 
   .project__meta-item {
     font-size: 12px;
     line-height: 16px;
     letter-spacing: -0.24px;
-    white-space: normal;
+    white-space: nowrap;
+  }
+
+  .project__meta-label {
+    color: var(--color-text-light);
   }
 
   .project__image-link {
@@ -1669,11 +1682,11 @@ a.about-table__cell--strong:hover {
   }
 
   .project__image {
-    aspect-ratio: 16 / 11;
+    aspect-ratio: 1400 / 788;
   }
 
   .project__image-placeholder {
-    font-size: 96px;
+    font-size: 128px;
   }
 
   /* Works filter */
