@@ -1731,13 +1731,13 @@ a.about-table__cell--strong:hover {
     white-space: nowrap;
   }
 
-  .project__meta-item em {
+  .project__meta .project__meta-item em {
     font-style: normal;
-    color: var(--color-text-light);
+    color: var(--color-meta);
   }
 
   .project__image-link {
-    margin-top: 10px;
+    margin-top: 4px;
   }
 
   .project__image {
