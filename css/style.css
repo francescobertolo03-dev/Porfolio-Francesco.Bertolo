@@ -414,6 +414,10 @@ img {
 }
 
 .projects__more-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22em;
   font-size: 65px;
   font-weight: var(--font-weight-regular);
   letter-spacing: -1.3px;
@@ -1053,6 +1057,7 @@ a.about-table__cell--strong:hover {
 }
 
 .about-cta__link {
+  display: inline-block;
   font-size: 65px;
   font-weight: var(--font-weight-regular);
   letter-spacing: -1.3px;
@@ -1069,15 +1074,20 @@ a.about-table__cell--strong:hover {
 /* --- Contacts Page --- */
 .page-contacts {
   width: 100%;
-  padding: var(--navbar-height-desktop) 20px 60px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--navbar-height-desktop) 20px 24px;
 }
 
 .contacts-block {
   width: 100%;
-  padding-top: 168px;
+  flex: 1;
+  padding-top: 120px;
   display: flex;
   flex-direction: column;
-  gap: 160px;
+  justify-content: space-between;
+  gap: 64px;
 }
 
 .contacts-block__line {
@@ -1095,12 +1105,12 @@ a.about-table__cell--strong:hover {
 }
 
 .contacts-block__credit {
-  margin-top: 28px;
   font-size: 16.8px;
   font-weight: var(--font-weight-regular);
   line-height: 22px;
   letter-spacing: -0.34px;
-  color: var(--color-muted);
+  color: var(--color-text-light);
+  padding-right: 100px;
 }
 
 .contacts-link {
@@ -1150,10 +1160,14 @@ a.about-table__cell--strong:hover {
 }
 
 .arrow--right {
+  position: relative;
+  top: 0.02em;
   animation: arrowRightBounce 0.7s ease-in-out infinite;
 }
 
 .arrow--left {
+  position: relative;
+  top: 0.02em;
   animation: arrowLeftBounce 0.7s ease-in-out infinite;
 }
 
@@ -1477,18 +1491,19 @@ a.about-table__cell--strong:hover {
 
   /* Contacts */
   .page-contacts {
-    padding: 62px 20px 40px;
+    padding: 62px 20px 24px;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
   }
 
   .contacts-block {
+    flex: 1;
     padding-top: 100px;
-    padding-bottom: 60px;
-    min-height: calc(100dvh - 102px);
+    padding-bottom: 0;
+    min-height: auto;
     justify-content: space-between;
-    gap: 80px;
+    gap: 56px;
   }
 
   .contacts-block__line,
@@ -2156,12 +2171,10 @@ a.about-table__cell--strong:hover {
   }
 
   .projects__more-link .arrow--right {
-    margin-right: 10px;
     animation-name: arrowRightBounceMobile;
   }
 
   .projects__more-link .arrow--left {
-    margin-left: 10px;
     animation-name: arrowLeftBounceMobile;
   }
 
