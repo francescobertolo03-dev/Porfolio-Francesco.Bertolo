@@ -70,7 +70,7 @@
         },
         "layout": {
           "width": "wide",
-          "spacing": "medium",
+          "spacing": "small",
           "aspectRatio": "auto"
         }
       },
@@ -87,7 +87,7 @@
         },
         "layout": {
           "width": "wide",
-          "spacing": "medium",
+          "spacing": "small",
           "aspectRatio": "auto"
         }
       }
