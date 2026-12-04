@@ -162,7 +162,7 @@
      ---------------------------------------- */
   function initHoverSlideshow() {
     const hoverContainers = document.querySelectorAll(
-      '.project__image[data-hover="true"], .works-grid__image[data-hover="true"], .project-detail__hero-image[data-hover="true"]'
+      '.project__image[data-hover="true"], .project-detail__hero-image[data-hover="true"]'
     );
     if (!hoverContainers.length) return;
 
@@ -471,6 +471,14 @@
     return /\.(mp4|webm|mov|m4v|ogv)$/i.test(clean);
   }
 
+  function renderStaticCoverMedia(project, indexNumber, placeholderClass) {
+    const coverSrc = sanitizeMediaUrl(project.cover);
+    if (coverSrc) {
+      return `<img src="${esc(coverSrc)}" alt="${esc(t(project.title))}" loading="lazy">`;
+    }
+    return `<div class="${placeholderClass}">${indexNumber}</div>`;
+  }
+
   function renderProjectHeroMedia(project, indexNumber, placeholderClass) {
     const heroSrc = sanitizeMediaUrl(project.heroMedia) || sanitizeMediaUrl(project.cover);
     if (!heroSrc) {
@@ -636,7 +644,7 @@
           <article class="works-grid__item is-visible" data-anim="fade-up">
             <a href="${href}" class="works-grid__image-link">
               <div class="works-grid__image" data-hover="true">
-                ${renderCardMedia(p, idx + 1, 'works-grid__placeholder')}
+                ${renderStaticCoverMedia(p, idx + 1, 'works-grid__placeholder')}
               </div>
             </a>
             <div class="works-grid__info">
