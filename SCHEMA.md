@@ -77,6 +77,7 @@ Array di oggetti progetto:
   "hoverSlides": [],
   "categories": ["product"],
   "service": "product-design",
+  "searchFilters": ["prototyping", "3d"],
   "tags": [{ "it": "prototipazione", "en": "prototyping" }],
   "meta": {
     "roleOrCourse": { "it": "...", "en": "..." },
