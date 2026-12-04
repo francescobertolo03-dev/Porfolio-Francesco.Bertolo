@@ -3,40 +3,40 @@
   "favicon": "./assets/favicon.png",
   "seo": {
     "homeTitle": {
-      "it": "Francesco Bertolo — Designer",
-      "en": "Francesco Bertolo — Designer"
+      "it": "Francesco Bertolo ",
+      "en": "Francesco Bertolo"
     },
     "homeDescription": {
       "it": "Product e communication designer che unisce una mentalità sperimentale a un approccio pratico e materico.",
       "en": "Product and communication designer blending an experimental mindset with a practical, material driven approach."
     },
     "worksTitle": {
-      "it": "Progetti — Francesco Bertolo",
-      "en": "Works — Francesco Bertolo"
+      "it": "Progetti > Francesco Bertolo",
+      "en": "Works > Francesco Bertolo"
     },
     "worksDescription": {
       "it": "Archivio progetti di Francesco Bertolo.",
       "en": "Selected works by Francesco Bertolo."
     },
     "aboutTitle": {
-      "it": "Chi sono — Francesco Bertolo",
-      "en": "About — Francesco Bertolo"
+      "it": "Chi sono > Francesco Bertolo",
+      "en": "About > Francesco Bertolo"
     },
     "aboutDescription": {
       "it": "Sono Francesco Bertolo, product e communication designer con base in Italia.",
       "en": "I’m Francesco Bertolo, a product and communication designer based in Italy."
     },
     "contactsTitle": {
-      "it": "Contatti — Francesco Bertolo",
-      "en": "Contacts — Francesco Bertolo"
+      "it": "Contatti > Francesco Bertolo",
+      "en": "Contacts > Francesco Bertolo"
     },
     "contactsDescription": {
       "it": "Contatti di Francesco Bertolo.",
       "en": "Contacts for Francesco Bertolo."
     },
     "projectTitleSuffix": {
-      "it": " — Francesco Bertolo",
-      "en": " — Francesco Bertolo"
+      "it": " > Francesco Bertolo",
+      "en": " > Francesco Bertolo"
     }
   },
   "nav": {
