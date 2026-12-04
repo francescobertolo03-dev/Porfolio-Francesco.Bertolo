@@ -687,7 +687,9 @@
       year: String(p.year != null ? p.year : new Date().getFullYear()),
       cover: String(p.cover || ''),
       coverVideo: String(p.coverVideo || ''),
+      coverVideoAudio: Boolean(p.coverVideoAudio),
       heroMedia: String(p.heroMedia || ''),
+      heroMediaAudio: Boolean(p.heroMediaAudio),
       hoverSlides: Array.isArray(p.hoverSlides) ? p.hoverSlides.map((s) => String(s || '')) : [],
       categories: Array.isArray(p.categories) ? p.categories.map((c) => String(c)) : [],
       service: String(p.service || ''),
@@ -720,7 +722,9 @@
       year: String(new Date().getFullYear()),
       cover: '',
       coverVideo: '',
+      coverVideoAudio: false,
       heroMedia: '',
+      heroMediaAudio: false,
       hoverSlides: [],
       categories: defaultCat,
       service: defaultSvc,
@@ -3401,9 +3405,38 @@
           ]),
         ])
       );
+      box.appendChild(
+        el('div', { style: 'margin-top: 4px;' }, [
+          (() => {
+            const cb = el('input', { type: 'checkbox', checked: Boolean(proj.heroMediaAudio) });
+            cb.addEventListener('change', () => {
+              proj.heroMediaAudio = cb.checked;
+              markDirty(true);
+            });
+            return el('label', { className: 'checkbox-row' }, [
+              cb,
+              el('span', { text: 'Attiva pulsante Audio (Audio: ON/OFF) sul video Hero' }),
+            ]);
+          })(),
+        ])
+      );
       refreshHeroUi();
       return box;
     })();
+
+    const coverVideoAudioWrap = el('div', { style: 'margin-top: -6px;' }, [
+      (() => {
+        const cb = el('input', { type: 'checkbox', checked: Boolean(proj.coverVideoAudio) });
+        cb.addEventListener('change', () => {
+          proj.coverVideoAudio = cb.checked;
+          markDirty(true);
+        });
+        return el('label', { className: 'checkbox-row' }, [
+          cb,
+          el('span', { text: 'Attiva audio / pulsante Audio su Video Cover' }),
+        ]);
+      })(),
+    ]);
 
     const hoverSlidesWrap = el('div', { className: 'stack' });
     function renderHoverSlidesList() {
@@ -3504,6 +3537,7 @@
       ]),
       coverUploader,
       coverVideoUploader,
+      coverVideoAudioWrap,
       heroMediaUploader,
       el('div', { className: 'stack' }, [
         el('div', { className: 'bi-field__head' }, [
@@ -4142,7 +4176,18 @@
         el('div', { className: 'btn-group' }, [
           makeOptCheck('Autoplay', 'autoplay', true),
           makeOptCheck('Loop', 'loop', true),
-          makeOptCheck('Muto (muted)', 'muted', true),
+          (() => {
+            const cb = el('input', { type: 'checkbox', checked: block.muted === false });
+            cb.addEventListener('change', () => {
+              block.muted = !cb.checked;
+              block.audioToggle = cb.checked;
+              markDirty(true);
+            });
+            return el('label', { className: 'checkbox-row' }, [
+              cb,
+              el('span', { text: 'Attiva audio (pulsante Audio ON/OFF)' }),
+            ]);
+          })(),
           makeOptCheck('Mostra controlli', 'controls', false),
         ])
       );
@@ -4512,7 +4557,7 @@
         const isHeroVideo = /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test(heroMediaVal);
         const heroInner = heroMediaVal
           ? isHeroVideo
-            ? `<video src="${escapeHtml(heroMediaVal)}" autoplay loop muted playsinline preload="metadata"></video>`
+            ? `<video src="${escapeHtml(heroMediaVal)}" autoplay loop muted playsinline preload="metadata"></video>${proj.heroMediaAudio ? '<button type="button" class="video-audio-btn" aria-pressed="false">Audio: OFF</button>' : ''}`
             : `<img src="${escapeHtml(heroMediaVal)}" alt="${escapeHtml(R.t(proj.title, lang))}">`
           : `<div class="project-detail__hero-placeholder">${state.selectedProjectIndex + 1}</div>`;
 
@@ -4591,7 +4636,7 @@
         .map((p, idx) => {
           const svcLabel = getSvcLabel(p.service);
           const hoverVideoTag = p.coverVideo
-            ? `<video class="project__cover-video" src="${escapeHtml(p.coverVideo)}" muted loop playsinline preload="metadata"></video>`
+            ? `<video class="project__cover-video" src="${escapeHtml(p.coverVideo)}" muted loop playsinline preload="metadata"></video>${p.coverVideoAudio ? '<button type="button" class="video-audio-btn" aria-pressed="false">Audio: OFF</button>' : ''}`
             : '';
           const mediaInner = p.cover
             ? `<img src="${escapeHtml(p.cover)}" alt="${escapeHtml(R.t(p.title, lang))}">${hoverVideoTag}`
@@ -4778,6 +4823,20 @@
           });
         });
         doc.addEventListener('click', (e) => {
+          const audioBtn = e.target.closest('.video-audio-btn');
+          if (audioBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const wrap = audioBtn.parentElement;
+            const v = wrap && wrap.querySelector('video');
+            if (v) {
+              v.muted = !v.muted;
+              audioBtn.setAttribute('aria-pressed', String(!v.muted));
+              audioBtn.textContent = v.muted ? 'Audio: OFF' : 'Audio: ON';
+              if (v.paused) v.play().catch(() => {});
+            }
+            return;
+          }
           const anchor = e.target.closest('a');
           if (!anchor) return;
           const href = anchor.getAttribute('href') || '';
