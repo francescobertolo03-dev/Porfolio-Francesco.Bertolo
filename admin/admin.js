@@ -91,6 +91,12 @@
       lang: 'it',
       page: 'project',
     },
+    visual: {
+      selectedTarget: 'meta',
+      device: 'desktop',
+      lang: 'it',
+      scrollY: 0,
+    },
     linkEditor: null, // { textarea, onChange, rangeStart, rangeEnd, existingMatch }
   };
 
@@ -117,6 +123,8 @@
     panelSite: document.getElementById('panelSite'),
     panelProjects: document.getElementById('panelProjects'),
     panelEditor: document.getElementById('panelEditor'),
+    panelVisual: document.getElementById('panelVisual'),
+    mainContainer: document.querySelector('.main-container'),
 
     btnPreview: document.getElementById('btnPreview'),
     btnJsonMenu: document.getElementById('btnJsonMenu'),
@@ -279,9 +287,23 @@
     }, 4500);
   }
 
+  let visualRefreshTimer = null;
+  function scheduleVisualCanvasRefresh() {
+    if (state.activeTab !== 'visual') return;
+    clearTimeout(visualRefreshTimer);
+    visualRefreshTimer = setTimeout(() => {
+      if (typeof renderVisualCanvas === 'function') {
+        renderVisualCanvas();
+      }
+    }, 100);
+  }
+
   function markDirty(flag) {
     state.isDirty = flag !== false;
     updateSyncStatusUI();
+    if (flag !== false && state.activeTab === 'visual') {
+      scheduleVisualCanvasRefresh();
+    }
   }
 
   function updateSyncStatusUI() {
@@ -4242,10 +4264,714 @@
     els.panelSite.hidden = tabId !== 'site';
     els.panelProjects.hidden = tabId !== 'projects';
     els.panelEditor.hidden = tabId !== 'editor';
+    if (els.panelVisual) els.panelVisual.hidden = tabId !== 'visual';
+    if (els.mainContainer) {
+      els.mainContainer.classList.toggle('is-visual-mode', tabId === 'visual');
+    }
 
     if (tabId === 'site') renderSiteTab();
     else if (tabId === 'projects') renderProjectsTab();
     else if (tabId === 'editor') renderEditorTab();
+    else if (tabId === 'visual') renderVisualTab();
+  }
+
+  /* ==========================================================================
+   * TAB 4: SHOPIFY-STYLE VISUAL EDITOR (LIVE SPLIT PREVIEW + INLINE EDITING)
+   * ========================================================================== */
+  let activeVisualFrame = null;
+
+  function renderVisualCanvas() {
+    if (!activeVisualFrame || !state.site) return;
+    const R = window.PortfolioRenderer;
+    if (!R) return;
+
+    const proj = state.projects[state.selectedProjectIndex] || state.projects[0];
+    if (!proj) {
+      activeVisualFrame.srcdoc = '<!DOCTYPE html><html><body style="font-family:sans-serif;padding:32px;">Nessun progetto disponibile.</body></html>';
+      return;
+    }
+
+    try {
+      if (activeVisualFrame.contentWindow) {
+        state.visual.scrollY = activeVisualFrame.contentWindow.scrollY || 0;
+      }
+    } catch (_) {
+      // Ignore if iframe not ready
+    }
+
+    const s = state.site;
+    const lang = state.visual.lang;
+    const siteRootUrl = getSiteRootUrl();
+    const pd = s.projectDetail || {};
+
+    const getCatLabel = (cid) => {
+      const found = (s.categories || []).find((c) => c.id === cid);
+      return found ? R.t(found.label, lang) : cid;
+    };
+    const getSvcLabel = (sid) => {
+      const found = (s.services || []).find((sv) => sv.id === sid);
+      return found ? R.t(found.label, lang) : sid;
+    };
+
+    const catNames = (proj.categories || []).map(getCatLabel).join(' / ');
+    const serviceName = getSvcLabel(proj.service);
+    const roleText = R.t(proj.meta && proj.meta.roleOrCourse, lang);
+    const contextText = R.t(proj.meta && proj.meta.context, lang);
+
+    const heroMediaVal = (proj.heroMedia || proj.cover || '').trim();
+    const isHeroVideo = /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test(heroMediaVal);
+    const heroInner = heroMediaVal
+      ? isHeroVideo
+        ? `<video src="${escapeHtml(heroMediaVal)}" autoplay loop muted playsinline preload="metadata"></video>${proj.heroMediaAudio ? '<button type="button" class="video-audio-btn" aria-pressed="false">Audio: OFF</button>' : ''}`
+        : `<img src="${escapeHtml(heroMediaVal)}" alt="${escapeHtml(R.t(proj.title, lang))}">`
+      : `<div class="project-detail__hero-placeholder">${state.selectedProjectIndex + 1}</div>`;
+
+    const rawSubtitle = R.t(proj.subtitle, lang);
+    const paragraphs = rawSubtitle ? rawSubtitle.split(/\n\s*\n/) : [];
+    const subtitleHtml = paragraphs
+      .map((p) => `<p class="project-detail__description">${R.renderRichText(p.trim(), { linkClass: 'rich-link' })}</p>`)
+      .join('');
+
+    const blocksHtml = (proj.blocks || [])
+      .map((block, bIdx) => {
+        const rendered = R.renderBlock(block, lang, { animate: false });
+        const normType = block.type === 'image-asymmetric' ? 'special' : block.type;
+        const meta = BLOCK_TYPES.find((t) => t.type === normType) || { label: block.type };
+        const isSel = state.visual.selectedTarget === bIdx;
+        return `<div class="ve-node${isSel ? ' is-ve-selected' : ''}" data-ve-block="${bIdx}" data-ve-label="Blocco #${bIdx + 1} · ${escapeHtml(meta.label)}">${rendered}</div>`;
+      })
+      .join('');
+
+    const navHtml = `
+      <nav class="navbar">
+        <a href="index.html" class="logo">${escapeHtml(s.brandName)}</a>
+        <div class="nav-links nav-links--desktop">
+          <a href="works.html" class="nav-link nav-link--active">${escapeHtml(R.t(s.nav.works, lang))}</a>
+          <a href="about.html" class="nav-link">${escapeHtml(R.t(s.nav.about, lang))}</a>
+          <a href="contacts.html" class="nav-link">${escapeHtml(R.t(s.nav.contacts, lang))}</a>
+        </div>
+        <button class="nav-toggle" type="button">${escapeHtml(R.t(s.nav.menu, lang))}</button>
+      </nav>
+    `;
+
+    const isHeroSel = state.visual.selectedTarget === 'hero';
+    const isMetaSel = state.visual.selectedTarget === 'meta';
+    const creditsText = R.t(proj.credits, lang) || roleText;
+
+    const rawBody = `
+      ${navHtml}
+      <main>
+        <section class="project-detail">
+          <div class="project-detail__hero ve-node${isHeroSel ? ' is-ve-selected' : ''}" data-ve-target="hero" data-ve-label="Prima Foto / Video Hero">
+            <div class="project-detail__hero-image">${heroInner}</div>
+          </div>
+          <div class="ve-node${isMetaSel ? ' is-ve-selected' : ''}" data-ve-target="meta" data-ve-label="Titolo, Descrizione & Metadati">
+            <div class="project-detail__info">
+              <div class="project-detail__info-left">
+                <h1 class="project-detail__title" data-ve-inline="title" title="Doppio click per modificare il titolo">${escapeHtml(R.t(proj.title, lang) || 'Titolo progetto')}</h1>
+              </div>
+              <div class="project-detail__info-right" data-ve-inline="subtitle" title="Doppio click per modificare la descrizione">
+                ${subtitleHtml || '<p class="project-detail__description" style="opacity:0.45;">Doppio click per aggiungere descrizione...</p>'}
+              </div>
+            </div>
+            <div class="project-detail__meta-row">
+              <div class="project-detail__meta-left">
+                <span class="project-detail__meta-item"><span class="project__meta-label">${escapeHtml(R.t(pd.clientLabel, lang))}</span> <em>${escapeHtml(R.t(proj.client, lang) || '—')}</em></span>
+                <span class="project-detail__meta-item"><span class="project__meta-label">${escapeHtml(R.t(pd.categoryLabel, lang))}</span> <em>${escapeHtml(contextText || catNames || serviceName || '—')}</em></span>
+              </div>
+              <div class="project-detail__meta-right">
+                <span class="project-detail__meta-item"><span class="project__meta-label">${escapeHtml(R.t(pd.roleLabel, lang))}</span> <em>${escapeHtml(roleText || serviceName || '—')}</em></span>
+                <span class="project-detail__meta-item"><span class="project__meta-label">${escapeHtml(R.t(pd.yearLabel, lang))}</span> <em>${escapeHtml(proj.year || '—')}</em></span>
+              </div>
+            </div>
+          </div>
+          <div class="project-detail__gallery">
+            ${blocksHtml || '<p style="text-align:center;opacity:0.5;padding:40px 0;">Nessun blocco nella pagina. Aggiungine uno dalla barra a sinistra.</p>'}
+          </div>
+          <div class="project-detail__footer">
+            <div class="project-detail__credits">
+              ${creditsText ? `<p class="project-detail__credits-label">${escapeHtml(R.t(pd.creditsLabel, lang))}</p><p>${R.renderRichText(creditsText, { linkClass: 'rich-link' })}</p>` : ''}
+            </div>
+          </div>
+        </section>
+      </main>
+    `;
+
+    const resolvedHtml = replacePendingMediaSrcInHtml(rawBody);
+    const docHtml = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="${escapeHtml(siteRootUrl)}">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    .ve-node {
+      position: relative;
+      cursor: pointer;
+      transition: outline-color 0.12s ease;
+    }
+    .ve-node:hover {
+      outline: 2px dashed rgba(37, 99, 235, 0.7);
+      outline-offset: -2px;
+    }
+    .ve-node.is-ve-selected {
+      outline: 2px solid #2563eb;
+      outline-offset: -2px;
+    }
+    .ve-node:hover::after,
+    .ve-node.is-ve-selected::after {
+      content: attr(data-ve-label);
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 30;
+      background: #2563eb;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    [contenteditable="true"] {
+      outline: 2px solid #15803d !important;
+      background: rgba(220, 252, 231, 0.25);
+      border-radius: 4px;
+      cursor: text;
+    }
+  </style>
+</head>
+<body data-page="project">
+  ${resolvedHtml}
+</body>
+</html>`;
+
+    activeVisualFrame.srcdoc = docHtml;
+    activeVisualFrame.onload = () => {
+      try {
+        const doc = activeVisualFrame.contentDocument;
+        const win = activeVisualFrame.contentWindow;
+        if (!doc || !win) return;
+
+        if (state.visual.scrollY > 0) {
+          win.scrollTo(0, state.visual.scrollY);
+        }
+
+        doc.addEventListener('click', (e) => {
+          const audioBtn = e.target.closest('.video-audio-btn');
+          if (audioBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const wrap = audioBtn.parentElement;
+            const v = wrap && wrap.querySelector('video');
+            if (v) {
+              v.muted = !v.muted;
+              audioBtn.setAttribute('aria-pressed', String(!v.muted));
+              audioBtn.textContent = v.muted ? 'Audio: OFF' : 'Audio: ON';
+              if (v.paused) v.play().catch(() => {});
+            }
+            return;
+          }
+
+          if (e.target.closest('[contenteditable="true"]')) return;
+          const anchor = e.target.closest('a');
+          if (anchor) e.preventDefault();
+
+          const blockEl = e.target.closest('[data-ve-block]');
+          if (blockEl) {
+            const idx = parseInt(blockEl.dataset.veBlock, 10);
+            if (!Number.isNaN(idx) && state.visual.selectedTarget !== idx) {
+              state.visual.selectedTarget = idx;
+              renderVisualTab(true);
+            }
+            return;
+          }
+
+          const targetEl = e.target.closest('[data-ve-target]');
+          if (targetEl) {
+            const tName = targetEl.dataset.veTarget;
+            if (state.visual.selectedTarget !== tName) {
+              state.visual.selectedTarget = tName;
+              renderVisualTab(true);
+            }
+          }
+        });
+
+        // Double-click inline editing on Title, Subtitle, or Text block
+        doc.addEventListener('dblclick', (e) => {
+          const inlineEl = e.target.closest('[data-ve-inline]');
+          if (inlineEl) {
+            const kind = inlineEl.dataset.veInline;
+            inlineEl.setAttribute('contenteditable', 'true');
+            if (kind === 'subtitle') {
+              inlineEl.innerText = proj.subtitle[lang] || '';
+            }
+            inlineEl.focus();
+            inlineEl.addEventListener(
+              'blur',
+              () => {
+                inlineEl.removeAttribute('contenteditable');
+                const val = inlineEl.innerText.trim();
+                if (kind === 'title') proj.title[lang] = val;
+                else if (kind === 'subtitle') proj.subtitle[lang] = val;
+                state.isDirty = true;
+                updateSyncStatusUI();
+                renderVisualTab(true);
+                renderVisualCanvas();
+              },
+              { once: true }
+            );
+            return;
+          }
+
+          const textBlockEl = e.target.closest('[data-ve-block]');
+          if (textBlockEl) {
+            const idx = parseInt(textBlockEl.dataset.veBlock, 10);
+            const blk = proj.blocks[idx];
+            if (blk && (blk.type === 'text' || blk.type === 'split')) {
+              const pEl = textBlockEl.querySelector('.project-detail__desc-right p, .project-block__split-text');
+              if (pEl) {
+                pEl.setAttribute('contenteditable', 'true');
+                pEl.innerText = (blk.text && blk.text[lang]) || '';
+                pEl.focus();
+                pEl.addEventListener(
+                  'blur',
+                  () => {
+                    pEl.removeAttribute('contenteditable');
+                    blk.text = blk.text || { it: '', en: '' };
+                    blk.text[lang] = pEl.innerText.trim();
+                    state.isDirty = true;
+                    updateSyncStatusUI();
+                    renderVisualTab(true);
+                    renderVisualCanvas();
+                  },
+                  { once: true }
+                );
+              }
+            }
+          }
+        });
+      } catch (_) {
+        // Ignore iframe access error
+      }
+    };
+  }
+
+  function renderVisualTab(keepCanvas) {
+    const container = els.panelVisual;
+    if (!container) return;
+
+    if (!state.projects.length) {
+      container.innerHTML = '';
+      container.appendChild(
+        el('div', { className: 'card stack', style: 'margin: 24px;' }, [
+          el('h3', { className: 'card__title', text: 'Nessun progetto presente' }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn--primary',
+            text: '+ Crea Nuovo Progetto',
+            onClick: createNewProjectAndOpen,
+          }),
+        ])
+      );
+      return;
+    }
+
+    if (state.selectedProjectIndex >= state.projects.length) {
+      state.selectedProjectIndex = 0;
+    }
+    const proj = state.projects[state.selectedProjectIndex];
+
+    // If keepCanvas === true and editor already mounted, only rebuild sidebar + update selected classes in iframe
+    let sidebarEl = container.querySelector('.shopify-sidebar');
+    if (!keepCanvas || !sidebarEl || !activeVisualFrame) {
+      container.innerHTML = '';
+      sidebarEl = el('aside', { className: 'shopify-sidebar' });
+
+      const stageWrap = el('div', {
+        className: `shopify-canvas__stage ${
+          state.visual.device === 'mobile' ? 'shopify-canvas__stage--mobile' : ''
+        }`,
+      });
+      const viewport = el('div', { className: 'shopify-canvas__viewport' });
+      const iframe = el('iframe', {
+        className: 'shopify-canvas__frame',
+        title: 'Editor Visuale Live',
+      });
+      activeVisualFrame = iframe;
+      viewport.appendChild(iframe);
+      stageWrap.appendChild(viewport);
+
+      const desktopBtn = el('button', {
+        type: 'button',
+        className: `segmented__btn ${state.visual.device === 'desktop' ? 'is-active' : ''}`,
+        text: 'Desktop',
+        onClick: () => {
+          state.visual.device = 'desktop';
+          desktopBtn.classList.add('is-active');
+          mobileBtn.classList.remove('is-active');
+          stageWrap.classList.remove('shopify-canvas__stage--mobile');
+        },
+      });
+      const mobileBtn = el('button', {
+        type: 'button',
+        className: `segmented__btn ${state.visual.device === 'mobile' ? 'is-active' : ''}`,
+        text: 'Mobile',
+        onClick: () => {
+          state.visual.device = 'mobile';
+          mobileBtn.classList.add('is-active');
+          desktopBtn.classList.remove('is-active');
+          stageWrap.classList.add('shopify-canvas__stage--mobile');
+        },
+      });
+
+      const itBtn = el('button', {
+        type: 'button',
+        className: `segmented__btn ${state.visual.lang === 'it' ? 'is-active' : ''}`,
+        text: 'IT',
+        onClick: () => {
+          state.visual.lang = 'it';
+          itBtn.classList.add('is-active');
+          enBtn.classList.remove('is-active');
+          renderVisualCanvas();
+        },
+      });
+      const enBtn = el('button', {
+        type: 'button',
+        className: `segmented__btn ${state.visual.lang === 'en' ? 'is-active' : ''}`,
+        text: 'EN',
+        onClick: () => {
+          state.visual.lang = 'en';
+          enBtn.classList.add('is-active');
+          itBtn.classList.remove('is-active');
+          renderVisualCanvas();
+        },
+      });
+
+      const canvasEl = el('div', { className: 'shopify-canvas' }, [
+        el('div', { className: 'shopify-canvas__bar' }, [
+          el('span', {
+            className: 'muted',
+            style: 'color:#cfcfc8;',
+            text: 'Clicca un blocco per selezionarlo · Doppio click su titoli o testi per modificare dal vivo',
+          }),
+          el('div', { className: 'btn-group' }, [
+            el('div', { className: 'segmented' }, [desktopBtn, mobileBtn]),
+            el('div', { className: 'segmented' }, [itBtn, enBtn]),
+          ]),
+        ]),
+        stageWrap,
+      ]);
+
+      container.appendChild(
+        el('div', { className: 'shopify-editor' }, [sidebarEl, canvasEl])
+      );
+    }
+
+    // Build Left Sidebar (Shopify-style tree + active inspector)
+    sidebarEl.innerHTML = '';
+
+    const projSelect = el(
+      'select',
+      { className: 'select select--sm' },
+      state.projects.map((p, idx) =>
+        el('option', {
+          value: String(idx),
+          text: `#${p.order} · ${p.title.it || p.title.en || p.slug} [${p.status}]`,
+        })
+      )
+    );
+    projSelect.value = String(state.selectedProjectIndex);
+    projSelect.addEventListener('change', () => {
+      state.selectedProjectIndex = parseInt(projSelect.value, 10) || 0;
+      state.visual.selectedTarget = 'meta';
+      state.visual.scrollY = 0;
+      renderVisualTab();
+    });
+
+    const statusPill = el('button', {
+      type: 'button',
+      className: `toggle-pill ${proj.status === 'published' ? 'is-published' : 'is-draft'}`,
+      text: proj.status === 'published' ? '● Published' : '○ Draft',
+      onClick: () => {
+        proj.status = proj.status === 'published' ? 'draft' : 'published';
+        markDirty(true);
+        renderVisualTab(true);
+      },
+    });
+    const featPill = el('button', {
+      type: 'button',
+      className: `toggle-pill ${proj.featured ? 'is-featured' : ''}`,
+      text: proj.featured ? '★ Featured' : '☆ Home',
+      onClick: () => {
+        proj.featured = !proj.featured;
+        markDirty(true);
+        renderVisualTab(true);
+      },
+    });
+
+    sidebarEl.appendChild(
+      el('div', { className: 'shopify-sidebar__section' }, [
+        el('div', { className: 'bi-field__head' }, [
+          el('strong', { style: 'font-size:12px;', text: 'Progetto attivo' }),
+          el('div', { className: 'btn-group' }, [statusPill, featPill]),
+        ]),
+        projSelect,
+      ])
+    );
+
+    // Structure Tree
+    const tree = el('div', { className: 'shopify-tree' });
+    const makeTreeRow = (targetVal, iconSvg, labelText, trailingBtns) => {
+      const isSel = state.visual.selectedTarget === targetVal;
+      const row = el(
+        'div',
+        {
+          className: `shopify-tree__item ${isSel ? 'is-selected' : ''}`,
+          onClick: () => {
+            state.visual.selectedTarget = targetVal;
+            renderVisualTab(true);
+            try {
+              const doc = activeVisualFrame && activeVisualFrame.contentDocument;
+              if (doc) {
+                doc.querySelectorAll('.ve-node').forEach((n) => n.classList.remove('is-ve-selected'));
+                const selAttr =
+                  typeof targetVal === 'number'
+                    ? `[data-ve-block="${targetVal}"]`
+                    : `[data-ve-target="${targetVal}"]`;
+                const targetNode = doc.querySelector(selAttr);
+                if (targetNode) {
+                  targetNode.classList.add('is-ve-selected');
+                  targetNode.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+              }
+            } catch (_) {}
+          },
+        },
+        [
+          el('div', { className: 'shopify-tree__item-main' }, [
+            iconSvg ? el('span', { className: 'block-card__icon', html: iconSvg }) : null,
+            el('span', { className: 'shopify-tree__label', text: labelText }),
+          ]),
+          trailingBtns ? el('div', { className: 'list-item-card__controls' }, trailingBtns) : null,
+        ]
+      );
+      return row;
+    };
+
+    tree.appendChild(makeTreeRow('hero', BLOCK_TYPES[1].svg, 'Prima Foto / Video & Cover', null));
+    tree.appendChild(makeTreeRow('meta', BLOCK_TYPES[0].svg, 'Titolo, Descrizione & Metadati', null));
+
+    (proj.blocks || []).forEach((blk, bIdx) => {
+      const normType = blk.type === 'image-asymmetric' ? 'special' : blk.type;
+      const meta = BLOCK_TYPES.find((t) => t.type === normType) || { label: blk.type, svg: '' };
+      const upBtn = el('button', {
+        type: 'button',
+        className: 'icon-btn',
+        text: '↑',
+        disabled: bIdx === 0,
+        onClick: (e) => {
+          e.stopPropagation();
+          [proj.blocks[bIdx - 1], proj.blocks[bIdx]] = [proj.blocks[bIdx], proj.blocks[bIdx - 1]];
+          if (state.visual.selectedTarget === bIdx) state.visual.selectedTarget = bIdx - 1;
+          else if (state.visual.selectedTarget === bIdx - 1) state.visual.selectedTarget = bIdx;
+          markDirty(true);
+          renderVisualTab(true);
+          renderVisualCanvas();
+        },
+      });
+      const downBtn = el('button', {
+        type: 'button',
+        className: 'icon-btn',
+        text: '↓',
+        disabled: bIdx === proj.blocks.length - 1,
+        onClick: (e) => {
+          e.stopPropagation();
+          [proj.blocks[bIdx + 1], proj.blocks[bIdx]] = [proj.blocks[bIdx], proj.blocks[bIdx + 1]];
+          if (state.visual.selectedTarget === bIdx) state.visual.selectedTarget = bIdx + 1;
+          else if (state.visual.selectedTarget === bIdx + 1) state.visual.selectedTarget = bIdx;
+          markDirty(true);
+          renderVisualTab(true);
+          renderVisualCanvas();
+        },
+      });
+      const delBtn = el('button', {
+        type: 'button',
+        className: 'icon-btn icon-btn--danger',
+        text: '✕',
+        onClick: (e) => {
+          e.stopPropagation();
+          proj.blocks.splice(bIdx, 1);
+          if (state.visual.selectedTarget === bIdx) state.visual.selectedTarget = 'meta';
+          else if (typeof state.visual.selectedTarget === 'number' && state.visual.selectedTarget > bIdx) {
+            state.visual.selectedTarget -= 1;
+          }
+          markDirty(true);
+          renderVisualTab(true);
+          renderVisualCanvas();
+        },
+      });
+      tree.appendChild(
+        makeTreeRow(bIdx, meta.svg, `#${bIdx + 1} · ${meta.label}`, [upBtn, downBtn, delBtn])
+      );
+    });
+
+    const addSelect = el('select', { className: 'select select--sm' }, [
+      el('option', { value: '', text: '+ Aggiungi blocco...' }),
+      ...BLOCK_TYPES.map((bt) => el('option', { value: bt.type, text: `+ ${bt.label} (${bt.desc})` })),
+    ]);
+    addSelect.addEventListener('change', () => {
+      if (!addSelect.value) return;
+      proj.blocks.push(createEmptyBlock(addSelect.value));
+      state.visual.selectedTarget = proj.blocks.length - 1;
+      addSelect.value = '';
+      markDirty(true);
+      renderVisualTab(true);
+      renderVisualCanvas();
+    });
+
+    sidebarEl.appendChild(
+      el('div', { className: 'shopify-sidebar__section' }, [
+        el('div', { className: 'bi-field__head' }, [
+          el('strong', { style: 'font-size:12px;', text: `Struttura Pagina (${proj.blocks.length} blocchi)` }),
+        ]),
+        tree,
+        addSelect,
+      ])
+    );
+
+    // Active Inspector
+    const inspector = el('div', { className: 'shopify-inspector' });
+    const sel = state.visual.selectedTarget;
+
+    if (sel === 'hero') {
+      inspector.appendChild(
+        el('div', { className: 'shopify-inspector__header' }, [
+          el('strong', { text: 'Prima Foto / Video & Cover' }),
+        ])
+      );
+      inspector.appendChild(
+        createWebpUploader({
+          label: 'Immagine Cover (Home / Works)',
+          getSrc: () => proj.cover,
+          setSrc: (v) => {
+            proj.cover = v;
+          },
+          getSlug: () => proj.slug || proj.id,
+        })
+      );
+      inspector.appendChild(
+        createVideoUploader({
+          label: 'Video Cover su Hover (Home / Works)',
+          placeholder: './assets/projects/slug/cover-hover.mp4',
+          allowEmbed: false,
+          getSrc: () => proj.coverVideo,
+          setSrc: (v) => {
+            proj.coverVideo = v;
+          },
+          getSlug: () => proj.slug || proj.id,
+        })
+      );
+      inspector.appendChild(
+        createWebpUploader({
+          label: 'Prima Foto Hero Progetto (per video usa Tab 3)',
+          getSrc: () => proj.heroMedia,
+          setSrc: (v) => {
+            proj.heroMedia = v;
+          },
+          getSlug: () => proj.slug || proj.id,
+        })
+      );
+      const heroVidInp = el('input', {
+        type: 'text',
+        className: 'input input--sm mono',
+        placeholder: './assets/projects/slug/hero.mp4 (o carica video in Tab 3)',
+        value: proj.heroMedia || '',
+      });
+      heroVidInp.addEventListener('input', () => {
+        proj.heroMedia = heroVidInp.value.trim();
+        markDirty(true);
+      });
+      inspector.appendChild(
+        el('div', { className: 'field' }, [
+          el('label', { className: 'field__label', text: 'Percorso Hero Media diretto (foto o .mp4)' }),
+          heroVidInp,
+        ])
+      );
+    } else if (typeof sel === 'number' && proj.blocks[sel]) {
+      const blk = proj.blocks[sel];
+      const normType = blk.type === 'image-asymmetric' ? 'special' : blk.type;
+      const meta = BLOCK_TYPES.find((t) => t.type === normType) || { label: blk.type };
+
+      inspector.appendChild(
+        el('div', { className: 'shopify-inspector__header' }, [
+          el('strong', { text: `Blocco #${sel + 1} · ${meta.label}` }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn--ghost btn--xs',
+            text: 'Duplica',
+            onClick: () => {
+              proj.blocks.splice(sel + 1, 0, deepClone(blk));
+              state.visual.selectedTarget = sel + 1;
+              markDirty(true);
+              renderVisualTab(true);
+              renderVisualCanvas();
+            },
+          }),
+        ])
+      );
+      const refreshInspectorAndCanvas = () => {
+        renderVisualTab(true);
+        renderVisualCanvas();
+      };
+      inspector.appendChild(renderBlockLayoutControls(blk, proj, refreshInspectorAndCanvas));
+      inspector.appendChild(renderBlockContentFields(blk, proj, refreshInspectorAndCanvas));
+    } else {
+      inspector.appendChild(
+        el('div', { className: 'shopify-inspector__header' }, [
+          el('strong', { text: 'Titolo, Descrizione & Metadati' }),
+        ])
+      );
+      inspector.appendChild(createBiField({ label: 'Titolo Progetto', obj: proj.title }));
+      inspector.appendChild(
+        createBiField({
+          label: 'Descrizione (supporta [parola](url))',
+          obj: proj.subtitle,
+          multiline: true,
+          rich: true,
+          rows: 4,
+        })
+      );
+      inspector.appendChild(createBiField({ label: 'Cliente', obj: proj.client }));
+      const yInp = el('input', { type: 'text', className: 'input input--sm', value: proj.year || '' });
+      yInp.addEventListener('input', () => {
+        proj.year = yInp.value;
+        markDirty(true);
+      });
+      inspector.appendChild(
+        el('div', { className: 'field' }, [
+          el('label', { className: 'field__label', text: 'Anno' }),
+          yInp,
+        ])
+      );
+      inspector.appendChild(createBiField({ label: 'Ruolo / Corso', obj: proj.meta.roleOrCourse }));
+      inspector.appendChild(createBiField({ label: 'Contesto', obj: proj.meta.context }));
+      inspector.appendChild(
+        createBiField({ label: 'Crediti', obj: proj.credits, multiline: true, rich: true, rows: 2 })
+      );
+    }
+
+    sidebarEl.appendChild(inspector);
+
+    if (!keepCanvas) {
+      renderVisualCanvas();
+    }
   }
 
   /* ==========================================================================
