@@ -575,6 +575,7 @@
     const tokens = new Set();
     if (project.service) tokens.add(normalizeSlug(project.service));
     (project.categories || []).forEach((c) => tokens.add(normalizeSlug(c)));
+    (project.searchFilters || []).forEach((f) => tokens.add(normalizeSlug(f)));
     (project.tags || []).forEach((tag) => {
       if (typeof tag === 'string') {
         tokens.add(normalizeSlug(tag));
