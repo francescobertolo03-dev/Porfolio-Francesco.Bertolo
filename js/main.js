@@ -170,17 +170,40 @@
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     let mobileObserver = null;
+    const visibleRatios = new Map();
+    let activeMobileContainer = null;
+
     if (!canHover && 'IntersectionObserver' in window) {
       mobileObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            const ctrl = entry.target._mobileSlideCtrl;
-            if (!ctrl) return;
-            if (entry.isIntersecting) ctrl.start();
-            else ctrl.stop();
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+              visibleRatios.set(entry.target, entry.intersectionRatio);
+            } else {
+              visibleRatios.delete(entry.target);
+            }
           });
+
+          let bestContainer = null;
+          let bestRatio = 0;
+          visibleRatios.forEach((ratio, target) => {
+            if (ratio > bestRatio) {
+              bestRatio = ratio;
+              bestContainer = target;
+            }
+          });
+
+          if (bestContainer !== activeMobileContainer) {
+            if (activeMobileContainer && activeMobileContainer._mobileSlideCtrl) {
+              activeMobileContainer._mobileSlideCtrl.stop();
+            }
+            activeMobileContainer = bestContainer;
+            if (activeMobileContainer && activeMobileContainer._mobileSlideCtrl) {
+              activeMobileContainer._mobileSlideCtrl.start();
+            }
+          }
         },
-        { threshold: 0.35 }
+        { threshold: [0, 0.25, 0.5, 0.75, 1] }
       );
     }
 
