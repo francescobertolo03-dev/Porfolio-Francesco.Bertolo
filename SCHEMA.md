@@ -85,6 +85,10 @@ Array di oggetti progetto:
     "team": { "it": "...", "en": "..." }
   },
   "credits": { "it": "...", "en": "..." },
+  "seeMore": [
+    { "label": { "it": "Sottosuola", "en": "Sottosuola" }, "url": "project.html?slug=sottosuola" },
+    { "label": { "it": "Behance", "en": "Behance" }, "url": "https://www.behance.net/..." }
+  ],
   "blocks": []
 }
 ```
