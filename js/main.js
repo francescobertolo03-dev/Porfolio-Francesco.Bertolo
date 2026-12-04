@@ -842,15 +842,38 @@
     }
 
     if (seeMoreEl) {
-      const others = published.filter((p) => p.slug !== project.slug).slice(0, 6);
-      seeMoreEl.innerHTML = `
-        <span class="project-detail__see-more-label">${esc(t(pd.seeMoreLabel))}</span>
-        ${others
+      const customItems = Array.isArray(project.seeMore) ? project.seeMore : [];
+      let linksHtml = '';
+      if (customItems.length) {
+        linksHtml = customItems
+          .map((item) => {
+            if (typeof item === 'string') {
+              const found = published.find((p) => p.slug === item && p.slug !== project.slug);
+              if (!found) return '';
+              return `<a href="./project.html?slug=${encodeURIComponent(found.slug)}" class="project-detail__see-more-link">${esc(t(found.title))}</a>`;
+            }
+            if (!item || typeof item !== 'object') return '';
+            const safe = R.sanitizeUrl(item.url);
+            if (!safe) return '';
+            const label = t(item.label) || safe.href;
+            const targetAttr = safe.isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+            return `<a href="${esc(safe.href)}"${targetAttr} class="project-detail__see-more-link">${esc(label)}</a>`;
+          })
+          .filter(Boolean)
+          .join('');
+      }
+      if (!linksHtml) {
+        const others = published.filter((p) => p.slug !== project.slug).slice(0, 6);
+        linksHtml = others
           .map(
             (p) =>
               `<a href="./project.html?slug=${encodeURIComponent(p.slug)}" class="project-detail__see-more-link">${esc(t(p.title))}</a>`
           )
-          .join('')}
+          .join('');
+      }
+      seeMoreEl.innerHTML = `
+        <span class="project-detail__see-more-label">${esc(t(pd.seeMoreLabel))}</span>
+        ${linksHtml}
       `;
     }
 
