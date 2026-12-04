@@ -58,8 +58,30 @@
     },
     "blocks": [
       {
+        "type": "video",
+        "src": "./assets/projects/multi-3-5/44954cf2-8347-4613-8060-45df4d4f72f9.mp4",
+        "poster": "",
+        "alt": {
+          "it": "",
+          "en": ""
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "autoplay": true,
+        "loop": true,
+        "muted": true,
+        "controls": false,
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "16-9"
+        }
+      },
+      {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/multi-3-5/gemini-generated-image-8jjywk8jjywk8jjy-2.webp",
         "alt": {
           "it": "",
           "en": ""
@@ -76,7 +98,7 @@
       },
       {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/multi-3-5/gemini-generated-image-kr7kktkr7kktkr7k.webp",
         "alt": {
           "it": "",
           "en": ""
@@ -88,6 +110,113 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
+          "aspectRatio": "4-5"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/multi-3-5/e2e0a4ebbc0c2269116e327fe8199105.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/multi-3-5/gemini-generated-image-im2xoxim2xoxim2x.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "4-5"
+        }
+      },
+      {
+        "type": "text",
+        "label": {
+          "it": "",
+          "en": ""
+        },
+        "text": {
+          "it": "With a GitHub Enterprise account, you can restrict access to your GitHub Pages site by publishing it privately. You can use privately published sites to share your internal documentation or knowledge base with members of your enterprise. You can try GitHub Enterprise risk-free for 30 days.",
+          "en": "With a GitHub Enterprise account, you can restrict access to your GitHub Pages site by publishing it privately. You can use privately published sites to share your internal documentation or knowledge base with members of your enterprise. You can try GitHub Enterprise risk-free for 30 days."
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "textAlign": "left"
+        }
+      },
+      {
+        "type": "special",
+        "items": [
+          {
+            "src": "./assets/projects/multi-3-5/download-2.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/multi-3-5/download-1.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/multi-3-5/gemini-generated-image-dbf5c3dbf5c3dbf5.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small"
+        }
+      },
+      {
+        "type": "split",
+        "src": "./assets/projects/multi-3-5/images-8.webp",
+        "alt": {
+          "it": "",
+          "en": ""
+        },
+        "caption": {
+          "it": "With a GitHub Enterprise account, you can restrict access to your GitHub Pages site by publishing it privately. You can use privately published sites to share your internal documentation or knowledge base with members of your enterprise. You can try GitHub Enterprise risk-free for 30 days.",
+          "en": "With a GitHub Enterprise account, you can restrict access to your GitHub Pages site by publishing it privately. You can use privately published sites to share your internal documentation or knowledge base with members of your enterprise. You can try GitHub Enterprise risk-free for 30 days."
+        },
+        "label": {
+          "it": "",
+          "en": ""
+        },
+        "text": {
+          "it": "With a GitHub Enterprise account, you can restrict access to your GitHub Pages site by publishing it privately. You can use privately published sites to share your internal documentation or knowledge base with members of your enterprise. You can try GitHub Enterprise risk-free for 30 days.",
+          "en": "With a GitHub Enterprise account, you can restrict access to your GitHub Pages site by publishing it privately. You can use privately published sites to share your internal documentation or knowledge base with members of your enterprise. You can try GitHub Enterprise risk-free for 30 days."
+        },
+        "layout": {
+          "width": "wide",
+          "ratio": "50-50",
+          "reverse": false,
+          "spacing": "small",
+          "textAlign": "left",
           "aspectRatio": "auto"
         }
       }
