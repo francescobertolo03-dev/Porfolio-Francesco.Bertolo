@@ -8,12 +8,48 @@
   const WEBP_QUALITY = 0.85;
 
   const BLOCK_TYPES = [
-    { type: 'text', label: 'Testo' },
-    { type: 'image-single', label: 'Immagine Singola' },
-    { type: 'image-grid', label: 'Griglia Immagini' },
-    { type: 'special', label: 'Asimmetrico (3 foto)' },
-    { type: 'split', label: 'Split (Media + Testo)' },
-    { type: 'spacer', label: 'Spaziatore' },
+    {
+      type: 'text',
+      label: 'Testo',
+      desc: 'Titolo + paragrafo',
+      svg: '<svg viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="6" y1="7" x2="18" y2="7"/><line x1="6" y1="13" x2="38" y2="13"/><line x1="6" y1="18" x2="38" y2="18"/><line x1="6" y1="23" x2="28" y2="23"/></svg>',
+    },
+    {
+      type: 'image-single',
+      label: 'Immagine',
+      desc: '1 foto singola',
+      svg: '<svg viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="36" height="20" rx="2"/><circle cx="13" cy="11" r="2"/><path d="M8 21l8-7 6 5 5-4 9 6"/></svg>',
+    },
+    {
+      type: 'image-grid',
+      label: 'Griglia',
+      desc: '2, 3 o 4 colonne',
+      svg: '<svg viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="5" width="10" height="18" rx="1.5"/><rect x="17" y="5" width="10" height="18" rx="1.5"/><rect x="30" y="5" width="10" height="18" rx="1.5"/></svg>',
+    },
+    {
+      type: 'special',
+      label: 'Asimmetrico',
+      desc: '2 SX + 1 alta DX',
+      svg: '<svg viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="17" height="9" rx="1.5"/><rect x="4" y="15" width="17" height="9" rx="1.5"/><rect x="23" y="4" width="17" height="20" rx="1.5"/></svg>',
+    },
+    {
+      type: 'split',
+      label: 'Split',
+      desc: 'Media + testo',
+      svg: '<svg viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="17" height="20" rx="1.5"/><line x1="25" y1="8" x2="35" y2="8"/><line x1="25" y1="14" x2="40" y2="14"/><line x1="25" y1="19" x2="40" y2="19"/><line x1="25" y1="24" x2="34" y2="24"/></svg>',
+    },
+    {
+      type: 'video',
+      label: 'Video',
+      desc: 'MP4 o YouTube/Vimeo',
+      svg: '<svg viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="36" height="20" rx="2"/><polygon points="19,10 19,18 27,14" fill="currentColor" stroke="none"/></svg>',
+    },
+    {
+      type: 'spacer',
+      label: 'Spaziatore',
+      desc: 'Spazio verticale',
+      svg: '<svg viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="6" y1="5" x2="38" y2="5" stroke-dasharray="3 2"/><line x1="6" y1="23" x2="38" y2="23" stroke-dasharray="3 2"/><line x1="22" y1="9" x2="22" y2="19"/><polyline points="19,12 22,9 25,12"/><polyline points="19,16 22,19 25,16"/></svg>',
+    },
   ];
 
   const LAYOUT_WIDTHS = ['wide', 'narrow', 'full-bleed'];
@@ -494,6 +530,19 @@
             aspectRatio: 'auto',
           },
         };
+      case 'video':
+        return {
+          type: 'video',
+          src: '',
+          poster: '',
+          alt: { it: '', en: '' },
+          caption: { it: '', en: '' },
+          autoplay: true,
+          loop: true,
+          muted: true,
+          controls: false,
+          layout: { width: 'wide', spacing: 'medium', aspectRatio: '16-9' },
+        };
       case 'spacer':
         return {
           type: 'spacer',
@@ -592,6 +641,23 @@
             spacing: LAYOUT_SPACINGS.includes(layout.spacing) ? layout.spacing : 'medium',
             textAlign: LAYOUT_ALIGNS.includes(layout.textAlign) ? layout.textAlign : 'left',
             aspectRatio: LAYOUT_ASPECTS.includes(layout.aspectRatio) ? layout.aspectRatio : 'auto',
+          },
+        };
+      case 'video':
+        return {
+          type: 'video',
+          src: String(raw.src || ''),
+          poster: String(raw.poster || ''),
+          alt: ensureBi(raw.alt),
+          caption: ensureBi(raw.caption),
+          autoplay: raw.autoplay !== false,
+          loop: raw.loop !== false,
+          muted: raw.muted !== false,
+          controls: Boolean(raw.controls),
+          layout: {
+            width: LAYOUT_WIDTHS.includes(layout.width) ? layout.width : 'wide',
+            spacing: LAYOUT_SPACINGS.includes(layout.spacing) ? layout.spacing : 'medium',
+            aspectRatio: LAYOUT_ASPECTS.includes(layout.aspectRatio) ? layout.aspectRatio : '16-9',
           },
         };
       case 'spacer':
@@ -1062,6 +1128,37 @@
     return jsonPath;
   }
 
+  async function processUploadedVideoForProject(file, projectSlug) {
+    if (!file) throw new Error('Nessun file video selezionato.');
+    const extMatch = String(file.name || '').match(/\.(mp4|webm|mov|m4v|ogv)$/i);
+    const ext = extMatch ? extMatch[1].toLowerCase() : 'mp4';
+    const cleanSlug = slugify(projectSlug) || 'project';
+    const baseName = sanitizeFilename(file.name);
+    let candidate = `./assets/projects/${cleanSlug}/${baseName}.${ext}`;
+    let counter = 2;
+    while (state.pendingAssets.has(candidate)) {
+      candidate = `./assets/projects/${cleanSlug}/${baseName}-${counter++}.${ext}`;
+    }
+
+    const arrayBuf = await file.arrayBuffer();
+    const base64 = uint8ToBase64(new Uint8Array(arrayBuf));
+    const objectUrl = URL.createObjectURL(file);
+    const sizeKB = Math.max(1, Math.round(file.size / 1024));
+
+    state.pendingAssets.set(candidate, {
+      jsonPath: candidate,
+      repoPath: toRepoPath(candidate),
+      blob: file,
+      base64,
+      objectUrl,
+      sizeKB,
+      originalSizeKB: sizeKB,
+      width: 0,
+      height: 0,
+    });
+    return candidate;
+  }
+
   function migrateProjectPendingAssetSlug(project, oldSlug, newSlug) {
     if (!project || !oldSlug || !newSlug || oldSlug === newSlug) return;
     const oldPrefix = `./assets/projects/${oldSlug}/`;
@@ -1084,6 +1181,7 @@
     project.hoverSlides = (project.hoverSlides || []).map(rewritePath);
     (project.blocks || []).forEach((b) => {
       if (b.src) b.src = rewritePath(b.src);
+      if (b.poster) b.poster = rewritePath(b.poster);
       if (Array.isArray(b.items)) {
         b.items.forEach((it) => {
           if (it && it.src) it.src = rewritePath(it.src);
@@ -1104,6 +1202,7 @@
       });
       (p.blocks || []).forEach((b) => {
         if (b.src) referenced.add(String(b.src).trim());
+        if (b.poster) referenced.add(String(b.poster).trim());
         if (Array.isArray(b.items)) {
           b.items.forEach((it) => {
             if (it && it.src) referenced.add(String(it.src).trim());
@@ -1590,13 +1689,41 @@
     container.innerHTML = '';
 
     const sections = [
-      { id: 'home', label: 'Hero & Home' },
-      { id: 'favicon', label: 'Favicon / Icona Browser' },
-      { id: 'about', label: 'About / Chi sono' },
-      { id: 'contacts', label: 'Contatti & Footer' },
-      { id: 'taxonomy', label: 'Categorie, Servizi & Filtri' },
-      { id: 'ui', label: 'UI & Navigazione' },
-      { id: 'seo', label: 'SEO Pagine' },
+      {
+        id: 'home',
+        label: 'Hero & Home',
+        guide: 'In questa sezione puoi modificare il nome del brand, la frase principale della Hero (con parole cliccabili tramite “🔗 Link”), il titolo della sezione Progetti Selezionati e le etichette di Home in italiano e inglese.',
+      },
+      {
+        id: 'favicon',
+        label: 'Favicon / Icona Browser',
+        guide: 'In questa sezione puoi caricare un’immagine (.png, .jpg o .webp) per convertirla automaticamente in icona quadrata 192×192 px (.png), controllarne l’anteprima a 32×32 e 64×64 px e pubblicarla in assets/favicon.png.',
+      },
+      {
+        id: 'about',
+        label: 'About / Chi sono',
+        guide: 'In questa sezione puoi modificare i due paragrafi di presentazione (con link rapidi), personalizzare i titoli di sezione e aggiungere, riordinare (↑/↓) o eliminare Esperienze lavorative, Formazione e Lingue.',
+      },
+      {
+        id: 'contacts',
+        label: 'Contatti & Footer',
+        guide: 'In questa sezione puoi aggiornare email, telefono e nota crediti, e aggiungere, riordinare o rimuovere i collegamenti ai profili Social e i link nel Footer del sito.',
+      },
+      {
+        id: 'taxonomy',
+        label: 'Categorie, Servizi & Filtri',
+        guide: 'In questa sezione puoi creare, rinominare, riordinare o eliminare le Categorie principali, i Servizi offerti e i tag/filtri visibili nella pagina Archivio Progetti (works).',
+      },
+      {
+        id: 'ui',
+        label: 'UI & Navigazione',
+        guide: 'In questa sezione puoi tradurre o personalizzare le voci del menu di navigazione, i pulsanti/contatori della pagina Progetti e le etichette della scheda di dettaglio progetto.',
+      },
+      {
+        id: 'seo',
+        label: 'SEO Pagine',
+        guide: 'In questa sezione puoi impostare i titoli della scheda browser (<title>) e le descrizioni per i motori di ricerca (meta description) di tutte le pagine pubbliche in IT/EN.',
+      },
     ];
 
     container.appendChild(
@@ -1625,6 +1752,14 @@
       )
     );
     container.appendChild(subnav);
+
+    const currentSec = sections.find((sec) => sec.id === state.activeSiteSection) || sections[0];
+    container.appendChild(
+      el('div', { className: 'section-guide' }, [
+        el('strong', { text: `${currentSec.label}: ` }),
+        el('span', { text: currentSec.guide }),
+      ])
+    );
 
     const body = el('div', { className: 'stack' });
     container.appendChild(body);
@@ -2279,10 +2414,6 @@
           el('h3', { className: 'card__title', text: 'Archivio Progetti UI (works)' }),
         ]),
         createBiField({ label: 'Tutte le categorie', obj: s.works.allCategories }),
-        createBiField({ label: 'Tutti i servizi', obj: s.works.allServices }),
-        createBiField({ label: 'Placeholder ricerca', obj: s.works.searchPlaceholder }),
-        createBiField({ label: 'ARIA ricerca', obj: s.works.searchAria }),
-        createBiField({ label: 'ARIA filtro servizio', obj: s.works.serviceAria }),
         createBiField({ label: 'Reset filtri', obj: s.works.resetFilters }),
         createBiField({ label: 'Contatore singolare', obj: s.works.countSingular }),
         createBiField({ label: 'Contatore plurale', obj: s.works.countPlural }),
@@ -2300,20 +2431,10 @@
         createBiField({ label: 'Category Label', obj: s.projectDetail.categoryLabel }),
         createBiField({ label: 'Role Label', obj: s.projectDetail.roleLabel }),
         createBiField({ label: 'Context Label', obj: s.projectDetail.contextLabel }),
-        createBiField({ label: 'Team Label', obj: s.projectDetail.teamLabel }),
         createBiField({ label: 'Year Label', obj: s.projectDetail.yearLabel }),
         createBiField({ label: 'Credits Label', obj: s.projectDetail.creditsLabel }),
-        createBiField({ label: 'See More Label', obj: s.projectDetail.seeMoreLabel }),
         createBiField({ label: 'Precedente (Prev)', obj: s.projectDetail.prev }),
         createBiField({ label: 'Successivo (Next)', obj: s.projectDetail.next }),
-        createBiField({ label: 'Titolo Progetto Non Trovato', obj: s.projectDetail.notFoundTitle }),
-        createBiField({
-          label: 'Testo Progetto Non Trovato (supporta [parola](url))',
-          obj: s.projectDetail.notFoundText,
-          multiline: true,
-          rich: true,
-          rows: 2,
-        }),
       ])
     );
   }
@@ -2420,6 +2541,15 @@
           className: 'btn btn--primary',
           text: '+ Nuovo Progetto',
           onClick: createNewProjectAndOpen,
+        }),
+      ])
+    );
+
+    container.appendChild(
+      el('div', { className: 'section-guide' }, [
+        el('strong', { text: 'Cosa puoi fare qui: ' }),
+        el('span', {
+          text: 'creare un nuovo progetto, cercare o filtrare per stato, pubblicare o mettere in bozza al volo (Published/Draft), mettere in evidenza in Home (Featured), cambiare l’ordine di visualizzazione (↑/↓ o numero), aprire l’editor, duplicare come bozza o eliminare progetti.',
         }),
       ])
     );
@@ -2749,6 +2879,15 @@
       ])
     );
 
+    container.appendChild(
+      el('div', { className: 'section-guide' }, [
+        el('strong', { text: 'Cosa puoi fare qui: ' }),
+        el('span', {
+          text: 'modificare titolo, slug/ID, copertina WebP, descrizione (con “🔗 Link”), categorie, servizio e crediti, copiare tutti i testi da IT ↔ EN, vedere l’Anteprima Live e costruire la pagina progetto aggiungendo, riordinando, duplicando o personalizzando blocchi di testo, immagini, griglie, split, video e spaziatori.',
+        }),
+      ])
+    );
+
     // METADATA CARD
     const slugInput = el('input', {
       type: 'text',
@@ -2911,42 +3050,6 @@
       markDirty(true);
     });
 
-    // Comma-separated tags IT & EN
-    const tagsItInput = el('input', {
-      type: 'text',
-      className: 'input',
-      placeholder: 'es. prototipazione, acustica, modulare',
-      value: (proj.tags || []).map((tg) => tg.it).filter(Boolean).join(', '),
-    });
-    const tagsEnInput = el('input', {
-      type: 'text',
-      className: 'input',
-      placeholder: 'es. prototyping, acoustics, modular',
-      value: (proj.tags || []).map((tg) => tg.en).filter(Boolean).join(', '),
-    });
-
-    function syncTagsFromInputs() {
-      const parseCsv = (str) =>
-        str
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean);
-      const itArr = parseCsv(tagsItInput.value);
-      const enArr = parseCsv(tagsEnInput.value);
-      const len = Math.max(itArr.length, enArr.length);
-      const next = [];
-      for (let i = 0; i < len; i++) {
-        next.push({
-          it: itArr[i] != null ? itArr[i] : enArr[i] || '',
-          en: enArr[i] != null ? enArr[i] : itArr[i] || '',
-        });
-      }
-      proj.tags = next;
-      markDirty(true);
-    }
-    tagsItInput.addEventListener('input', syncTagsFromInputs);
-    tagsEnInput.addEventListener('input', syncTagsFromInputs);
-
     // Cover & Hover slides
     const coverUploader = createWebpUploader({
       label: 'Immagine Cover (progetto & card Home/Works)',
@@ -2994,9 +3097,9 @@
     }
     renderHoverSlidesList();
 
-    const metaCard = el('div', { className: 'card stack' }, [
+    const identityCard = el('div', { className: 'card stack' }, [
       el('div', { className: 'card__header' }, [
-        el('h3', { className: 'card__title', text: 'Metadati Progetto' }),
+        el('h3', { className: 'card__title', text: '1. Identità & Pubblicazione' }),
       ]),
       createBiField({
         label: 'Titolo Progetto',
@@ -3048,73 +3151,12 @@
           ]),
         ]),
       ]),
-      createBiField({
-        label: 'Sottotitolo / Descrizione introduttiva (supporta [parola](url))',
-        obj: proj.subtitle,
-        multiline: true,
-        rich: true,
-        rows: 4,
-      }),
-      createBiField({ label: 'Cliente', obj: proj.client }),
-      el('div', { className: 'form-row-2' }, [
-        el('div', { className: 'field' }, [
-          el('label', { className: 'field__label', text: 'Categorie (categories[])' }),
-          categoriesWrap,
-        ]),
-        el('div', { className: 'field' }, [
-          el('label', { className: 'field__label', text: 'Servizio Principale (service)' }),
-          serviceSelect,
-        ]),
+    ]);
+
+    const mediaCard = el('div', { className: 'card stack' }, [
+      el('div', { className: 'card__header' }, [
+        el('h3', { className: 'card__title', text: '2. Copertina & Hover' }),
       ]),
-      el('div', { className: 'bi-field' }, [
-        el('div', { className: 'bi-field__head' }, [
-          el('span', { className: 'bi-field__label', text: 'Tags (separati da virgola)' }),
-          el('div', { className: 'bi-field__actions' }, [
-            el('button', {
-              type: 'button',
-              className: 'btn btn--ghost btn--xs',
-              text: 'IT → EN',
-              onClick: () => {
-                tagsEnInput.value = tagsItInput.value;
-                syncTagsFromInputs();
-              },
-            }),
-            el('button', {
-              type: 'button',
-              className: 'btn btn--ghost btn--xs',
-              text: 'EN → IT',
-              onClick: () => {
-                tagsItInput.value = tagsEnInput.value;
-                syncTagsFromInputs();
-              },
-            }),
-          ]),
-        ]),
-        el('div', { className: 'bi-field__cols' }, [
-          el('div', { className: 'lang-box' }, [
-            el('div', { className: 'lang-box__bar' }, [
-              el('span', { className: 'lang-tag', text: 'IT' }),
-            ]),
-            tagsItInput,
-          ]),
-          el('div', { className: 'lang-box' }, [
-            el('div', { className: 'lang-box__bar' }, [
-              el('span', { className: 'lang-tag', text: 'EN' }),
-            ]),
-            tagsEnInput,
-          ]),
-        ]),
-      ]),
-      createBiField({ label: 'Ruolo / Corso (meta.roleOrCourse)', obj: proj.meta.roleOrCourse }),
-      createBiField({ label: 'Contesto (meta.context)', obj: proj.meta.context }),
-      createBiField({ label: 'Team (meta.team)', obj: proj.meta.team }),
-      createBiField({
-        label: 'Crediti (credits)',
-        obj: proj.credits,
-        multiline: true,
-        rich: true,
-        rows: 2,
-      }),
       coverUploader,
       el('div', { className: 'stack' }, [
         el('div', { className: 'bi-field__head' }, [
@@ -3134,32 +3176,78 @@
       ]),
     ]);
 
-    container.appendChild(metaCard);
+    container.appendChild(
+      el('div', { className: 'editor-hero-grid' }, [identityCard, mediaCard])
+    );
+
+    const detailsCard = el('div', { className: 'card stack' }, [
+      el('div', { className: 'card__header' }, [
+        el('h3', { className: 'card__title', text: '3. Descrizione, Categorie & Crediti' }),
+      ]),
+      createBiField({
+        label: 'Sottotitolo / Descrizione introduttiva (supporta [parola](url))',
+        obj: proj.subtitle,
+        multiline: true,
+        rich: true,
+        rows: 4,
+      }),
+      el('div', { className: 'form-row-2' }, [
+        el('div', { className: 'field' }, [
+          el('label', { className: 'field__label', text: 'Categorie (categories[])' }),
+          categoriesWrap,
+        ]),
+        el('div', { className: 'field' }, [
+          el('label', { className: 'field__label', text: 'Servizio Principale (service)' }),
+          serviceSelect,
+        ]),
+      ]),
+      createBiField({ label: 'Cliente', obj: proj.client }),
+      createBiField({ label: 'Ruolo / Corso (meta.roleOrCourse)', obj: proj.meta.roleOrCourse }),
+      createBiField({ label: 'Contesto (meta.context)', obj: proj.meta.context }),
+      createBiField({
+        label: 'Crediti (credits)',
+        obj: proj.credits,
+        multiline: true,
+        rich: true,
+        rows: 2,
+      }),
+    ]);
+
+    container.appendChild(detailsCard);
 
     // PAGE BUILDER CARD (blocks[])
     const blocksWrap = el('div', { className: 'blocks-list' });
 
     function addBlockAt(type, insertIdx) {
       const next = createEmptyBlock(type);
-      if (typeof insertIdx === 'number') {
-        proj.blocks.splice(insertIdx, 0, next);
-      } else {
-        proj.blocks.push(next);
-      }
+      const targetIdx = typeof insertIdx === 'number' ? insertIdx : proj.blocks.length;
+      proj.blocks.splice(targetIdx, 0, next);
+      state.collapsedBlocks.delete(targetIdx);
       markDirty(true);
       drawBlocks();
+      const cards = blocksWrap.querySelectorAll('.block-card');
+      if (cards[targetIdx]) {
+        cards[targetIdx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     }
 
     function makeBlockPalette(titleText, insertIdx) {
       return el('div', { className: 'block-palette' }, [
         el('span', { className: 'block-palette__label', text: titleText }),
-        ...BLOCK_TYPES.map((bt) =>
-          el('button', {
-            type: 'button',
-            className: 'btn btn--secondary btn--sm',
-            text: `+ ${bt.label}`,
-            onClick: () => addBlockAt(bt.type, insertIdx),
-          })
+        el(
+          'div',
+          { className: 'block-palette-grid' },
+          BLOCK_TYPES.map((bt) =>
+            el('button', {
+              type: 'button',
+              className: 'block-tile',
+              onClick: () => addBlockAt(bt.type, insertIdx),
+            }, [
+              el('span', { className: 'block-tile__icon', html: bt.svg }),
+              el('span', { className: 'block-tile__name', text: `+ ${bt.label}` }),
+              el('span', { className: 'block-tile__desc', text: bt.desc }),
+            ])
+          )
         ),
       ]);
     }
@@ -3171,7 +3259,7 @@
           el('div', { className: 'card' }, [
             el('p', {
               className: 'muted',
-              text: 'Nessun blocco inserito. Usa i pulsanti sopra o sotto per costruire la scheda progetto.',
+              text: 'Nessun blocco inserito. Scegli un blocco visuale qui sopra per iniziare a costruire la pagina progetto.',
             }),
           ])
         );
@@ -3179,31 +3267,55 @@
       }
 
       proj.blocks.forEach((block, bIdx) => {
-        const blockTypeLabel =
-          (BLOCK_TYPES.find((t) => t.type === block.type || (block.type === 'image-asymmetric' && t.type === 'special')) || {})
-            .label || block.type;
+        const normType = block.type === 'image-asymmetric' ? 'special' : block.type;
+        const blockMeta = BLOCK_TYPES.find((t) => t.type === normType) || { label: block.type, svg: '' };
         const isCollapsed = state.collapsedBlocks.has(bIdx);
 
         const summaryText =
-          block.type === 'text' || block.type === 'split'
+          normType === 'text' || normType === 'split'
             ? (block.text && (block.text.it || block.text.en)) || ''
-            : block.type === 'image-single'
+            : normType === 'image-single'
             ? block.src || 'Immagine vuota'
-            : block.type === 'image-grid'
-            ? `${block.columns || 2} colonne · ${(block.items || []).length} immagini`
-            : block.type === 'spacer'
+            : normType === 'video'
+            ? block.src || 'Video vuoto'
+            : normType === 'image-grid'
+            ? `${block.columns || 2} colonne · ${(block.items || []).length} media`
+            : normType === 'spacer'
             ? `Spaziatura: ${(block.layout && block.layout.spacing) || 'medium'}`
             : '3 slot asimmetrici';
+
+        const thumbSrc =
+          normType === 'image-single' || normType === 'split'
+            ? block.src
+            : normType === 'video'
+            ? block.poster
+            : (normType === 'image-grid' || normType === 'special') && Array.isArray(block.items) && block.items[0]
+            ? block.items[0].src
+            : '';
+
+        const headerThumb =
+          thumbSrc && !/\.(mp4|webm|mov|m4v|ogv)$/i.test(thumbSrc)
+            ? el('img', {
+                className: 'block-card__thumb',
+                src: resolveAssetUrlForDisplay(thumbSrc),
+                alt: '',
+              })
+            : null;
+
+        const toggleCollapse = () => {
+          if (state.collapsedBlocks.has(bIdx)) state.collapsedBlocks.delete(bIdx);
+          else state.collapsedBlocks.add(bIdx);
+          drawBlocks();
+        };
 
         const collapseBtn = el('button', {
           type: 'button',
           className: 'icon-btn',
           text: isCollapsed ? '▸' : '▾',
           title: isCollapsed ? 'Espandi blocco' : 'Comprimi blocco',
-          onClick: () => {
-            if (state.collapsedBlocks.has(bIdx)) state.collapsedBlocks.delete(bIdx);
-            else state.collapsedBlocks.add(bIdx);
-            drawBlocks();
+          onClick: (e) => {
+            e.stopPropagation();
+            toggleCollapse();
           },
         });
 
@@ -3213,7 +3325,8 @@
           text: '↑',
           disabled: bIdx === 0,
           title: 'Sposta blocco su',
-          onClick: () => {
+          onClick: (e) => {
+            e.stopPropagation();
             [proj.blocks[bIdx - 1], proj.blocks[bIdx]] = [proj.blocks[bIdx], proj.blocks[bIdx - 1]];
             markDirty(true);
             drawBlocks();
@@ -3226,7 +3339,8 @@
           text: '↓',
           disabled: bIdx === proj.blocks.length - 1,
           title: 'Sposta blocco giù',
-          onClick: () => {
+          onClick: (e) => {
+            e.stopPropagation();
             [proj.blocks[bIdx + 1], proj.blocks[bIdx]] = [proj.blocks[bIdx], proj.blocks[bIdx + 1]];
             markDirty(true);
             drawBlocks();
@@ -3237,7 +3351,8 @@
           type: 'button',
           className: 'btn btn--ghost btn--xs',
           text: 'Duplica',
-          onClick: () => {
+          onClick: (e) => {
+            e.stopPropagation();
             proj.blocks.splice(bIdx + 1, 0, deepClone(block));
             markDirty(true);
             drawBlocks();
@@ -3249,7 +3364,8 @@
           className: 'icon-btn icon-btn--danger',
           text: '✕',
           title: 'Elimina blocco',
-          onClick: () => {
+          onClick: (e) => {
+            e.stopPropagation();
             proj.blocks.splice(bIdx, 1);
             state.collapsedBlocks.clear();
             markDirty(true);
@@ -3263,21 +3379,26 @@
           cardBody.appendChild(renderBlockContentFields(block, proj, drawBlocks));
         }
 
-        const blockCard = el('div', { className: 'block-card' }, [
-          el('div', { className: 'block-card__header' }, [
-            el('div', { className: 'block-card__title' }, [
-              collapseBtn,
-              el('span', { className: 'order-badge', text: `#${bIdx + 1}` }),
-              el('span', { className: 'badge badge--neutral', text: blockTypeLabel }),
-              el('span', { className: 'block-card__summary', text: summaryText }),
-            ]),
-            el('div', { className: 'block-card__actions' }, [
-              moveUpBtn,
-              moveDownBtn,
-              dupBtn,
-              delBtn,
-            ]),
+        const headerEl = el('div', { className: 'block-card__header' }, [
+          el('div', { className: 'block-card__title' }, [
+            collapseBtn,
+            el('span', { className: 'order-badge', text: `#${bIdx + 1}` }),
+            blockMeta.svg ? el('span', { className: 'block-card__icon', html: blockMeta.svg }) : null,
+            headerThumb,
+            el('span', { className: 'badge badge--neutral', text: blockMeta.label }),
+            el('span', { className: 'block-card__summary', text: summaryText }),
           ]),
+          el('div', { className: 'block-card__actions' }, [
+            moveUpBtn,
+            moveDownBtn,
+            dupBtn,
+            delBtn,
+          ]),
+        ]);
+        headerEl.addEventListener('click', toggleCollapse);
+
+        const blockCard = el('div', { className: `block-card block-card--type-${normType}` }, [
+          headerEl,
           cardBody,
         ]);
 
@@ -3289,11 +3410,31 @@
 
     const builderCard = el('div', { className: 'card stack' }, [
       el('div', { className: 'card__header' }, [
-        el('h3', { className: 'card__title', text: `Page Builder Blocchi (${proj.blocks.length})` }),
+        el('h3', { className: 'card__title', text: `4. Page Builder Blocchi (${proj.blocks.length})` }),
+        el('div', { className: 'btn-group' }, [
+          el('button', {
+            type: 'button',
+            className: 'btn btn--ghost btn--xs',
+            text: 'Espandi tutti',
+            onClick: () => {
+              state.collapsedBlocks.clear();
+              drawBlocks();
+            },
+          }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn--ghost btn--xs',
+            text: 'Comprimi tutti',
+            onClick: () => {
+              proj.blocks.forEach((_, idx) => state.collapsedBlocks.add(idx));
+              drawBlocks();
+            },
+          }),
+        ]),
       ]),
-      makeBlockPalette('Aggiungi blocco:', undefined),
+      makeBlockPalette('Aggiungi blocco visuale:', undefined),
       blocksWrap,
-      makeBlockPalette('Aggiungi in fondo:', undefined),
+      proj.blocks.length > 0 ? makeBlockPalette('Aggiungi in fondo:', undefined) : null,
     ]);
 
     container.appendChild(builderCard);
@@ -3339,12 +3480,12 @@
       })
     );
 
-    if (normType === 'image-single' || normType === 'image-grid' || normType === 'split') {
+    if (normType === 'image-single' || normType === 'image-grid' || normType === 'split' || normType === 'video') {
       bar.appendChild(
         createSelectField(
           'Aspect Ratio',
           LAYOUT_ASPECTS,
-          block.layout.aspectRatio || 'auto',
+          block.layout.aspectRatio || (normType === 'video' ? '16-9' : 'auto'),
           (v) => {
             block.layout.aspectRatio = v;
           }
@@ -3623,6 +3764,193 @@
       return wrap;
     }
 
+    if (normType === 'video') {
+      const videoUploader = el('div', { className: 'uploader' });
+      const previewBox = el('div', { className: 'uploader__preview' });
+      const pathInput = el('input', {
+        type: 'text',
+        className: 'input input--sm mono',
+        placeholder: './assets/projects/slug/video.mp4 oppure URL YouTube / Vimeo',
+        value: block.src || '',
+      });
+      const metaRow = el('div', { className: 'uploader__meta' });
+      const fileInput = el('input', {
+        type: 'file',
+        accept: 'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v',
+        hidden: true,
+      });
+
+      function refreshVideoUi() {
+        const val = (block.src || '').trim();
+        previewBox.innerHTML = '';
+        metaRow.innerHTML = '';
+        const pending =
+          state.pendingAssets.get(val) || state.pendingAssets.get(`./${toRepoPath(val)}`);
+        if (pending) {
+          const vEl = el('video', {
+            src: pending.objectUrl,
+            muted: true,
+            playsinline: true,
+            style: 'width:100%;height:100%;object-fit:cover;',
+          });
+          previewBox.appendChild(vEl);
+          const mb = (pending.sizeKB / 1024).toFixed(1);
+          metaRow.appendChild(
+            el('span', {
+              className: 'badge badge--blue',
+              text: `Video pronto: ${pending.sizeKB > 1024 ? mb + ' MB' : pending.sizeKB + ' KB'}`,
+            })
+          );
+          if (pending.sizeKB > 25600) {
+            metaRow.appendChild(
+              el('span', {
+                className: 'badge badge--amber',
+                text: 'File > 25 MB: per video pesanti è consigliato YouTube/Vimeo',
+              })
+            );
+          }
+        } else if (/youtube\.com|youtu\.be|vimeo\.com/i.test(val)) {
+          previewBox.appendChild(el('span', { text: 'Embed' }));
+          metaRow.appendChild(el('span', { className: 'badge badge--green', text: 'Link YouTube / Vimeo rilevato' }));
+        } else if (val) {
+          const vEl = el('video', {
+            src: resolveAssetUrlForDisplay(val),
+            muted: true,
+            playsinline: true,
+            style: 'width:100%;height:100%;object-fit:cover;',
+          });
+          previewBox.appendChild(vEl);
+          metaRow.appendChild(el('span', { className: 'badge badge--neutral', text: 'Percorso video' }));
+        } else {
+          previewBox.appendChild(el('span', { text: 'Nessun video' }));
+          metaRow.appendChild(
+            el('span', {
+              className: 'muted',
+              text: 'Trascina un file .mp4/.webm/.mov oppure incolla un link YouTube / Vimeo.',
+            })
+          );
+        }
+      }
+
+      async function handleVideoFiles(files) {
+        const file = files && files[0];
+        if (!file) return;
+        try {
+          metaRow.innerHTML = '';
+          metaRow.appendChild(el('span', { className: 'badge badge--amber', text: 'Lettura file video...' }));
+          const jsonPath = await processUploadedVideoForProject(file, getSlug());
+          block.src = jsonPath;
+          pathInput.value = jsonPath;
+          markDirty(true);
+          refreshVideoUi();
+          showToast('Video pronto per la pubblicazione.', 'success');
+        } catch (err) {
+          refreshVideoUi();
+          showToast(err.message || 'Errore caricamento video', 'error');
+        }
+      }
+
+      pathInput.addEventListener('input', () => {
+        block.src = pathInput.value.trim();
+        markDirty(true);
+        refreshVideoUi();
+      });
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files && fileInput.files.length) {
+          handleVideoFiles(fileInput.files);
+          fileInput.value = '';
+        }
+      });
+      videoUploader.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        videoUploader.classList.add('is-dragover');
+      });
+      videoUploader.addEventListener('dragleave', () => videoUploader.classList.remove('is-dragover'));
+      videoUploader.addEventListener('drop', (e) => {
+        e.preventDefault();
+        videoUploader.classList.remove('is-dragover');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          handleVideoFiles(e.dataTransfer.files);
+        }
+      });
+
+      videoUploader.appendChild(el('div', { className: 'field__label', text: 'Video (.mp4, .webm, .mov) o URL YouTube/Vimeo' }));
+      videoUploader.appendChild(fileInput);
+      videoUploader.appendChild(
+        el('div', { className: 'uploader__main' }, [
+          previewBox,
+          el('div', { className: 'uploader__controls' }, [
+            el('div', { className: 'btn-group' }, [
+              el('button', {
+                type: 'button',
+                className: 'btn btn--secondary btn--xs',
+                text: 'Carica Video',
+                onClick: () => fileInput.click(),
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn--ghost btn--xs',
+                text: 'Rimuovi',
+                onClick: () => {
+                  block.src = '';
+                  pathInput.value = '';
+                  markDirty(true);
+                  refreshVideoUi();
+                },
+              }),
+            ]),
+            pathInput,
+            metaRow,
+          ]),
+        ])
+      );
+      refreshVideoUi();
+      wrap.appendChild(videoUploader);
+
+      const makeOptCheck = (labelText, key, defVal) => {
+        const cb = el('input', {
+          type: 'checkbox',
+          checked: block[key] !== undefined ? Boolean(block[key]) : defVal,
+        });
+        cb.addEventListener('change', () => {
+          block[key] = cb.checked;
+          markDirty(true);
+        });
+        return el('label', { className: 'checkbox-row' }, [cb, el('span', { text: labelText })]);
+      };
+
+      wrap.appendChild(
+        el('div', { className: 'btn-group' }, [
+          makeOptCheck('Autoplay', 'autoplay', true),
+          makeOptCheck('Loop', 'loop', true),
+          makeOptCheck('Muto (muted)', 'muted', true),
+          makeOptCheck('Mostra controlli', 'controls', false),
+        ])
+      );
+
+      wrap.appendChild(
+        createWebpUploader({
+          label: 'Immagine Anteprima / Poster (opzionale)',
+          getSrc: () => block.poster || '',
+          setSrc: (v) => {
+            block.poster = v;
+          },
+          getSlug,
+        })
+      );
+      wrap.appendChild(createBiField({ label: 'Titolo / Testo Alternativo (alt)', obj: block.alt }));
+      wrap.appendChild(
+        createBiField({
+          label: 'Didascalia / Caption (opzionale, supporta [parola](url))',
+          obj: block.caption,
+          multiline: true,
+          rich: true,
+          rows: 2,
+        })
+      );
+      return wrap;
+    }
+
     if (normType === 'spacer') {
       wrap.appendChild(
         el('p', {
@@ -3880,14 +4208,24 @@
     if (!state.pendingAssets.size) return html;
     const temp = document.createElement('div');
     temp.innerHTML = html;
-    temp.querySelectorAll('img').forEach((img) => {
-      const attrSrc = img.getAttribute('src');
-      if (!attrSrc) return;
-      const pending =
-        state.pendingAssets.get(attrSrc) ||
-        state.pendingAssets.get(`./${toRepoPath(attrSrc)}`);
-      if (pending) {
-        img.setAttribute('src', pending.objectUrl);
+    temp.querySelectorAll('img, video').forEach((mediaEl) => {
+      const attrSrc = mediaEl.getAttribute('src');
+      if (attrSrc) {
+        const pending =
+          state.pendingAssets.get(attrSrc) ||
+          state.pendingAssets.get(`./${toRepoPath(attrSrc)}`);
+        if (pending) {
+          mediaEl.setAttribute('src', pending.objectUrl);
+        }
+      }
+      const attrPoster = mediaEl.getAttribute('poster');
+      if (attrPoster) {
+        const pendingPoster =
+          state.pendingAssets.get(attrPoster) ||
+          state.pendingAssets.get(`./${toRepoPath(attrPoster)}`);
+        if (pendingPoster) {
+          mediaEl.setAttribute('poster', pendingPoster.objectUrl);
+        }
       }
     });
     return temp.innerHTML;
