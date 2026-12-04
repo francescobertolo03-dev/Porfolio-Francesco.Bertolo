@@ -4458,83 +4458,122 @@
     const page = state.preview.page;
 
     let bodyHtml = '';
+    const activeNav = page === 'project' ? 'works' : page;
 
     const navHtml = `
-      <header class="pv-nav">
-        <div class="pv-nav__brand">${escapeHtml(s.brandName)}</div>
-        <nav class="pv-nav__links">
-          <a href="works.html">${escapeHtml(R.t(s.nav.works, lang))}</a>
-          <a href="about.html">${escapeHtml(R.t(s.nav.about, lang))}</a>
-          <a href="contacts.html">${escapeHtml(R.t(s.nav.contacts, lang))}</a>
-        </nav>
-      </header>
+      <nav class="navbar">
+        <a href="index.html" class="logo">${escapeHtml(s.brandName)}</a>
+        <div class="nav-links nav-links--desktop">
+          <a href="works.html" class="nav-link${activeNav === 'works' ? ' nav-link--active' : ''}">${escapeHtml(R.t(s.nav.works, lang))}</a>
+          <a href="about.html" class="nav-link${activeNav === 'about' ? ' nav-link--active' : ''}">${escapeHtml(R.t(s.nav.about, lang))}</a>
+          <a href="contacts.html" class="nav-link${activeNav === 'contacts' ? ' nav-link--active' : ''}">${escapeHtml(R.t(s.nav.contacts, lang))}</a>
+        </div>
+        <button class="nav-toggle" type="button">${escapeHtml(R.t(s.nav.menu, lang))}</button>
+      </nav>
     `;
 
     const footerHtml = `
-      <footer class="pv-footer">
-        ${(s.footer.links || [])
-          .map((lk) => {
-            const safe = R.sanitizeUrl(lk.url);
-            const lbl = escapeHtml(R.t(lk.label, lang));
-            if (!safe) return `<span>${lbl}</span>`;
-            const target = safe.isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
-            return `<a href="${escapeHtml(safe.href)}"${target}>${lbl}</a>`;
-          })
-          .join('')}
+      <footer class="site-footer">
+        <div class="site-footer__inner">
+          ${(s.footer.links || [])
+            .map((lk) => {
+              const safe = R.sanitizeUrl(lk.url);
+              const lbl = escapeHtml(R.t(lk.label, lang));
+              if (!safe) return `<span class="site-footer__link">${lbl}</span>`;
+              const target = safe.isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+              return `<a href="${escapeHtml(safe.href)}"${target} class="site-footer__link">${lbl}</a>`;
+            })
+            .join('')}
+        </div>
       </footer>
     `;
+
+    const getCatLabel = (cid) => {
+      const found = (s.categories || []).find((c) => c.id === cid);
+      return found ? R.t(found.label, lang) : cid;
+    };
+    const getSvcLabel = (sid) => {
+      const found = (s.services || []).find((sv) => sv.id === sid);
+      return found ? R.t(found.label, lang) : sid;
+    };
 
     if (page === 'project') {
       const proj = state.projects[state.selectedProjectIndex] || state.projects[0];
       if (!proj) {
-        bodyHtml = `<main class="pv-main"><p>Nessun progetto disponibile.</p></main>`;
+        bodyHtml = `${navHtml}<main><section class="project-detail"><p>Nessun progetto disponibile.</p></section></main>${footerHtml}`;
       } else {
-        const pd = s.projectDetail;
-        const catLabels = (proj.categories || [])
-          .map((cid) => {
-            const found = (s.categories || []).find((c) => c.id === cid);
-            return found ? R.t(found.label, lang) : cid;
-          })
-          .join(', ');
-        const svcObj = (s.services || []).find((sv) => sv.id === proj.service);
-        const svcLabel = svcObj ? R.t(svcObj.label, lang) : proj.service;
-        const tagLabels = (proj.tags || []).map((tg) => R.t(tg, lang)).filter(Boolean).join(', ');
+        const pd = s.projectDetail || {};
+        const catNames = (proj.categories || []).map(getCatLabel).join(' / ');
+        const serviceName = getSvcLabel(proj.service);
+        const roleText = R.t(proj.meta && proj.meta.roleOrCourse, lang);
+        const contextText = R.t(proj.meta && proj.meta.context, lang);
+
         const heroMediaVal = (proj.heroMedia || proj.cover || '').trim();
         const isHeroVideo = /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test(heroMediaVal);
-        const coverHtml = heroMediaVal
+        const heroInner = heroMediaVal
           ? isHeroVideo
-            ? `<div class="pv-cover"><video src="${escapeHtml(heroMediaVal)}" autoplay loop muted playsinline style="width:100%;max-height:70vh;object-fit:cover;display:block;"></video></div>`
-            : `<div class="pv-cover"><img src="${escapeHtml(heroMediaVal)}" alt="${escapeHtml(R.t(proj.title, lang))}"></div>`
-          : '';
+            ? `<video src="${escapeHtml(heroMediaVal)}" autoplay loop muted playsinline preload="metadata"></video>`
+            : `<img src="${escapeHtml(heroMediaVal)}" alt="${escapeHtml(R.t(proj.title, lang))}">`
+          : `<div class="project-detail__hero-placeholder">${state.selectedProjectIndex + 1}</div>`;
+
+        const rawSubtitle = R.t(proj.subtitle, lang);
+        const paragraphs = rawSubtitle ? rawSubtitle.split(/\n\s*\n/) : [];
+        const subtitleHtml = paragraphs
+          .map((p) => `<p class="project-detail__description">${R.renderRichText(p.trim(), { linkClass: 'rich-link' })}</p>`)
+          .join('');
 
         const blocksHtml = R.renderProjectBlocks(proj.blocks, lang, { animate: false });
+        const creditsText = R.t(proj.credits, lang) || roleText;
+        const others = state.projects.filter((p) => p.slug !== proj.slug).slice(0, 6);
 
         bodyHtml = `
           ${navHtml}
-          <main class="pv-main">
+          <main>
             ${
               proj.status === 'draft'
                 ? '<div class="pv-draft-banner">ANTEPRIMA BOZZA (status: draft)</div>'
                 : ''
             }
-            <section class="pv-project-hero">
-              <h1 class="pv-project-title">${escapeHtml(R.t(proj.title, lang))}</h1>
-              <p class="pv-project-subtitle">${R.renderRichText(R.t(proj.subtitle, lang), { linkClass: 'rich-link' })}</p>
-              <div class="pv-meta-grid">
-                <div><span>${escapeHtml(R.t(pd.clientLabel, lang))}</span><strong>${escapeHtml(R.t(proj.client, lang) || '—')}</strong></div>
-                <div><span>${escapeHtml(R.t(pd.categoryLabel, lang))}</span><strong>${escapeHtml(catLabels || '—')}</strong></div>
-                <div><span>Service:</span><strong>${escapeHtml(svcLabel || '—')}</strong></div>
-                <div><span>${escapeHtml(R.t(pd.roleLabel, lang))}</span><strong>${escapeHtml(R.t(proj.meta && proj.meta.roleOrCourse, lang) || '—')}</strong></div>
-                <div><span>${escapeHtml(R.t(pd.contextLabel, lang))}</span><strong>${escapeHtml(R.t(proj.meta && proj.meta.context, lang) || '—')}</strong></div>
-                <div><span>${escapeHtml(R.t(pd.teamLabel, lang))}</span><strong>${escapeHtml(R.t(proj.meta && proj.meta.team, lang) || '—')}</strong></div>
-                <div><span>${escapeHtml(R.t(pd.yearLabel, lang))}</span><strong>${escapeHtml(proj.year || '—')}</strong></div>
-                <div><span>${escapeHtml(R.t(pd.creditsLabel, lang))}</span><strong>${R.renderRichText(R.t(proj.credits, lang) || '—', { linkClass: 'rich-link' })}</strong></div>
-                ${tagLabels ? `<div><span>Tags:</span><strong>${escapeHtml(tagLabels)}</strong></div>` : ''}
+            <section class="project-detail">
+              <div class="project-detail__hero">
+                <div class="project-detail__hero-image">${heroInner}</div>
               </div>
-              ${coverHtml}
-            </section>
-            <section class="pv-blocks">
-              ${blocksHtml}
+              <div class="project-detail__info">
+                <div class="project-detail__info-left">
+                  <h1 class="project-detail__title">${escapeHtml(R.t(proj.title, lang))}</h1>
+                </div>
+                <div class="project-detail__info-right">
+                  ${subtitleHtml}
+                </div>
+              </div>
+              <div class="project-detail__meta-row">
+                <div class="project-detail__meta-left">
+                  <span class="project-detail__meta-item"><span class="project__meta-label">${escapeHtml(R.t(pd.clientLabel, lang))}</span> <em>${escapeHtml(R.t(proj.client, lang))}</em></span>
+                  <span class="project-detail__meta-item"><span class="project__meta-label">${escapeHtml(R.t(pd.categoryLabel, lang))}</span> <em>${escapeHtml(contextText || catNames || serviceName)}</em></span>
+                </div>
+                <div class="project-detail__meta-right">
+                  <span class="project-detail__meta-item"><span class="project__meta-label">${escapeHtml(R.t(pd.roleLabel, lang))}</span> <em>${escapeHtml(roleText || serviceName)}</em></span>
+                  <span class="project-detail__meta-item"><span class="project__meta-label">${escapeHtml(R.t(pd.yearLabel, lang))}</span> <em>${escapeHtml(proj.year)}</em></span>
+                </div>
+              </div>
+              <div class="project-detail__gallery">
+                ${blocksHtml}
+              </div>
+              <div class="project-detail__footer">
+                <div class="project-detail__credits">
+                  ${creditsText ? `<p class="project-detail__credits-label">${escapeHtml(R.t(pd.creditsLabel, lang))}</p><p>${R.renderRichText(creditsText, { linkClass: 'rich-link' })}</p>` : ''}
+                </div>
+                <div class="project-detail__see-more">
+                  <span class="project-detail__see-more-label">${escapeHtml(R.t(pd.seeMoreLabel, lang))}</span>
+                  ${others
+                    .map((p) => `<a href="project.html?slug=${encodeURIComponent(p.slug)}" class="project-detail__see-more-link">${escapeHtml(R.t(p.title, lang))}</a>`)
+                    .join('')}
+                </div>
+              </div>
+              <div class="project-detail__cta">
+                <a href="works.html" class="project-detail__cta-link"><span class="arrow arrow--left">←</span> ${escapeHtml(R.t(pd.prev, lang))}</a>
+                <a href="works.html" class="project-detail__cta-link">${escapeHtml(R.t(pd.next, lang))} <span class="arrow arrow--right">→</span></a>
+              </div>
             </section>
           </main>
           ${footerHtml}
@@ -4545,123 +4584,146 @@
         .filter((p) => p.status === 'published' && p.featured)
         .sort((a, b) => (a.order || 0) - (b.order || 0));
 
+      const clientLabel = escapeHtml(R.t(s.home && s.home.clientLabel, lang) || 'Client:');
+      const serviceLabel = escapeHtml(R.t(s.home && s.home.serviceLabel, lang) || 'Service:');
+
       const cardsHtml = featuredProjects
-        .map((p) => {
-          const svcObj = (s.services || []).find((sv) => sv.id === p.service);
-          const svcLabel = svcObj ? R.t(svcObj.label, lang) : p.service;
+        .map((p, idx) => {
+          const svcLabel = getSvcLabel(p.service);
           const hoverVideoTag = p.coverVideo
             ? `<video class="project__cover-video" src="${escapeHtml(p.coverVideo)}" muted loop playsinline preload="metadata"></video>`
             : '';
+          const mediaInner = p.cover
+            ? `<img src="${escapeHtml(p.cover)}" alt="${escapeHtml(R.t(p.title, lang))}">${hoverVideoTag}`
+            : `<div class="project__image-placeholder">${idx + 1}</div>${hoverVideoTag}`;
+
           return `
-            <a class="pv-work-card" href="project.html?slug=${encodeURIComponent(p.slug)}">
-              <div class="pv-work-card__media" style="position:relative;">
-                ${
-                  p.cover
-                    ? `<img src="${escapeHtml(p.cover)}" alt="${escapeHtml(R.t(p.title, lang))}">`
-                    : '<div class="project-detail__gallery-placeholder"></div>'
-                }
-                ${hoverVideoTag}
-              </div>
-              <div class="pv-work-card__body">
-                <strong>${escapeHtml(R.t(p.title, lang))}</strong>
-                <div class="pv-work-card__meta">
-                  <span>${escapeHtml(R.t(s.home.clientLabel, lang))} ${escapeHtml(R.t(p.client, lang))}</span>
-                  <span>${escapeHtml(R.t(s.home.serviceLabel, lang))} ${escapeHtml(svcLabel)}</span>
+            <article class="project">
+              <div class="project__header">
+                <h2 class="project__title">${escapeHtml(R.t(p.title, lang))}</h2>
+                <div class="project__meta">
+                  <span class="project__meta-item"><span class="project__meta-label">${clientLabel}</span> <em>${escapeHtml(R.t(p.client, lang))}</em></span>
+                  <span class="project__meta-item"><span class="project__meta-label">${serviceLabel}</span> <em>${escapeHtml(svcLabel)}</em></span>
                 </div>
               </div>
-            </a>
+              <a href="project.html?slug=${encodeURIComponent(p.slug)}" class="project__image-link">
+                <div class="project__image" data-hover="true">
+                  ${mediaInner}
+                </div>
+              </a>
+            </article>
           `;
         })
         .join('');
 
       bodyHtml = `
         ${navHtml}
-        <main class="pv-main">
-          <section class="pv-hero">
-            <h1 class="pv-hero-statement">${R.renderRichText(R.t(s.home.heroStatement, lang), {
+        <main>
+          <section class="hero">
+            <h1 class="hero__statement">${R.renderRichText(R.t(s.home.heroStatement, lang), {
               linkClass: 'hero__word hero__word--underline',
+              breaks: false,
             })}</h1>
-            <p class="pv-section-label">${escapeHtml(R.t(s.home.heroCta, lang))}</p>
+            <div class="hero__cta">
+              <a href="#projects" class="hero__cta-link">${escapeHtml(R.t(s.home.heroCta, lang))}<br><span class="arrow arrow--down">↓</span></a>
+            </div>
           </section>
-          <section class="pv-works-grid">
+          <section class="projects" id="projects">
             ${cardsHtml || '<p>Nessun progetto featured pubblicato.</p>'}
+            <div class="projects__more">
+              <a href="works.html" class="projects__more-link"><span class="arrow arrow--right">→</span> ${escapeHtml(R.t(s.home.moreWorks, lang))} <span class="arrow arrow--left">←</span></a>
+            </div>
           </section>
         </main>
         ${footerHtml}
       `;
     } else if (page === 'about') {
       const expHtml = (s.about.experiences || [])
-        .map(
-          (ex) => `
-          <div class="pv-list-row">
-            <span>${escapeHtml(R.t(ex.company, lang))}</span>
-            <span>${escapeHtml(R.t(ex.role, lang))}</span>
-            <span>${escapeHtml(R.t(ex.type, lang))}</span>
-            <span>${escapeHtml(ex.year)}</span>
-          </div>`
-        )
+        .map((ex) => {
+          const safe = R.sanitizeUrl(ex.url);
+          const companyHtml = safe
+            ? `<a href="${escapeHtml(safe.href)}"${safe.isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''} class="about-table__cell about-table__cell--strong">${escapeHtml(R.t(ex.company, lang))}</a>`
+            : `<span class="about-table__cell about-table__cell--strong">${escapeHtml(R.t(ex.company, lang))}</span>`;
+          return `
+            <div class="about-table__row">
+              ${companyHtml}
+              <span class="about-table__cell">${escapeHtml(R.t(ex.role, lang))}</span>
+              <span class="about-table__cell about-table__cell--italic">${escapeHtml(R.t(ex.type, lang))}</span>
+              <span class="about-table__cell">${escapeHtml(ex.year)}</span>
+            </div>
+          `;
+        })
         .join('');
       const eduHtml = (s.about.education || [])
         .map(
           (ed) => `
-          <div class="pv-list-row">
-            <strong>${escapeHtml(R.t(ed.school, lang))}</strong>
-            <span>${escapeHtml(R.t(ed.degree, lang))}</span>
+          <div class="about-edu__item">
+            <p class="about-edu__school">${escapeHtml(R.t(ed.school, lang))}</p>
+            <p class="about-edu__degree">${escapeHtml(R.t(ed.degree, lang))}</p>
           </div>`
         )
         .join('');
 
       bodyHtml = `
         ${navHtml}
-        <main class="pv-main">
-          <section class="pv-about-text">
-            <p class="pv-about-p">${R.renderRichText(R.t(s.about.paragraph1, lang), {
-              linkClass: 'about-hero__link',
-            })}</p>
-            <p class="pv-about-p">${R.renderRichText(R.t(s.about.paragraph2, lang), {
-              linkClass: 'about-hero__link',
-            })}</p>
+        <main class="page-about">
+          <section class="about-hero">
+            <h1 class="about-hero__copy">
+              <span class="about-hero__text">${R.renderRichText(R.t(s.about.paragraph1, lang), {
+                linkClass: 'about-hero__link',
+                breaks: false,
+              })}</span>
+              <span class="about-hero__text">${R.renderRichText(R.t(s.about.paragraph2, lang), {
+                linkClass: 'about-hero__link',
+                breaks: false,
+              })}</span>
+            </h1>
+            <div class="about-arrow">
+              <a href="#experience" class="about-arrow__link"><span class="arrow arrow--down arrow--down-lg">↓</span></a>
+            </div>
           </section>
-          <section class="pv-about-section">
-            <h2>${escapeHtml(R.t(s.about.headings.experience, lang))}</h2>
-            ${expHtml}
+          <section class="about-section about-section--experience" id="experience">
+            <h2 class="about-section__heading">${escapeHtml(R.t(s.about.headings.experience, lang))}</h2>
+            <div class="about-table">${expHtml}</div>
           </section>
-          <section class="pv-about-section">
-            <h2>${escapeHtml(R.t(s.about.headings.education, lang))}</h2>
-            ${eduHtml}
+          <section class="about-columns">
+            <div class="about-section">
+              <h2 class="about-section__heading">${escapeHtml(R.t(s.about.headings.education, lang))}</h2>
+              <div class="about-edu">${eduHtml}</div>
+            </div>
+            <div class="about-section">
+              <h2 class="about-section__heading">${escapeHtml(R.t(s.about.headings.language, lang))}</h2>
+              <ul class="about-lang-list">${(s.about.languages || []).map((l) => `<li>${escapeHtml(R.t(l, lang))}</li>`).join('')}</ul>
+            </div>
           </section>
-          <section class="pv-about-section">
-            <h2>${escapeHtml(R.t(s.about.headings.language, lang))}</h2>
-            <p>${(s.about.languages || []).map((l) => escapeHtml(R.t(l, lang))).join(' / ')}</p>
-          </section>
+          <div class="about-cta">
+            <a href="contacts.html" class="about-cta__link"><span class="arrow arrow--down">↓</span><br>${escapeHtml(R.t(s.about.cta, lang))}</a>
+          </div>
         </main>
         ${footerHtml}
       `;
     } else if (page === 'contacts') {
+      const socialsHtml = (s.contacts.socials || [])
+        .map((sc) => {
+          const safe = R.sanitizeUrl(sc.url);
+          if (!safe) return '';
+          const target = safe.isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+          return `<a href="${escapeHtml(safe.href)}"${target} class="contacts-link contacts-link--underline">${escapeHtml(R.t(sc.label, lang))}</a>`;
+        })
+        .join('');
+
       bodyHtml = `
         ${navHtml}
-        <main class="pv-main">
-          <section class="pv-contacts">
-            <div class="pv-contact-item">
-              <span>${escapeHtml(R.t(s.contacts.emailLabel, lang))}</span>
-              <a class="rich-link" href="mailto:${escapeHtml(s.contacts.email)}">${escapeHtml(s.contacts.email)}</a>
+        <main class="page-contacts">
+          <section class="contacts-block">
+            <div class="contacts-block__group">
+              <p class="contacts-block__line">${escapeHtml(R.t(s.contacts.emailLabel, lang))} <a href="mailto:${escapeHtml(s.contacts.email)}" class="contacts-link contacts-link--underline">${escapeHtml(s.contacts.email)}</a></p>
+              <p class="contacts-block__line">${escapeHtml(R.t(s.contacts.phoneLabel, lang))} <a href="tel:${escapeHtml(s.contacts.phone.replace(/\s+/g, ''))}" class="contacts-link">${escapeHtml(s.contacts.phone)}</a></p>
             </div>
-            <div class="pv-contact-item">
-              <span>${escapeHtml(R.t(s.contacts.phoneLabel, lang))}</span>
-              <a class="rich-link" href="tel:${escapeHtml(s.contacts.phone.replace(/\s+/g, ''))}">${escapeHtml(s.contacts.phone)}</a>
-            </div>
-            <div class="pv-contact-item">
-              <span>Socials:</span>
-              <div class="pv-socials">
-                ${(s.contacts.socials || [])
-                  .map((sc) => `<a class="rich-link" href="${escapeHtml(sc.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(R.t(sc.label, lang))}</a>`)
-                  .join(' · ')}
-              </div>
-            </div>
-            <p class="pv-credit">${R.renderRichText(R.t(s.contacts.credit, lang), { linkClass: 'rich-link' })}</p>
+            <div class="contacts-block__social">${socialsHtml}</div>
+            <p class="contacts-block__credit">${R.renderRichText(R.t(s.contacts.credit, lang), { linkClass: 'rich-link' })}</p>
           </section>
         </main>
-        ${footerHtml}
       `;
     }
 
@@ -4673,41 +4735,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base href="${escapeHtml(siteRootUrl)}">
-  <style>
-    .pv-nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid rgba(0,0,0,0.08); }
-    .pv-nav__brand { font-weight: 600; }
-    .pv-nav__links { display: flex; gap: 18px; }
-    .pv-nav__links a { color: inherit; text-decoration: none; }
-    .pv-main { padding: 32px 24px 60px; max-width: 1400px; margin: 0 auto; }
-    .pv-draft-banner { background: #fef3c7; color: #92400e; padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; margin-bottom: 18px; }
-    .pv-project-hero { margin-bottom: 32px; }
-    .pv-project-title { margin: 0 0 12px; font-size: clamp(28px, 4vw, 48px); line-height: 1.05; }
-    .pv-project-subtitle { margin: 0 0 24px; max-width: 72ch; font-size: 16px; line-height: 1.5; }
-    .pv-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; padding: 16px 0; border-top: 1px solid rgba(0,0,0,0.1); border-bottom: 1px solid rgba(0,0,0,0.1); margin-bottom: 24px; font-size: 13px; }
-    .pv-meta-grid > div { display: flex; flex-direction: column; gap: 3px; }
-    .pv-meta-grid span { opacity: 0.6; font-size: 11px; text-transform: uppercase; }
-    .pv-cover img { width: 100%; max-height: 70vh; object-fit: cover; display: block; }
-    .pv-hero-statement { font-size: clamp(26px, 4.2vw, 52px); line-height: 1.12; font-weight: 400; max-width: 24ch; margin: 0 0 24px; }
-    .pv-section-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.65; margin: 24px 0 16px; }
-    .pv-works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
-    .pv-work-card { color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 10px; }
-    .pv-work-card__media { aspect-ratio: 4 / 3; background: #eee; overflow: hidden; }
-    .pv-work-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pv-work-card__meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; opacity: 0.7; margin-top: 4px; }
-    .pv-about-p { font-size: clamp(20px, 2.5vw, 32px); line-height: 1.28; max-width: 44ch; margin: 0 0 20px; }
-    .pv-about-section { margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.1); }
-    .pv-about-section h2 { font-size: 14px; text-transform: uppercase; opacity: 0.6; margin: 0 0 12px; }
-    .pv-list-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.06); font-size: 14px; }
-    .pv-contacts { display: flex; flex-direction: column; gap: 18px; font-size: 18px; }
-    .pv-contact-item { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
-    .pv-contact-item > span { font-size: 13px; opacity: 0.6; min-width: 80px; }
-    .pv-credit { font-size: 13px; opacity: 0.7; margin-top: 20px; }
-    .pv-footer { display: flex; flex-wrap: wrap; gap: 18px; padding: 20px 24px; border-top: 1px solid rgba(0,0,0,0.08); font-size: 13px; }
-    .pv-footer a { color: inherit; }
-  </style>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    .pv-draft-banner {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      margin: 12px 24px 0;
+      border-radius: 6px;
+    }
+  </style>
 </head>
-<body class="pv-shell">
+<body data-page="${escapeHtml(page)}">
   ${resolvedBodyHtml}
   <script src="js/renderer.js"><\/script>
 </body>
