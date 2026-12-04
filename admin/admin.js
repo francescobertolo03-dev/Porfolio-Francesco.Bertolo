@@ -3396,16 +3396,26 @@
       })
     );
 
-    // Service dropdown
-    const allServices = [...((state.site && state.site.services) || [])];
-    if (proj.service && !allServices.some((sv) => sv.id === proj.service)) {
+    // Visible filter / service dropdown (services + works.filters)
+    const allServices = [];
+    const seenSvc = new Set();
+    [
+      ...((state.site && state.site.services) || []),
+      ...((state.site && state.site.works && state.site.works.filters) || []),
+    ].forEach((item) => {
+      if (item && item.id && !seenSvc.has(item.id)) {
+        seenSvc.add(item.id);
+        allServices.push(item);
+      }
+    });
+    if (proj.service && !seenSvc.has(proj.service)) {
       allServices.push({ id: proj.service, label: { it: proj.service, en: proj.service } });
     }
     const serviceSelect = el(
       'select',
       { className: 'select' },
       [
-        el('option', { value: '', text: '— Seleziona servizio —' }),
+        el('option', { value: '', text: '— Seleziona filtro visibile —' }),
         ...allServices.map((sv) =>
           el('option', {
             value: sv.id,
@@ -4525,7 +4535,9 @@
       return found ? R.t(found.label, lang) : cid;
     };
     const getSvcLabel = (sid) => {
-      const found = (s.services || []).find((sv) => sv.id === sid);
+      const found =
+        (s.services || []).find((sv) => sv.id === sid) ||
+        ((s.works && s.works.filters) || []).find((f) => f.id === sid);
       return found ? R.t(found.label, lang) : sid;
     };
 
@@ -5182,12 +5194,26 @@
       );
       inspector.appendChild(createBiField({ label: 'Ruolo / Corso', obj: proj.meta.roleOrCourse }));
       inspector.appendChild(createBiField({ label: 'Contesto', obj: proj.meta.context }));
+      const allVisOptions = [];
+      const seenVis = new Set();
+      [
+        ...((state.site && state.site.services) || []),
+        ...((state.site && state.site.works && state.site.works.filters) || []),
+      ].forEach((item) => {
+        if (item && item.id && !seenVis.has(item.id)) {
+          seenVis.add(item.id);
+          allVisOptions.push(item);
+        }
+      });
+      if (proj.service && !seenVis.has(proj.service)) {
+        allVisOptions.push({ id: proj.service, label: { it: proj.service, en: proj.service } });
+      }
       const svcSel = el(
         'select',
         { className: 'select select--sm' },
         [
           el('option', { value: '', text: '— Nessuno —' }),
-          ...((state.site && state.site.services) || []).map((sv) =>
+          ...allVisOptions.map((sv) =>
             el('option', { value: sv.id, text: sv.label.it || sv.label.en || sv.id })
           ),
         ]
@@ -5535,7 +5561,9 @@
       return found ? R.t(found.label, lang) : cid;
     };
     const getSvcLabel = (sid) => {
-      const found = (s.services || []).find((sv) => sv.id === sid);
+      const found =
+        (s.services || []).find((sv) => sv.id === sid) ||
+        ((s.works && s.works.filters) || []).find((f) => f.id === sid);
       return found ? R.t(found.label, lang) : sid;
     };
 
