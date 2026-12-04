@@ -28,6 +28,7 @@
       "product"
     ],
     "service": "product-design",
+    "searchFilters": [],
     "tags": [
       {
         "it": "prototipazione",
@@ -60,6 +61,15 @@
       "it": "Product design, Brand identity, Visual Design, Editorial Design",
       "en": "Product design, Brand identity, Visual Design, Editorial Design"
     },
+    "seeMore": [
+      {
+        "label": {
+          "it": "Milano Design week 2026",
+          "en": "Milano Design week 2026"
+        },
+        "url": "https://www.instagram.com/p/DXMr2qogiUT/?utm_source=ig_web_copy_link&lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+      }
+    ],
     "blocks": [
       {
         "type": "video",
@@ -256,6 +266,7 @@
       "experimental"
     ],
     "service": "brand-identity",
+    "searchFilters": [],
     "tags": [
       {
         "it": "caso studio",
@@ -288,6 +299,7 @@
       "it": "Product design, Material research, Brand identity",
       "en": "Product design, Material research, Brand identity"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
@@ -494,6 +506,7 @@
       "communication"
     ],
     "service": "graphic-design",
+    "searchFilters": [],
     "tags": [
       {
         "it": "editoriale",
@@ -526,6 +539,7 @@
       "it": "Graphic Design, Editorial, Art Direction",
       "en": "Graphic Design, Editorial, Art Direction"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
@@ -732,6 +746,7 @@
       "product"
     ],
     "service": "product-design",
+    "searchFilters": [],
     "tags": [
       {
         "it": "3d",
@@ -764,6 +779,7 @@
       "it": "Product Design, 3D Modeling, Prototyping",
       "en": "Product Design, 3D Modeling, Prototyping"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
@@ -971,6 +987,7 @@
       "experimental"
     ],
     "service": "exhibit-design",
+    "searchFilters": [],
     "tags": [
       {
         "it": "allestimento",
@@ -1003,6 +1020,7 @@
       "it": "Product Design, Exhibit Design",
       "en": "Product Design, Exhibit Design"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
@@ -1209,6 +1227,7 @@
       "communication"
     ],
     "service": "brand-identity",
+    "searchFilters": [],
     "tags": [
       {
         "it": "branding",
@@ -1241,6 +1260,7 @@
       "it": "Brand Identity, Editorial, Packaging",
       "en": "Brand Identity, Editorial, Packaging"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
@@ -1447,6 +1467,7 @@
       "product"
     ],
     "service": "product-design",
+    "searchFilters": [],
     "tags": [
       {
         "it": "3d",
@@ -1479,6 +1500,7 @@
       "it": "Product Design, 3D, Prototyping",
       "en": "Product Design, 3D, Prototyping"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
@@ -1685,6 +1707,7 @@
       "experimental"
     ],
     "service": "visual-research",
+    "searchFilters": [],
     "tags": [
       {
         "it": "digitale",
@@ -1717,6 +1740,7 @@
       "it": "Digital, Experimental, Graphic Design",
       "en": "Digital, Experimental, Graphic Design"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
@@ -1923,6 +1947,7 @@
       "communication"
     ],
     "service": "graphic-design",
+    "searchFilters": [],
     "tags": [
       {
         "it": "adv",
@@ -1955,6 +1980,7 @@
       "it": "Adv, Poster, Brand Identity",
       "en": "Adv, Poster, Brand Identity"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
@@ -2161,6 +2187,7 @@
       "experimental"
     ],
     "service": "visual-research",
+    "searchFilters": [],
     "tags": [
       {
         "it": "materiali",
@@ -2193,6 +2220,7 @@
       "it": "Material Research, Experimental",
       "en": "Material Research, Experimental"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
@@ -2400,6 +2428,7 @@
       "experimental"
     ],
     "service": "exhibit-design",
+    "searchFilters": [],
     "tags": [
       {
         "it": "workshop",
@@ -2432,6 +2461,7 @@
       "it": "Exhibit Design, Spatial Architecture",
       "en": "Exhibit Design, Spatial Architecture"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
@@ -2638,6 +2668,7 @@
       "product"
     ],
     "service": "product-design",
+    "searchFilters": [],
     "tags": [
       {
         "it": "cnc",
@@ -2670,6 +2701,7 @@
       "it": "Product Design, Prototyping",
       "en": "Product Design, Prototyping"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
@@ -2876,6 +2908,7 @@
       "product"
     ],
     "service": "product-design",
+    "searchFilters": [],
     "tags": [
       {
         "it": "acustica",
@@ -2908,6 +2941,7 @@
       "it": "Product Design, Acoustic Engineering",
       "en": "Product Design, Acoustic Engineering"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
@@ -3114,6 +3148,7 @@
       "communication"
     ],
     "service": "visual-research",
+    "searchFilters": [],
     "tags": [
       {
         "it": "adv",
@@ -3146,6 +3181,7 @@
       "it": "Adv, Art Direction, Graphic Design",
       "en": "Adv, Art Direction, Graphic Design"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
@@ -3352,6 +3388,7 @@
       "product"
     ],
     "service": "product-design",
+    "searchFilters": [],
     "tags": [
       {
         "it": "accessori",
@@ -3384,6 +3421,7 @@
       "it": "Product Design, Hardware Design",
       "en": "Product Design, Hardware Design"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
@@ -3590,6 +3628,7 @@
       "experimental"
     ],
     "service": "exhibit-design",
+    "searchFilters": [],
     "tags": [
       {
         "it": "installazione",
@@ -3622,6 +3661,7 @@
       "it": "Exhibit Design, Spatial Design",
       "en": "Exhibit Design, Spatial Design"
     },
+    "seeMore": [],
     "blocks": [
       {
         "type": "image-single",
