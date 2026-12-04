@@ -715,6 +715,7 @@
       hoverSlides: Array.isArray(p.hoverSlides) ? p.hoverSlides.map((s) => String(s || '')) : [],
       categories: Array.isArray(p.categories) ? p.categories.map((c) => String(c)) : [],
       service: String(p.service || ''),
+      searchFilters: Array.isArray(p.searchFilters) ? p.searchFilters.map((f) => String(f)) : [],
       tags: Array.isArray(p.tags) ? p.tags.map((tg) => ensureBi(tg)) : [],
       meta: {
         roleOrCourse: ensureBi(meta.roleOrCourse),
@@ -722,6 +723,19 @@
         team: ensureBi(meta.team),
       },
       credits: ensureBi(p.credits),
+      seeMore: Array.isArray(p.seeMore)
+        ? p.seeMore
+            .map((sm) => {
+              if (typeof sm === 'string') {
+                return { label: { it: sm, en: sm }, url: `project.html?slug=${sm}` };
+              }
+              if (sm && typeof sm === 'object') {
+                return { label: ensureBi(sm.label), url: String(sm.url || '') };
+              }
+              return null;
+            })
+            .filter(Boolean)
+        : [],
       blocks: Array.isArray(p.blocks) ? p.blocks.map(normalizeBlock) : [],
     };
   }
@@ -750,6 +764,7 @@
       hoverSlides: [],
       categories: defaultCat,
       service: defaultSvc,
+      searchFilters: [],
       tags: [],
       meta: {
         roleOrCourse: { it: '', en: '' },
@@ -757,6 +772,7 @@
         team: { it: '', en: '' },
       },
       credits: { it: '', en: '' },
+      seeMore: [],
       blocks: [],
     };
   }
@@ -1257,6 +1273,163 @@
   /* ==========================================================================
    * REUSABLE FORM BUILDERS (BILINGUAL, RICH TEXT + LINK, WEBP UPLOADER)
    * ========================================================================== */
+  function createSeeMoreEditor(proj) {
+    proj.seeMore = Array.isArray(proj.seeMore) ? proj.seeMore : [];
+    const wrap = el('div', { className: 'stack' });
+    const listEl = el('div', { className: 'list-editor' });
+
+    function drawSeeMoreList() {
+      listEl.innerHTML = '';
+      if (!proj.seeMore.length) {
+        listEl.appendChild(
+          el('p', {
+            className: 'muted',
+            text: 'Nessun link personalizzato: sul sito verranno mostrati automaticamente i primi 6 progetti pubblicati.',
+          })
+        );
+        return;
+      }
+      proj.seeMore.forEach((item, idx) => {
+        const urlInp = el('input', {
+          type: 'text',
+          className: 'input input--sm mono',
+          placeholder: 'https://... oppure project.html?slug=...',
+          value: item.url || '',
+        });
+        urlInp.addEventListener('input', () => {
+          item.url = urlInp.value.trim();
+          markDirty(true);
+        });
+
+        listEl.appendChild(
+          el('div', { className: 'list-item-card' }, [
+            el('div', { className: 'list-item-card__bar' }, [
+              el('strong', { text: `See more #${idx + 1}` }),
+              el('div', { className: 'list-item-card__controls' }, [
+                el('button', {
+                  type: 'button',
+                  className: 'icon-btn',
+                  text: '↑',
+                  disabled: idx === 0,
+                  onClick: () => {
+                    [proj.seeMore[idx - 1], proj.seeMore[idx]] = [proj.seeMore[idx], proj.seeMore[idx - 1]];
+                    markDirty(true);
+                    drawSeeMoreList();
+                  },
+                }),
+                el('button', {
+                  type: 'button',
+                  className: 'icon-btn',
+                  text: '↓',
+                  disabled: idx === proj.seeMore.length - 1,
+                  onClick: () => {
+                    [proj.seeMore[idx + 1], proj.seeMore[idx]] = [proj.seeMore[idx], proj.seeMore[idx + 1]];
+                    markDirty(true);
+                    drawSeeMoreList();
+                  },
+                }),
+                el('button', {
+                  type: 'button',
+                  className: 'icon-btn icon-btn--danger',
+                  text: '✕',
+                  onClick: () => {
+                    proj.seeMore.splice(idx, 1);
+                    markDirty(true);
+                    drawSeeMoreList();
+                  },
+                }),
+              ]),
+            ]),
+            createBiField({ label: 'Testo Link', obj: item.label }),
+            el('div', { className: 'field' }, [
+              el('label', { className: 'field__label', text: 'URL destinazione (interno o https://...)' }),
+              urlInp,
+            ]),
+          ])
+        );
+      });
+    }
+
+    const quickProjSel = el(
+      'select',
+      { className: 'select select--sm', style: 'width:auto;max-width:240px;' },
+      [
+        el('option', { value: '', text: '+ Aggiungi progetto esistente...' }),
+        ...state.projects
+          .filter((p) => p.slug !== proj.slug)
+          .map((p) =>
+            el('option', { value: p.slug, text: p.title.it || p.title.en || p.slug })
+          ),
+      ]
+    );
+    quickProjSel.addEventListener('change', () => {
+      const slug = quickProjSel.value;
+      if (!slug) return;
+      const found = state.projects.find((p) => p.slug === slug);
+      if (found) {
+        proj.seeMore.push({
+          label: { it: found.title.it || found.title.en || slug, en: found.title.en || found.title.it || slug },
+          url: `project.html?slug=${slug}`,
+        });
+        markDirty(true);
+        drawSeeMoreList();
+      }
+      quickProjSel.value = '';
+    });
+
+    const addExternalBtn = el('button', {
+      type: 'button',
+      className: 'btn btn--secondary btn--xs',
+      text: '+ Aggiungi link esterno',
+      onClick: () => {
+        proj.seeMore.push({ label: { it: '', en: '' }, url: 'https://' });
+        markDirty(true);
+        drawSeeMoreList();
+      },
+    });
+
+    drawSeeMoreList();
+
+    wrap.appendChild(
+      el('div', { className: 'bi-field__head' }, [
+        el('span', { className: 'field__label', text: 'See more: (progetti correlati o link esterni)' }),
+        el('div', { className: 'btn-group' }, [quickProjSel, addExternalBtn]),
+      ])
+    );
+    wrap.appendChild(listEl);
+    return wrap;
+  }
+
+  function renderSeeMoreLinksHtml(proj, lang, R) {
+    const customItems = Array.isArray(proj.seeMore) ? proj.seeMore : [];
+    let linksHtml = '';
+    if (customItems.length) {
+      linksHtml = customItems
+        .map((item) => {
+          if (typeof item === 'string') {
+            const found = state.projects.find((p) => p.slug === item && p.slug !== proj.slug);
+            if (!found) return '';
+            return `<a href="project.html?slug=${encodeURIComponent(found.slug)}" class="project-detail__see-more-link">${escapeHtml(R.t(found.title, lang))}</a>`;
+          }
+          if (!item || typeof item !== 'object') return '';
+          const safe = R.sanitizeUrl(item.url);
+          if (!safe) return '';
+          const label = R.t(item.label, lang) || safe.href;
+          const target = safe.isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+          return `<a href="${escapeHtml(safe.href)}"${target} class="project-detail__see-more-link">${escapeHtml(label)}</a>`;
+        })
+        .filter(Boolean)
+        .join('');
+    }
+    if (!linksHtml) {
+      const others = state.projects.filter((p) => p.slug !== proj.slug && p.status === 'published').slice(0, 6);
+      linksHtml = others
+        .map((p) => `<a href="project.html?slug=${encodeURIComponent(p.slug)}" class="project-detail__see-more-link">${escapeHtml(R.t(p.title, lang))}</a>`)
+        .join('');
+    }
+    return linksHtml;
+  }
+
   function createBiField({ label, obj, multiline, rich, rows, onUpdate }) {
     const target = obj;
     let itInput;
@@ -3600,10 +3773,52 @@
           categoriesWrap,
         ]),
         el('div', { className: 'field' }, [
-          el('label', { className: 'field__label', text: 'Servizio Principale (service)' }),
+          el('label', {
+            className: 'field__label',
+            text: 'Filtro Visibile (accanto al nome progetto nelle anteprime)',
+          }),
           serviceSelect,
         ]),
       ]),
+      (() => {
+        const allFilters = [
+          ...((state.site && state.site.works && state.site.works.filters) || []),
+        ];
+        (proj.searchFilters || []).forEach((fid) => {
+          if (!allFilters.some((f) => f.id === fid)) {
+            allFilters.push({ id: fid, label: { it: fid, en: fid } });
+          }
+        });
+        return el('div', { className: 'field' }, [
+          el('label', {
+            className: 'field__label',
+            text: 'Filtri di Ricerca Aggiuntivi (nascosti nelle anteprime, attivi nella ricerca Works)',
+          }),
+          el(
+            'div',
+            { className: 'pill-checks' },
+            allFilters.map((flt) => {
+              const cb = el('input', {
+                type: 'checkbox',
+                checked: (proj.searchFilters || []).includes(flt.id),
+              });
+              cb.addEventListener('change', () => {
+                proj.searchFilters = proj.searchFilters || [];
+                if (cb.checked) {
+                  if (!proj.searchFilters.includes(flt.id)) proj.searchFilters.push(flt.id);
+                } else {
+                  proj.searchFilters = proj.searchFilters.filter((id) => id !== flt.id);
+                }
+                markDirty(true);
+              });
+              return el('label', { className: 'pill-check' }, [
+                cb,
+                el('span', { text: flt.label.it || flt.label.en || flt.id }),
+              ]);
+            })
+          ),
+        ]);
+      })(),
       createBiField({ label: 'Cliente', obj: proj.client }),
       createBiField({ label: 'Ruolo / Corso (meta.roleOrCourse)', obj: proj.meta.roleOrCourse }),
       createBiField({ label: 'Contesto (meta.context)', obj: proj.meta.context }),
@@ -3614,6 +3829,7 @@
         rich: true,
         rows: 2,
       }),
+      createSeeMoreEditor(proj),
     ]);
 
     container.appendChild(detailsCard);
@@ -4392,6 +4608,10 @@
             <div class="project-detail__credits">
               ${creditsText ? `<p class="project-detail__credits-label">${escapeHtml(R.t(pd.creditsLabel, lang))}</p><p>${R.renderRichText(creditsText, { linkClass: 'rich-link' })}</p>` : ''}
             </div>
+            <div class="project-detail__see-more ve-node${isMetaSel ? ' is-ve-selected' : ''}" data-ve-target="meta" data-ve-label="See more">
+              <span class="project-detail__see-more-label">${escapeHtml(R.t(pd.seeMoreLabel, lang))}</span>
+              ${renderSeeMoreLinksHtml(proj, lang, R)}
+            </div>
           </div>
         </section>
       </main>
@@ -4962,9 +5182,60 @@
       );
       inspector.appendChild(createBiField({ label: 'Ruolo / Corso', obj: proj.meta.roleOrCourse }));
       inspector.appendChild(createBiField({ label: 'Contesto', obj: proj.meta.context }));
+      const svcSel = el(
+        'select',
+        { className: 'select select--sm' },
+        [
+          el('option', { value: '', text: '— Nessuno —' }),
+          ...((state.site && state.site.services) || []).map((sv) =>
+            el('option', { value: sv.id, text: sv.label.it || sv.label.en || sv.id })
+          ),
+        ]
+      );
+      svcSel.value = proj.service || '';
+      svcSel.addEventListener('change', () => {
+        proj.service = svcSel.value;
+        markDirty(true);
+      });
+      inspector.appendChild(
+        el('div', { className: 'field' }, [
+          el('label', { className: 'field__label', text: 'Filtro Visibile (nelle anteprime)' }),
+          svcSel,
+        ])
+      );
+      const visFilters = (state.site && state.site.works && state.site.works.filters) || [];
+      inspector.appendChild(
+        el('div', { className: 'field' }, [
+          el('label', { className: 'field__label', text: 'Filtri Aggiuntivi (nascosti, per ricerca)' }),
+          el(
+            'div',
+            { className: 'pill-checks' },
+            visFilters.map((flt) => {
+              const cb = el('input', {
+                type: 'checkbox',
+                checked: (proj.searchFilters || []).includes(flt.id),
+              });
+              cb.addEventListener('change', () => {
+                proj.searchFilters = proj.searchFilters || [];
+                if (cb.checked) {
+                  if (!proj.searchFilters.includes(flt.id)) proj.searchFilters.push(flt.id);
+                } else {
+                  proj.searchFilters = proj.searchFilters.filter((id) => id !== flt.id);
+                }
+                markDirty(true);
+              });
+              return el('label', { className: 'pill-check' }, [
+                cb,
+                el('span', { text: flt.label.it || flt.label.en || flt.id }),
+              ]);
+            })
+          ),
+        ])
+      );
       inspector.appendChild(
         createBiField({ label: 'Crediti', obj: proj.credits, multiline: true, rich: true, rows: 2 })
       );
+      inspector.appendChild(createSeeMoreEditor(proj));
     }
 
     sidebarEl.appendChild(inspector);
@@ -5336,9 +5607,7 @@
                 </div>
                 <div class="project-detail__see-more">
                   <span class="project-detail__see-more-label">${escapeHtml(R.t(pd.seeMoreLabel, lang))}</span>
-                  ${others
-                    .map((p) => `<a href="project.html?slug=${encodeURIComponent(p.slug)}" class="project-detail__see-more-link">${escapeHtml(R.t(p.title, lang))}</a>`)
-                    .join('')}
+                  ${renderSeeMoreLinksHtml(proj, lang, R)}
                 </div>
               </div>
               <div class="project-detail__cta">
