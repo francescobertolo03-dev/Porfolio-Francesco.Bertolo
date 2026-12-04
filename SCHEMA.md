@@ -96,7 +96,8 @@ Array di oggetti progetto:
 3. **`image-grid`**: `{ "type": "image-grid", "columns": 2|3|4, "items": [{ "src", "alt", "caption" }], "layout": {...} }`
 4. **`special`** (`image-asymmetric`): `{ "type": "special", "items": [halfTop, halfBottom, tallRight], "layout": {...} }`
 5. **`split`**: `{ "type": "split", "src": "...", "alt": {it,en}, "caption": {it,en}, "label": {it,en}, "text": {it,en}, "layout": {...} }`
-6. **`spacer`**: `{ "type": "spacer", "layout": { "spacing": "none"|"small"|"medium"|"large" } }`
+6. **`video`**: `{ "type": "video", "src": "...", "poster": "...", "alt": {it,en}, "caption": {it,en}, "autoplay": true, "loop": true, "muted": true, "controls": false, "layout": {...} }` (supporta file `.mp4`/`.webm`/`.mov` o URL YouTube/Vimeo)
+7. **`spacer`**: `{ "type": "spacer", "layout": { "spacing": "none"|"small"|"medium"|"large" } }`
 
 ### Opzioni `layout` per blocco (classi CSS)
 
