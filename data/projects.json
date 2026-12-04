@@ -61,8 +61,8 @@
         "type": "image-single",
         "src": "",
         "alt": {
-          "it": "Multi [3][5] vista principale",
-          "en": "Multi [3][5] main view"
+          "it": "",
+          "en": ""
         },
         "caption": {
           "it": "",
@@ -70,194 +70,21 @@
         },
         "layout": {
           "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
+          "spacing": "medium",
+          "aspectRatio": "auto"
         }
       },
       {
         "type": "image-single",
         "src": "",
         "alt": {
-          "it": "Multi [3][5] dettaglio costruttivo",
-          "en": "Multi [3][5] construction detail"
+          "it": "",
+          "en": ""
         },
         "caption": {
           "it": "",
           "en": ""
         },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "text",
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "Ambienti Sonori esplora l'intersezione tra suono e acustica spaziale attraverso un'architettura di prodotto modulare.",
-          "en": "Ambienti Sonori explores the intersection of sound and spatial acoustics through modular product architecture."
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "textAlign": "left"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 2,
-        "items": [
-          {
-            "src": "",
-            "alt": {
-              "it": "Multi [3][5] modulo B",
-              "en": "Multi [3][5] module B"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Multi [3][5] modulo A",
-              "en": "Multi [3][5] module A"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "7-8"
-        }
-      },
-      {
-        "type": "special",
-        "items": [
-          {
-            "src": "",
-            "alt": {
-              "it": "Multi [3][5] dettaglio 1",
-              "en": "Multi [3][5] detail 1"
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Multi [3][5] dettaglio 2",
-              "en": "Multi [3][5] detail 2"
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Multi [3][5] vista verticale",
-              "en": "Multi [3][5] tall view"
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 3,
-        "items": [
-          {
-            "src": "",
-            "alt": {
-              "it": "Multi [3][5] vista 1",
-              "en": "Multi [3][5] view 1"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Multi [3][5] vista 2",
-              "en": "Multi [3][5] view 2"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Multi [3][5] vista 3",
-              "en": "Multi [3][5] view 3"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "9-16"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "",
-        "alt": {
-          "it": "Multi [3][5] vista finale",
-          "en": "Multi [3][5] final view"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "none",
-          "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 2,
-        "items": [
-          {
-            "src": "",
-            "alt": {
-              "it": "",
-              "en": ""
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "",
-              "en": ""
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
         "layout": {
           "width": "wide",
           "spacing": "medium",
