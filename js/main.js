@@ -166,8 +166,23 @@
     );
     if (!hoverContainers.length) return;
 
+    if (prefersReducedMotion) return;
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!canHover || prefersReducedMotion) return;
+
+    let mobileObserver = null;
+    if (!canHover && 'IntersectionObserver' in window) {
+      mobileObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const ctrl = entry.target._mobileSlideCtrl;
+            if (!ctrl) return;
+            if (entry.isIntersecting) ctrl.start();
+            else ctrl.stop();
+          });
+        },
+        { threshold: 0.35 }
+      );
+    }
 
     hoverContainers.forEach((container) => {
       if (container.dataset.hoverBound === 'true') return;
@@ -177,18 +192,28 @@
       const coverVideo = container.querySelector('.project__cover-video');
 
       if (coverVideo) {
-        container.addEventListener('mouseenter', () => {
+        const startVideo = () => {
           coverVideo.classList.add('is-active');
           const playPromise = coverVideo.play();
           if (playPromise && typeof playPromise.catch === 'function') {
             playPromise.catch(() => {});
           }
-        });
-        container.addEventListener('mouseleave', () => {
+        };
+        const stopVideo = () => {
           coverVideo.classList.remove('is-active');
           coverVideo.pause();
           coverVideo.currentTime = 0;
-        });
+        };
+
+        if (canHover) {
+          container.addEventListener('mouseenter', startVideo);
+          container.addEventListener('mouseleave', stopVideo);
+        } else if (mobileObserver) {
+          container._mobileSlideCtrl = { start: startVideo, stop: stopVideo };
+          mobileObserver.observe(container);
+        } else {
+          startVideo();
+        }
         return;
       }
 
@@ -218,22 +243,43 @@
         slides[index].classList.add('is-active');
       }
 
-      container.addEventListener('mouseenter', () => {
-        clearTimeout(startDelay);
-        clearInterval(timer);
-        startDelay = setTimeout(() => {
-          showSlide(1);
+      if (canHover) {
+        container.addEventListener('mouseenter', () => {
+          clearTimeout(startDelay);
+          clearInterval(timer);
+          startDelay = setTimeout(() => {
+            showSlide(1);
+            timer = setInterval(() => {
+              showSlide(index + 1);
+            }, 750);
+          }, 220);
+        });
+
+        container.addEventListener('mouseleave', () => {
+          clearTimeout(startDelay);
+          clearInterval(timer);
+          showSlide(0);
+        });
+      } else {
+        const startAuto = () => {
+          if (timer) return;
           timer = setInterval(() => {
             showSlide(index + 1);
-          }, 750);
-        }, 220);
-      });
+          }, 1000);
+        };
+        const stopAuto = () => {
+          clearInterval(timer);
+          timer = null;
+          showSlide(0);
+        };
 
-      container.addEventListener('mouseleave', () => {
-        clearTimeout(startDelay);
-        clearInterval(timer);
-        showSlide(0);
-      });
+        if (mobileObserver) {
+          container._mobileSlideCtrl = { start: startAuto, stop: stopAuto };
+          mobileObserver.observe(container);
+        } else {
+          startAuto();
+        }
+      }
     });
   }
 
