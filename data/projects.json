@@ -114,8 +114,8 @@
           {
             "src": "",
             "alt": {
-              "it": "Multi [3][5] modulo A",
-              "en": "Multi [3][5] module A"
+              "it": "Multi [3][5] modulo B",
+              "en": "Multi [3][5] module B"
             },
             "caption": {
               "it": "",
@@ -125,8 +125,8 @@
           {
             "src": "",
             "alt": {
-              "it": "Multi [3][5] modulo B",
-              "en": "Multi [3][5] module B"
+              "it": "Multi [3][5] modulo A",
+              "en": "Multi [3][5] module A"
             },
             "caption": {
               "it": "",
@@ -229,6 +229,39 @@
           "width": "wide",
           "spacing": "none",
           "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "medium",
+          "aspectRatio": "auto"
         }
       }
     ]
