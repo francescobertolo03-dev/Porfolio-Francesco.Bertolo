@@ -137,6 +137,60 @@
     return classes.join(' ');
   }
 
+  function getEmbedVideoUrl(rawUrl) {
+    if (typeof rawUrl !== 'string') return null;
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return null;
+    const ytMatch = trimmed.match(
+      /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i
+    );
+    if (ytMatch) {
+      return `https://www.youtube-nocookie.com/embed/${ytMatch[1]}`;
+    }
+    const vimeoMatch = trimmed.match(/(?:vimeo\.com\/(?:video\/)?|player\.vimeo\.com\/video\/)(\d{4,})/i);
+    if (vimeoMatch) {
+      return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+    }
+    return null;
+  }
+
+  function isVideoFileUrl(rawUrl) {
+    if (typeof rawUrl !== 'string') return false;
+    const clean = rawUrl.trim().split('#')[0].split('?')[0];
+    return /\.(mp4|webm|mov|m4v|ogv)$/i.test(clean);
+  }
+
+  function renderVideoElement(item, lang) {
+    const src = item && typeof item.src === 'string' ? item.src.trim() : '';
+    const embedUrl = getEmbedVideoUrl(src);
+    const alt = escapeHtml(t(item && item.alt, lang));
+    if (embedUrl) {
+      return `<div class="project-block__media project-block__media--embed"><iframe src="${escapeHtml(embedUrl)}" title="${alt || 'Video'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+    }
+    const safeMedia = src ? sanitizeUrl(src) : null;
+    if (!safeMedia) {
+      return '<div class="project-block__media"><div class="project-detail__gallery-placeholder"></div></div>';
+    }
+    const posterRaw = item && typeof item.poster === 'string' ? item.poster.trim() : '';
+    const safePoster = posterRaw ? sanitizeUrl(posterRaw) : null;
+    const posterAttr = safePoster ? ` poster="${escapeHtml(safePoster.href)}"` : '';
+    const autoplay = item.autoplay !== false;
+    const loop = item.loop !== false;
+    const muted = item.muted !== false;
+    const controls = Boolean(item.controls);
+    const attrs = [
+      autoplay ? 'autoplay' : '',
+      loop ? 'loop' : '',
+      muted ? 'muted' : '',
+      controls ? 'controls' : '',
+      'playsinline',
+      'preload="metadata"',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    return `<div class="project-block__media"><video src="${escapeHtml(safeMedia.href)}"${posterAttr} ${attrs} aria-label="${alt}"></video></div>`;
+  }
+
   function renderMediaFrame(item, lang) {
     const src = item && typeof item.src === 'string' ? item.src.trim() : '';
     const safeMedia = src ? sanitizeUrl(src) : null;
@@ -146,9 +200,14 @@
       ? `<figcaption class="project-block__caption">${renderRichText(captionRaw, { linkClass: 'rich-link' })}</figcaption>`
       : '';
 
-    const mediaEl = safeMedia
-      ? `<div class="project-block__media"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}" loading="lazy"></div>`
-      : '<div class="project-block__media"><div class="project-detail__gallery-placeholder"></div></div>';
+    let mediaEl;
+    if (getEmbedVideoUrl(src) || isVideoFileUrl(src)) {
+      mediaEl = renderVideoElement(item, lang);
+    } else {
+      mediaEl = safeMedia
+        ? `<div class="project-block__media"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}" loading="lazy"></div>`
+        : '<div class="project-block__media"><div class="project-detail__gallery-placeholder"></div></div>';
+    }
 
     return `<figure class="project-block__figure">${mediaEl}${captionHtml}</figure>`;
   }
@@ -192,6 +251,9 @@
           const src = item && typeof item.src === 'string' ? item.src.trim() : '';
           const safeMedia = src ? sanitizeUrl(src) : null;
           const alt = escapeHtml(t(item && item.alt, lang));
+          if (safeMedia && isVideoFileUrl(src)) {
+            return `<div class="project-block__media ${extraClass}"><video src="${escapeHtml(safeMedia.href)}" autoplay loop muted playsinline preload="metadata" aria-label="${alt}"></video></div>`;
+          }
           if (safeMedia) {
             return `<div class="project-block__media ${extraClass}"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}" loading="lazy"></div>`;
           }
@@ -224,6 +286,15 @@
             <div class="project-block__split-content">${labelHtml}${textHtml}</div>
           </div>
         </div>`;
+      }
+
+      case 'video': {
+        const cls = buildBlockClasses('project-block--video', layout);
+        const captionRaw = t(block.caption, lang);
+        const captionHtml = captionRaw
+          ? `<figcaption class="project-block__caption">${renderRichText(captionRaw, { linkClass: 'rich-link' })}</figcaption>`
+          : '';
+        return `<div class="${cls}"${animateAttr}><figure class="project-block__figure">${renderVideoElement(block, lang)}${captionHtml}</figure></div>`;
       }
 
       case 'spacer': {
