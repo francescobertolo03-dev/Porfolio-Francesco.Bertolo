@@ -686,6 +686,8 @@
       client: ensureBi(p.client),
       year: String(p.year != null ? p.year : new Date().getFullYear()),
       cover: String(p.cover || ''),
+      coverVideo: String(p.coverVideo || ''),
+      heroMedia: String(p.heroMedia || ''),
       hoverSlides: Array.isArray(p.hoverSlides) ? p.hoverSlides.map((s) => String(s || '')) : [],
       categories: Array.isArray(p.categories) ? p.categories.map((c) => String(c)) : [],
       service: String(p.service || ''),
@@ -717,6 +719,8 @@
       client: { it: '', en: '' },
       year: String(new Date().getFullYear()),
       cover: '',
+      coverVideo: '',
+      heroMedia: '',
       hoverSlides: [],
       categories: defaultCat,
       service: defaultSvc,
@@ -1178,6 +1182,8 @@
     };
 
     project.cover = rewritePath(project.cover);
+    project.coverVideo = rewritePath(project.coverVideo);
+    project.heroMedia = rewritePath(project.heroMedia);
     project.hoverSlides = (project.hoverSlides || []).map(rewritePath);
     (project.blocks || []).forEach((b) => {
       if (b.src) b.src = rewritePath(b.src);
@@ -1197,6 +1203,8 @@
     }
     state.projects.forEach((p) => {
       if (p.cover) referenced.add(p.cover.trim());
+      if (p.coverVideo) referenced.add(String(p.coverVideo).trim());
+      if (p.heroMedia) referenced.add(String(p.heroMedia).trim());
       (p.hoverSlides || []).forEach((s) => {
         if (s) referenced.add(String(s).trim());
       });
@@ -1463,6 +1471,169 @@
     refreshPreviewAndMeta();
 
     return wrapper;
+  }
+
+  function createVideoUploader({ label, placeholder, hintText, allowEmbed, getSrc, setSrc, getSlug }) {
+    const videoUploader = el('div', { className: 'uploader' });
+    const previewBox = el('div', { className: 'uploader__preview', title: 'Passa con il mouse per testare il video' });
+    const pathInput = el('input', {
+      type: 'text',
+      className: 'input input--sm mono',
+      placeholder: placeholder || './assets/projects/slug/video.mp4',
+      value: getSrc() || '',
+    });
+    const metaRow = el('div', { className: 'uploader__meta' });
+    const fileInput = el('input', {
+      type: 'file',
+      accept: 'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v',
+      hidden: true,
+    });
+
+    function refreshVideoUi() {
+      const val = (getSrc() || '').trim();
+      previewBox.innerHTML = '';
+      metaRow.innerHTML = '';
+      const pending =
+        state.pendingAssets.get(val) || state.pendingAssets.get(`./${toRepoPath(val)}`);
+      if (pending) {
+        const vEl = el('video', {
+          src: pending.objectUrl,
+          muted: true,
+          loop: true,
+          playsinline: true,
+          style: 'width:100%;height:100%;object-fit:cover;',
+        });
+        previewBox.appendChild(vEl);
+        const mb = (pending.sizeKB / 1024).toFixed(1);
+        metaRow.appendChild(
+          el('span', {
+            className: 'badge badge--blue',
+            text: `Video pronto: ${pending.sizeKB > 1024 ? mb + ' MB' : pending.sizeKB + ' KB'}`,
+          })
+        );
+        if (pending.sizeKB > 25600) {
+          metaRow.appendChild(
+            el('span', {
+              className: 'badge badge--amber',
+              text: 'File > 25 MB: per video pesanti è consigliato YouTube/Vimeo',
+            })
+          );
+        }
+      } else if (allowEmbed && /youtube\.com|youtu\.be|vimeo\.com/i.test(val)) {
+        previewBox.appendChild(el('span', { text: 'Embed' }));
+        metaRow.appendChild(el('span', { className: 'badge badge--green', text: 'Link YouTube / Vimeo rilevato' }));
+      } else if (val) {
+        const vEl = el('video', {
+          src: resolveAssetUrlForDisplay(val),
+          muted: true,
+          loop: true,
+          playsinline: true,
+          style: 'width:100%;height:100%;object-fit:cover;',
+        });
+        previewBox.appendChild(vEl);
+        metaRow.appendChild(el('span', { className: 'badge badge--neutral', text: 'Percorso video' }));
+      } else {
+        previewBox.appendChild(el('span', { text: 'Nessun video' }));
+        metaRow.appendChild(
+          el('span', {
+            className: 'muted',
+            text: hintText || 'Trascina un file .mp4/.webm/.mov oppure incolla un percorso.',
+          })
+        );
+      }
+    }
+
+    previewBox.addEventListener('mouseenter', () => {
+      const v = previewBox.querySelector('video');
+      if (v) {
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    });
+    previewBox.addEventListener('mouseleave', () => {
+      const v = previewBox.querySelector('video');
+      if (v) {
+        v.pause();
+        v.currentTime = 0;
+      }
+    });
+
+    async function handleVideoFiles(files) {
+      const file = files && files[0];
+      if (!file) return;
+      try {
+        metaRow.innerHTML = '';
+        metaRow.appendChild(el('span', { className: 'badge badge--amber', text: 'Lettura file video...' }));
+        const jsonPath = await processUploadedVideoForProject(file, getSlug());
+        setSrc(jsonPath);
+        pathInput.value = jsonPath;
+        markDirty(true);
+        refreshVideoUi();
+        showToast('Video pronto per la pubblicazione.', 'success');
+      } catch (err) {
+        refreshVideoUi();
+        showToast(err.message || 'Errore caricamento video', 'error');
+      }
+    }
+
+    pathInput.addEventListener('input', () => {
+      setSrc(pathInput.value.trim());
+      markDirty(true);
+      refreshVideoUi();
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files && fileInput.files.length) {
+        handleVideoFiles(fileInput.files);
+        fileInput.value = '';
+      }
+    });
+    videoUploader.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      videoUploader.classList.add('is-dragover');
+    });
+    videoUploader.addEventListener('dragleave', () => videoUploader.classList.remove('is-dragover'));
+    videoUploader.addEventListener('drop', (e) => {
+      e.preventDefault();
+      videoUploader.classList.remove('is-dragover');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        handleVideoFiles(e.dataTransfer.files);
+      }
+    });
+
+    if (label) {
+      videoUploader.appendChild(el('div', { className: 'field__label', text: label }));
+    }
+    videoUploader.appendChild(fileInput);
+    videoUploader.appendChild(
+      el('div', { className: 'uploader__main' }, [
+        previewBox,
+        el('div', { className: 'uploader__controls' }, [
+          el('div', { className: 'btn-group' }, [
+            el('button', {
+              type: 'button',
+              className: 'btn btn--secondary btn--xs',
+              text: 'Carica Video',
+              onClick: () => fileInput.click(),
+            }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn--ghost btn--xs',
+              text: 'Rimuovi',
+              onClick: () => {
+                setSrc('');
+                pathInput.value = '';
+                markDirty(true);
+                refreshVideoUi();
+              },
+            }),
+          ]),
+          pathInput,
+          metaRow,
+        ]),
+      ])
+    );
+    refreshVideoUi();
+    return videoUploader;
   }
 
   /* ==========================================================================
@@ -3060,6 +3231,180 @@
       getSlug: () => proj.slug || proj.id,
     });
 
+    const coverVideoUploader = createVideoUploader({
+      label: 'Video Cover su Hover (Home / Works, si attiva con la freccia)',
+      placeholder: './assets/projects/slug/cover-hover.mp4 oppure URL .mp4/.webm',
+      hintText: 'In Home e Works parte quando passi con la freccia e si ferma quando esci.',
+      allowEmbed: false,
+      getSrc: () => proj.coverVideo,
+      setSrc: (val) => {
+        proj.coverVideo = val;
+      },
+      getSlug: () => proj.slug || proj.id,
+    });
+
+    const heroMediaUploader = (() => {
+      const box = el('div', { className: 'uploader' });
+      const previewBox = el('div', { className: 'uploader__preview' });
+      const pathInput = el('input', {
+        type: 'text',
+        className: 'input input--sm mono',
+        placeholder: './assets/projects/slug/hero.webp oppure hero.mp4 (se vuoto usa Cover)',
+        value: proj.heroMedia || '',
+      });
+      const metaRow = el('div', { className: 'uploader__meta' });
+      const fileInput = el('input', {
+        type: 'file',
+        accept: 'image/*,video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v',
+        hidden: true,
+      });
+
+      function refreshHeroUi() {
+        const val = (proj.heroMedia || '').trim();
+        previewBox.innerHTML = '';
+        metaRow.innerHTML = '';
+        const pending =
+          state.pendingAssets.get(val) || state.pendingAssets.get(`./${toRepoPath(val)}`);
+        const isVid = /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test(val);
+
+        if (val && isVid) {
+          const vEl = el('video', {
+            src: pending ? pending.objectUrl : resolveAssetUrlForDisplay(val),
+            autoplay: true,
+            muted: true,
+            loop: true,
+            playsinline: true,
+            style: 'width:100%;height:100%;object-fit:cover;',
+          });
+          previewBox.appendChild(vEl);
+        } else if (val) {
+          const img = el('img', {
+            src: pending ? pending.objectUrl : resolveAssetUrlForDisplay(val),
+            alt: 'Anteprima Hero progetto',
+          });
+          img.addEventListener('error', () => {
+            previewBox.innerHTML = '';
+            previewBox.appendChild(el('span', { text: 'Non trovata' }));
+          });
+          previewBox.appendChild(img);
+        } else {
+          previewBox.appendChild(el('span', { text: 'Usa Cover' }));
+        }
+
+        if (pending) {
+          metaRow.appendChild(
+            el('span', {
+              className: 'badge badge--blue',
+              text: isVid
+                ? `Video Hero pronto: ${pending.sizeKB > 1024 ? (pending.sizeKB / 1024).toFixed(1) + ' MB' : pending.sizeKB + ' KB'}`
+                : `WebP Hero pronta: ${pending.sizeKB} KB (${pending.width}×${pending.height}px)`,
+            })
+          );
+        } else if (val) {
+          metaRow.appendChild(
+            el('span', { className: 'badge badge--neutral', text: isVid ? 'Video Hero (repo)' : 'Foto Hero (repo)' })
+          );
+        } else {
+          metaRow.appendChild(
+            el('span', {
+              className: 'muted',
+              text: 'Carica una foto o un video dedicato per la grande Hero in cima alla scheda progetto (indipendente dalla Cover).',
+            })
+          );
+        }
+      }
+
+      async function handleHeroFiles(files) {
+        const file = files && files[0];
+        if (!file) return;
+        try {
+          const isVideo =
+            (file.type && file.type.startsWith('video/')) ||
+            /\.(mp4|webm|mov|m4v|ogv)$/i.test(file.name || '');
+          metaRow.innerHTML = '';
+          metaRow.appendChild(
+            el('span', {
+              className: 'badge badge--amber',
+              text: isVideo ? 'Lettura video Hero...' : 'Compressione WebP Hero...',
+            })
+          );
+          const jsonPath = isVideo
+            ? await processUploadedVideoForProject(file, proj.slug || proj.id)
+            : await processUploadedImageForProject(file, proj.slug || proj.id);
+          proj.heroMedia = jsonPath;
+          pathInput.value = jsonPath;
+          markDirty(true);
+          refreshHeroUi();
+          showToast('Media Hero progetto pronto.', 'success');
+        } catch (err) {
+          refreshHeroUi();
+          showToast(err.message || 'Errore caricamento media Hero', 'error');
+        }
+      }
+
+      pathInput.addEventListener('input', () => {
+        proj.heroMedia = pathInput.value.trim();
+        markDirty(true);
+        refreshHeroUi();
+      });
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files && fileInput.files.length) {
+          handleHeroFiles(fileInput.files);
+          fileInput.value = '';
+        }
+      });
+      box.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        box.classList.add('is-dragover');
+      });
+      box.addEventListener('dragleave', () => box.classList.remove('is-dragover'));
+      box.addEventListener('drop', (e) => {
+        e.preventDefault();
+        box.classList.remove('is-dragover');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          handleHeroFiles(e.dataTransfer.files);
+        }
+      });
+
+      box.appendChild(
+        el('div', {
+          className: 'field__label',
+          text: 'Prima Foto o Video del Progetto (Hero in cima alla scheda progetto)',
+        })
+      );
+      box.appendChild(fileInput);
+      box.appendChild(
+        el('div', { className: 'uploader__main' }, [
+          previewBox,
+          el('div', { className: 'uploader__controls' }, [
+            el('div', { className: 'btn-group' }, [
+              el('button', {
+                type: 'button',
+                className: 'btn btn--secondary btn--xs',
+                text: 'Carica Foto o Video',
+                onClick: () => fileInput.click(),
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn--ghost btn--xs',
+                text: 'Rimuovi',
+                onClick: () => {
+                  proj.heroMedia = '';
+                  pathInput.value = '';
+                  markDirty(true);
+                  refreshHeroUi();
+                },
+              }),
+            ]),
+            pathInput,
+            metaRow,
+          ]),
+        ])
+      );
+      refreshHeroUi();
+      return box;
+    })();
+
     const hoverSlidesWrap = el('div', { className: 'stack' });
     function renderHoverSlidesList() {
       hoverSlidesWrap.innerHTML = '';
@@ -3155,9 +3500,11 @@
 
     const mediaCard = el('div', { className: 'card stack' }, [
       el('div', { className: 'card__header' }, [
-        el('h3', { className: 'card__title', text: '2. Copertina & Hover' }),
+        el('h3', { className: 'card__title', text: '2. Copertina & Hero Progetto' }),
       ]),
       coverUploader,
+      coverVideoUploader,
+      heroMediaUploader,
       el('div', { className: 'stack' }, [
         el('div', { className: 'bi-field__head' }, [
           el('span', { className: 'field__label', text: 'Hover Slides (opzionale)' }),
@@ -3765,147 +4112,19 @@
     }
 
     if (normType === 'video') {
-      const videoUploader = el('div', { className: 'uploader' });
-      const previewBox = el('div', { className: 'uploader__preview' });
-      const pathInput = el('input', {
-        type: 'text',
-        className: 'input input--sm mono',
-        placeholder: './assets/projects/slug/video.mp4 oppure URL YouTube / Vimeo',
-        value: block.src || '',
-      });
-      const metaRow = el('div', { className: 'uploader__meta' });
-      const fileInput = el('input', {
-        type: 'file',
-        accept: 'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v',
-        hidden: true,
-      });
-
-      function refreshVideoUi() {
-        const val = (block.src || '').trim();
-        previewBox.innerHTML = '';
-        metaRow.innerHTML = '';
-        const pending =
-          state.pendingAssets.get(val) || state.pendingAssets.get(`./${toRepoPath(val)}`);
-        if (pending) {
-          const vEl = el('video', {
-            src: pending.objectUrl,
-            muted: true,
-            playsinline: true,
-            style: 'width:100%;height:100%;object-fit:cover;',
-          });
-          previewBox.appendChild(vEl);
-          const mb = (pending.sizeKB / 1024).toFixed(1);
-          metaRow.appendChild(
-            el('span', {
-              className: 'badge badge--blue',
-              text: `Video pronto: ${pending.sizeKB > 1024 ? mb + ' MB' : pending.sizeKB + ' KB'}`,
-            })
-          );
-          if (pending.sizeKB > 25600) {
-            metaRow.appendChild(
-              el('span', {
-                className: 'badge badge--amber',
-                text: 'File > 25 MB: per video pesanti è consigliato YouTube/Vimeo',
-              })
-            );
-          }
-        } else if (/youtube\.com|youtu\.be|vimeo\.com/i.test(val)) {
-          previewBox.appendChild(el('span', { text: 'Embed' }));
-          metaRow.appendChild(el('span', { className: 'badge badge--green', text: 'Link YouTube / Vimeo rilevato' }));
-        } else if (val) {
-          const vEl = el('video', {
-            src: resolveAssetUrlForDisplay(val),
-            muted: true,
-            playsinline: true,
-            style: 'width:100%;height:100%;object-fit:cover;',
-          });
-          previewBox.appendChild(vEl);
-          metaRow.appendChild(el('span', { className: 'badge badge--neutral', text: 'Percorso video' }));
-        } else {
-          previewBox.appendChild(el('span', { text: 'Nessun video' }));
-          metaRow.appendChild(
-            el('span', {
-              className: 'muted',
-              text: 'Trascina un file .mp4/.webm/.mov oppure incolla un link YouTube / Vimeo.',
-            })
-          );
-        }
-      }
-
-      async function handleVideoFiles(files) {
-        const file = files && files[0];
-        if (!file) return;
-        try {
-          metaRow.innerHTML = '';
-          metaRow.appendChild(el('span', { className: 'badge badge--amber', text: 'Lettura file video...' }));
-          const jsonPath = await processUploadedVideoForProject(file, getSlug());
-          block.src = jsonPath;
-          pathInput.value = jsonPath;
-          markDirty(true);
-          refreshVideoUi();
-          showToast('Video pronto per la pubblicazione.', 'success');
-        } catch (err) {
-          refreshVideoUi();
-          showToast(err.message || 'Errore caricamento video', 'error');
-        }
-      }
-
-      pathInput.addEventListener('input', () => {
-        block.src = pathInput.value.trim();
-        markDirty(true);
-        refreshVideoUi();
-      });
-      fileInput.addEventListener('change', () => {
-        if (fileInput.files && fileInput.files.length) {
-          handleVideoFiles(fileInput.files);
-          fileInput.value = '';
-        }
-      });
-      videoUploader.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        videoUploader.classList.add('is-dragover');
-      });
-      videoUploader.addEventListener('dragleave', () => videoUploader.classList.remove('is-dragover'));
-      videoUploader.addEventListener('drop', (e) => {
-        e.preventDefault();
-        videoUploader.classList.remove('is-dragover');
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
-          handleVideoFiles(e.dataTransfer.files);
-        }
-      });
-
-      videoUploader.appendChild(el('div', { className: 'field__label', text: 'Video (.mp4, .webm, .mov) o URL YouTube/Vimeo' }));
-      videoUploader.appendChild(fileInput);
-      videoUploader.appendChild(
-        el('div', { className: 'uploader__main' }, [
-          previewBox,
-          el('div', { className: 'uploader__controls' }, [
-            el('div', { className: 'btn-group' }, [
-              el('button', {
-                type: 'button',
-                className: 'btn btn--secondary btn--xs',
-                text: 'Carica Video',
-                onClick: () => fileInput.click(),
-              }),
-              el('button', {
-                type: 'button',
-                className: 'btn btn--ghost btn--xs',
-                text: 'Rimuovi',
-                onClick: () => {
-                  block.src = '';
-                  pathInput.value = '';
-                  markDirty(true);
-                  refreshVideoUi();
-                },
-              }),
-            ]),
-            pathInput,
-            metaRow,
-          ]),
-        ])
+      wrap.appendChild(
+        createVideoUploader({
+          label: 'Video (.mp4, .webm, .mov) o URL YouTube/Vimeo',
+          placeholder: './assets/projects/slug/video.mp4 oppure URL YouTube / Vimeo',
+          hintText: 'Trascina un file .mp4/.webm/.mov oppure incolla un link YouTube / Vimeo.',
+          allowEmbed: true,
+          getSrc: () => block.src || '',
+          setSrc: (v) => {
+            block.src = v;
+          },
+          getSlug,
+        })
       );
-      refreshVideoUi();
-      wrap.appendChild(videoUploader);
 
       const makeOptCheck = (labelText, key, defVal) => {
         const cb = el('input', {
@@ -4280,8 +4499,12 @@
         const svcObj = (s.services || []).find((sv) => sv.id === proj.service);
         const svcLabel = svcObj ? R.t(svcObj.label, lang) : proj.service;
         const tagLabels = (proj.tags || []).map((tg) => R.t(tg, lang)).filter(Boolean).join(', ');
-        const coverHtml = proj.cover
-          ? `<div class="pv-cover"><img src="${escapeHtml(proj.cover)}" alt="${escapeHtml(R.t(proj.title, lang))}"></div>`
+        const heroMediaVal = (proj.heroMedia || proj.cover || '').trim();
+        const isHeroVideo = /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test(heroMediaVal);
+        const coverHtml = heroMediaVal
+          ? isHeroVideo
+            ? `<div class="pv-cover"><video src="${escapeHtml(heroMediaVal)}" autoplay loop muted playsinline style="width:100%;max-height:70vh;object-fit:cover;display:block;"></video></div>`
+            : `<div class="pv-cover"><img src="${escapeHtml(heroMediaVal)}" alt="${escapeHtml(R.t(proj.title, lang))}"></div>`
           : '';
 
         const blocksHtml = R.renderProjectBlocks(proj.blocks, lang, { animate: false });
@@ -4326,14 +4549,18 @@
         .map((p) => {
           const svcObj = (s.services || []).find((sv) => sv.id === p.service);
           const svcLabel = svcObj ? R.t(svcObj.label, lang) : p.service;
+          const hoverVideoTag = p.coverVideo
+            ? `<video class="project__cover-video" src="${escapeHtml(p.coverVideo)}" muted loop playsinline preload="metadata"></video>`
+            : '';
           return `
             <a class="pv-work-card" href="project.html?slug=${encodeURIComponent(p.slug)}">
-              <div class="pv-work-card__media">
+              <div class="pv-work-card__media" style="position:relative;">
                 ${
                   p.cover
                     ? `<img src="${escapeHtml(p.cover)}" alt="${escapeHtml(R.t(p.title, lang))}">`
                     : '<div class="project-detail__gallery-placeholder"></div>'
                 }
+                ${hoverVideoTag}
               </div>
               <div class="pv-work-card__body">
                 <strong>${escapeHtml(R.t(p.title, lang))}</strong>
@@ -4491,6 +4718,20 @@
       try {
         const doc = els.pvFrame.contentDocument;
         if (!doc) return;
+        doc.querySelectorAll('.project__cover-video').forEach((v) => {
+          const box = v.parentElement;
+          if (!box) return;
+          box.addEventListener('mouseenter', () => {
+            v.classList.add('is-active');
+            const p = v.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          });
+          box.addEventListener('mouseleave', () => {
+            v.classList.remove('is-active');
+            v.pause();
+            v.currentTime = 0;
+          });
+        });
         doc.addEventListener('click', (e) => {
           const anchor = e.target.closest('a');
           if (!anchor) return;
