@@ -50,8 +50,9 @@
   }
 
   function getServiceLabel(serviceId) {
-    const list = (state.site && state.site.services) || [];
-    const found = list.find((s) => s.id === serviceId);
+    const services = (state.site && state.site.services) || [];
+    const filters = (state.site && state.site.works && state.site.works.filters) || [];
+    const found = services.find((s) => s.id === serviceId) || filters.find((f) => f.id === serviceId);
     return found ? t(found.label) : serviceId;
   }
 
