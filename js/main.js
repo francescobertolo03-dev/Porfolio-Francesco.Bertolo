@@ -194,9 +194,20 @@
       if (coverVideo) {
         const startVideo = () => {
           coverVideo.classList.add('is-active');
+          if (coverVideo.dataset.audio === 'true' && coverVideo.dataset.userMuted !== 'true') {
+            coverVideo.muted = false;
+          }
           const playPromise = coverVideo.play();
           if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(() => {});
+            playPromise.catch(() => {
+              coverVideo.muted = true;
+              const btn = container.querySelector('.video-audio-btn');
+              if (btn) {
+                btn.textContent = 'Audio: OFF';
+                btn.setAttribute('aria-pressed', 'false');
+              }
+              coverVideo.play().catch(() => {});
+            });
           }
         };
         const stopVideo = () => {
@@ -410,8 +421,9 @@
       ? project.hoverSlides.map(sanitizeMediaUrl).filter(Boolean)
       : [];
 
+    const wantAudio = Boolean(project.coverVideoAudio);
     const videoHtml = coverVideoSrc
-      ? `<video class="project__cover-video" src="${esc(coverVideoSrc)}" muted loop playsinline preload="metadata"></video>`
+      ? `<video class="project__cover-video" src="${esc(coverVideoSrc)}" muted loop playsinline preload="metadata"${wantAudio ? ' data-audio="true"' : ''}></video>${wantAudio ? '<button type="button" class="video-audio-btn" aria-pressed="false">Audio: OFF</button>' : ''}`
       : '';
 
     if (coverSrc) {
@@ -443,7 +455,11 @@
     }
     if (isVideoAssetUrl(heroSrc)) {
       const altText = esc(t(project.title));
-      return `<video src="${esc(heroSrc)}" autoplay loop muted playsinline preload="metadata" aria-label="${altText}"></video>`;
+      const wantHeroAudio = Boolean(project.heroMediaAudio);
+      const btnHtml = wantHeroAudio
+        ? '<button type="button" class="video-audio-btn" aria-pressed="false">Audio: OFF</button>'
+        : '';
+      return `<video src="${esc(heroSrc)}" autoplay loop muted playsinline preload="metadata"${wantHeroAudio ? ' data-audio="true"' : ''} aria-label="${altText}"></video>${btnHtml}`;
     }
     return `<img src="${esc(heroSrc)}" alt="${esc(t(project.title))}" loading="eager">`;
   }
@@ -934,6 +950,26 @@
      ---------------------------------------- */
   function renderCurrentPage() {
     renderSharedChrome();
+
+    if (!state.videoAudioBound) {
+      state.videoAudioBound = true;
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.video-audio-btn');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const wrap = btn.parentElement;
+        const video = wrap && wrap.querySelector('video');
+        if (!video) return;
+        video.muted = !video.muted;
+        video.dataset.userMuted = video.muted ? 'true' : 'false';
+        btn.setAttribute('aria-pressed', String(!video.muted));
+        btn.textContent = video.muted ? 'Audio: OFF' : 'Audio: ON';
+        if (video.paused) {
+          video.play().catch(() => {});
+        }
+      });
+    }
 
     const page = document.body.dataset.page;
     if (page === 'home') renderHome();

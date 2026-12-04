@@ -176,19 +176,24 @@
     const posterAttr = safePoster ? ` poster="${escapeHtml(safePoster.href)}"` : '';
     const autoplay = item.autoplay !== false;
     const loop = item.loop !== false;
-    const muted = item.muted !== false;
+    const wantAudio = item.muted === false;
+    const showAudioBtn = wantAudio || Boolean(item.audioToggle);
+    const startMuted = wantAudio ? autoplay : true;
     const controls = Boolean(item.controls);
     const attrs = [
       autoplay ? 'autoplay' : '',
       loop ? 'loop' : '',
-      muted ? 'muted' : '',
+      startMuted ? 'muted' : '',
       controls ? 'controls' : '',
       'playsinline',
       'preload="metadata"',
     ]
       .filter(Boolean)
       .join(' ');
-    return `<div class="project-block__media"><video src="${escapeHtml(safeMedia.href)}"${posterAttr} ${attrs} aria-label="${alt}"></video></div>`;
+    const audioBtnHtml = showAudioBtn
+      ? `<button type="button" class="video-audio-btn" aria-pressed="${startMuted ? 'false' : 'true'}">${startMuted ? 'Audio: OFF' : 'Audio: ON'}</button>`
+      : '';
+    return `<div class="project-block__media${showAudioBtn ? ' video-audio-wrap' : ''}"><video src="${escapeHtml(safeMedia.href)}"${posterAttr} ${attrs}${wantAudio ? ' data-audio="true"' : ''} aria-label="${alt}"></video>${audioBtnHtml}</div>`;
   }
 
   function renderMediaFrame(item, lang) {
