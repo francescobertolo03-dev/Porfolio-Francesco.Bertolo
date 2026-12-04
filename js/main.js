@@ -174,6 +174,24 @@
       container.dataset.hoverBound = 'true';
 
       let slides = container.querySelectorAll('.project__slide');
+      const coverVideo = container.querySelector('.project__cover-video');
+
+      if (coverVideo) {
+        container.addEventListener('mouseenter', () => {
+          coverVideo.classList.add('is-active');
+          const playPromise = coverVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        });
+        container.addEventListener('mouseleave', () => {
+          coverVideo.classList.remove('is-active');
+          coverVideo.pause();
+          coverVideo.currentTime = 0;
+        });
+        return;
+      }
+
       if (!slides.length && !container.querySelector('img')) {
         const baseLabel =
           container.querySelector('.project__image-placeholder, .works-grid__placeholder, .project-detail__hero-placeholder')?.textContent?.trim() || '1';
@@ -341,13 +359,18 @@
      ---------------------------------------- */
   function renderCardMedia(project, indexNumber, placeholderClass) {
     const coverSrc = sanitizeMediaUrl(project.cover);
+    const coverVideoSrc = sanitizeMediaUrl(project.coverVideo);
     const slides = Array.isArray(project.hoverSlides)
       ? project.hoverSlides.map(sanitizeMediaUrl).filter(Boolean)
       : [];
 
+    const videoHtml = coverVideoSrc
+      ? `<video class="project__cover-video" src="${esc(coverVideoSrc)}" muted loop playsinline preload="metadata"></video>`
+      : '';
+
     if (coverSrc) {
       const altText = esc(t(project.title));
-      const slidesHtml = slides.length
+      const slidesHtml = !coverVideoSrc && slides.length
         ? [coverSrc, ...slides]
             .map(
               (src, idx) =>
@@ -355,10 +378,28 @@
             )
             .join('')
         : '';
-      return `<img src="${esc(coverSrc)}" alt="${altText}" loading="lazy">${slidesHtml}`;
+      return `<img src="${esc(coverSrc)}" alt="${altText}" loading="lazy">${slidesHtml}${videoHtml}`;
     }
 
-    return `<div class="${placeholderClass}">${indexNumber}</div>`;
+    return `<div class="${placeholderClass}">${indexNumber}</div>${videoHtml}`;
+  }
+
+  function isVideoAssetUrl(url) {
+    if (typeof url !== 'string') return false;
+    const clean = url.trim().split('#')[0].split('?')[0];
+    return /\.(mp4|webm|mov|m4v|ogv)$/i.test(clean);
+  }
+
+  function renderProjectHeroMedia(project, indexNumber, placeholderClass) {
+    const heroSrc = sanitizeMediaUrl(project.heroMedia) || sanitizeMediaUrl(project.cover);
+    if (!heroSrc) {
+      return `<div class="${placeholderClass}">${indexNumber}</div>`;
+    }
+    if (isVideoAssetUrl(heroSrc)) {
+      const altText = esc(t(project.title));
+      return `<video src="${esc(heroSrc)}" autoplay loop muted playsinline preload="metadata" aria-label="${altText}"></video>`;
+    }
+    return `<img src="${esc(heroSrc)}" alt="${esc(t(project.title))}" loading="eager">`;
   }
 
   /* ----------------------------------------
@@ -661,8 +702,9 @@
     if (descMeta) descMeta.setAttribute('content', t(project.subtitle));
 
     if (heroImageEl) {
+      heroImageEl.removeAttribute('data-hover');
       heroImageEl.dataset.hoverBound = '';
-      heroImageEl.innerHTML = renderCardMedia(project, currentIndex + 1, 'project-detail__hero-placeholder');
+      heroImageEl.innerHTML = renderProjectHeroMedia(project, currentIndex + 1, 'project-detail__hero-placeholder');
     }
 
     if (titleEl) titleEl.textContent = t(project.title);
