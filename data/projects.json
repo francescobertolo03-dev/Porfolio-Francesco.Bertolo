@@ -18,8 +18,13 @@
       "en": "Ambienti Sonori"
     },
     "year": "2025",
-    "cover": "",
-    "hoverSlides": [],
+    "cover": "./assets/projects/multi-3-5/rebder-madda-197.webp",
+    "hoverSlides": [
+      "./assets/projects/multi-3-5/images-8.webp",
+      "./assets/projects/multi-3-5/gemini-generated-image-8jjywk8jjywk8jjy-2.webp",
+      "./assets/projects/multi-3-5/gemini-generated-image-kr7kktkr7kktkr7k.webp",
+      "./assets/projects/multi-3-5/e2e0a4ebbc0c2269116e327fe8199105.webp"
+    ],
     "categories": [
       "product"
     ],
