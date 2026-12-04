@@ -72,6 +72,8 @@ Array di oggetti progetto:
   "client": { "it": "...", "en": "..." },
   "year": "2025",
   "cover": "./assets/multi-cover.jpg",
+  "coverVideo": "./assets/projects/multi-3-5/cover-hover.mp4",
+  "heroMedia": "./assets/projects/multi-3-5/hero.webp",
   "hoverSlides": [],
   "categories": ["product"],
   "service": "product-design",
