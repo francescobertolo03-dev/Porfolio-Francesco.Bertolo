@@ -4682,6 +4682,59 @@
         </main>
         ${footerHtml}
       `;
+    } else if (page === 'works') {
+      const publishedProjects = state.projects
+        .filter((p) => p.status === 'published')
+        .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+      const filtersList = (s.works && Array.isArray(s.works.filters) ? s.works.filters : []);
+      const filterPillsHtml = [
+        `<button type="button" class="filter-tag filter-tag--active">${escapeHtml(R.t(s.works && s.works.allCategories, lang) || 'All')}</button>`,
+        ...filtersList.map(
+          (f) => `<button type="button" class="filter-tag">${escapeHtml(R.t(f.label, lang) || f.id)}</button>`
+        ),
+      ].join('');
+
+      const gridItemsHtml = publishedProjects
+        .map((p, idx) => {
+          const mediaInner = p.cover
+            ? `<img src="${escapeHtml(p.cover)}" alt="${escapeHtml(R.t(p.title, lang))}" loading="lazy">`
+            : `<div class="works-grid__placeholder">${idx + 1}</div>`;
+          return `
+            <article class="works-grid__item is-visible">
+              <a href="project.html?slug=${encodeURIComponent(p.slug)}" class="works-grid__image-link">
+                <div class="works-grid__image" data-hover="true">
+                  ${mediaInner}
+                </div>
+              </a>
+              <div class="works-grid__info">
+                <h2 class="works-grid__title">${escapeHtml(R.t(p.title, lang))}</h2>
+                <span class="works-grid__category">${escapeHtml(getSvcLabel(p.service))}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      bodyHtml = `
+        ${navHtml}
+        <main>
+          <section class="works-hero">
+            <div class="works-filter">
+              <div class="works-filter__row">${filterPillsHtml}</div>
+            </div>
+          </section>
+          <section class="works-grid">
+            <div class="works-grid__container">
+              ${gridItemsHtml || `<p class="works-empty">${escapeHtml(R.t(s.works && s.works.emptyState, lang) || 'No projects.')}</p>`}
+            </div>
+            <div class="projects__more">
+              <a href="contacts.html" class="projects__more-link"><span class="arrow arrow--right">→</span> ${escapeHtml(R.t(s.works && s.works.workTogether, lang) || 'Work Together')} <span class="arrow arrow--left">←</span></a>
+            </div>
+          </section>
+        </main>
+        ${footerHtml}
+      `;
     } else if (page === 'about') {
       const expHtml = (s.about.experiences || [])
         .map((ex) => {
@@ -4866,7 +4919,9 @@
             syncPreviewToolbar();
             renderPreviewDocument();
           } else if (href.startsWith('works.html')) {
-            showToast(`Link filtro attivo: ${href}`, 'info');
+            state.preview.page = 'works';
+            syncPreviewToolbar();
+            renderPreviewDocument();
           }
         });
       } catch (_) {
@@ -4906,9 +4961,12 @@
       state.preview.page = defaultPage;
     } else if (state.activeTab === 'editor') {
       state.preview.page = 'project';
+    } else if (state.activeTab === 'projects') {
+      state.preview.page = 'works';
     } else if (state.activeTab === 'site') {
       if (state.activeSiteSection === 'about') state.preview.page = 'about';
       else if (state.activeSiteSection === 'contacts') state.preview.page = 'contacts';
+      else if (state.activeSiteSection === 'taxonomy') state.preview.page = 'works';
       else state.preview.page = 'home';
     } else {
       state.preview.page = 'project';
