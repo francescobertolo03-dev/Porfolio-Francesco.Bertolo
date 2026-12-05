@@ -3,85 +3,130 @@
   "favicon": "./assets/favicon.png",
   "seo": {
     "homeTitle": {
-      "it": "Francesco Bertolo — Designer",
-      "en": "Francesco Bertolo — Designer"
+      "it": "Francesco Bertolo - Designer",
+      "en": "Francesco Bertolo - Designer"
     },
     "homeDescription": {
-      "it": "Product e communication designer che unisce una mentalità sperimentale a un approccio pratico e materico.",
+      "it": "Product e communication designer che unisce una mentalità sperimentale ad un approccio pratico e materico.",
       "en": "Product and communication designer blending an experimental mindset with a practical, material driven approach."
     },
     "worksTitle": {
-      "it": "Progetti — Francesco Bertolo",
-      "en": "Works — Francesco Bertolo"
+      "it": "Progetti - Francesco Bertolo",
+      "en": "Works - Francesco Bertolo"
     },
     "worksDescription": {
       "it": "Archivio progetti di Francesco Bertolo.",
       "en": "Selected works by Francesco Bertolo."
     },
     "aboutTitle": {
-      "it": "Chi sono — Francesco Bertolo",
-      "en": "About — Francesco Bertolo"
+      "it": "Chi sono - Francesco Bertolo",
+      "en": "About - Francesco Bertolo"
     },
     "aboutDescription": {
       "it": "Sono Francesco Bertolo, product e communication designer con base in Italia.",
       "en": "I’m Francesco Bertolo, a product and communication designer based in Italy."
     },
     "contactsTitle": {
-      "it": "Contatti — Francesco Bertolo",
-      "en": "Contacts — Francesco Bertolo"
+      "it": "Contatti - Francesco Bertolo",
+      "en": "Contacts - Francesco Bertolo"
     },
     "contactsDescription": {
       "it": "Contatti di Francesco Bertolo.",
       "en": "Contacts for Francesco Bertolo."
     },
     "projectTitleSuffix": {
-      "it": " — Francesco Bertolo",
-      "en": " — Francesco Bertolo"
+      "it": " - Francesco Bertolo",
+      "en": "- Francesco Bertolo"
     }
   },
   "nav": {
-    "works": { "it": "progetti", "en": "works" },
-    "about": { "it": "chi sono", "en": "about" },
-    "contacts": { "it": "contatti", "en": "contacts" },
-    "menu": { "it": "menu", "en": "menu" },
-    "close": { "it": "chiudi", "en": "close" },
-    "openMenuAria": { "it": "Apri menu", "en": "Open menu" },
-    "closeMenuAria": { "it": "Chiudi menu", "en": "Close menu" }
+    "works": {
+      "it": "progetti",
+      "en": "works"
+    },
+    "about": {
+      "it": "chi sono",
+      "en": "about"
+    },
+    "contacts": {
+      "it": "contatti",
+      "en": "contacts"
+    },
+    "menu": {
+      "it": "menu",
+      "en": "menu"
+    },
+    "close": {
+      "it": "chiudi",
+      "en": "close"
+    },
+    "openMenuAria": {
+      "it": "Apri menu",
+      "en": "Open menu"
+    },
+    "closeMenuAria": {
+      "it": "Chiudi menu",
+      "en": "Close menu"
+    }
   },
   "categories": [
     {
       "id": "product",
-      "label": { "it": "Product", "en": "Product" }
+      "label": {
+        "it": "Product",
+        "en": "Product"
+      }
     },
     {
       "id": "communication",
-      "label": { "it": "Communication", "en": "Communication" }
+      "label": {
+        "it": "Communication",
+        "en": "Communication"
+      }
     },
     {
       "id": "experimental",
-      "label": { "it": "Experimental", "en": "Experimental" }
+      "label": {
+        "it": "Experimental",
+        "en": "Experimental"
+      }
     }
   ],
   "services": [
     {
       "id": "product-design",
-      "label": { "it": "Product Design", "en": "Product Design" }
+      "label": {
+        "it": "Product Design",
+        "en": "Product Design"
+      }
     },
     {
       "id": "brand-identity",
-      "label": { "it": "Brand Identity", "en": "Brand Identity" }
+      "label": {
+        "it": "Brand Identity",
+        "en": "Brand Identity"
+      }
     },
     {
       "id": "graphic-design",
-      "label": { "it": "Graphic Design", "en": "Graphic Design" }
+      "label": {
+        "it": "Graphic Design",
+        "en": "Graphic Design"
+      }
     },
     {
       "id": "exhibit-design",
-      "label": { "it": "Exhibit Design", "en": "Exhibit Design" }
+      "label": {
+        "it": "Exhibit Design",
+        "en": "Exhibit Design"
+      }
     },
     {
       "id": "visual-research",
-      "label": { "it": "Visual Research", "en": "Visual Research" }
+      "label": {
+        "it": "Visual Research",
+        "en": "Visual Research"
+      }
     }
   ],
   "home": {
@@ -107,46 +152,196 @@
     }
   },
   "works": {
-    "allCategories": { "it": "All", "en": "All" },
+    "allCategories": {
+      "it": "All",
+      "en": "All"
+    },
     "filters": [
-      { "id": "product-design", "label": { "it": "Product Design", "en": "Product Design" } },
-      { "id": "graphic-design", "label": { "it": "Graphic Design", "en": "Graphic Design" } },
-      { "id": "brand-identity", "label": { "it": "Brand Identity", "en": "Brand Identity" } },
-      { "id": "adv", "label": { "it": "Adv", "en": "Adv" } },
-      { "id": "exhibit-design", "label": { "it": "Exhibit Design", "en": "Exhibit Design" } },
-      { "id": "3d", "label": { "it": "3d", "en": "3d" } },
-      { "id": "digital", "label": { "it": "Digital", "en": "Digital" } },
-      { "id": "prototyping", "label": { "it": "Prototyping", "en": "Prototyping" } },
-      { "id": "editorial", "label": { "it": "Editorial", "en": "Editorial" } },
-      { "id": "poster", "label": { "it": "Poster", "en": "Poster" } },
-      { "id": "experimental", "label": { "it": "Experimental", "en": "Experimental" } },
-      { "id": "case-study", "label": { "it": "Case Study", "en": "Case Study" } },
-      { "id": "freelancer", "label": { "it": "Freelancer", "en": "Freelancer" } },
-      { "id": "work-experience", "label": { "it": "Work Experience", "en": "Work Experience" } }
+      {
+        "id": "product-design",
+        "label": {
+          "it": "Product Design",
+          "en": "Product Design"
+        }
+      },
+      {
+        "id": "graphic-design",
+        "label": {
+          "it": "Graphic Design",
+          "en": "Graphic Design"
+        }
+      },
+      {
+        "id": "brand-identity",
+        "label": {
+          "it": "Brand Identity",
+          "en": "Brand Identity"
+        }
+      },
+      {
+        "id": "adv",
+        "label": {
+          "it": "Adv",
+          "en": "Adv"
+        }
+      },
+      {
+        "id": "exhibit-design",
+        "label": {
+          "it": "Exhibit Design",
+          "en": "Exhibit Design"
+        }
+      },
+      {
+        "id": "3d",
+        "label": {
+          "it": "3d",
+          "en": "3d"
+        }
+      },
+      {
+        "id": "digital",
+        "label": {
+          "it": "Digital",
+          "en": "Digital"
+        }
+      },
+      {
+        "id": "prototyping",
+        "label": {
+          "it": "Prototyping",
+          "en": "Prototyping"
+        }
+      },
+      {
+        "id": "editorial",
+        "label": {
+          "it": "Editorial",
+          "en": "Editorial"
+        }
+      },
+      {
+        "id": "poster",
+        "label": {
+          "it": "Poster",
+          "en": "Poster"
+        }
+      },
+      {
+        "id": "experimental",
+        "label": {
+          "it": "Experimental",
+          "en": "Experimental"
+        }
+      },
+      {
+        "id": "case-study",
+        "label": {
+          "it": "Case Study",
+          "en": "Case Study"
+        }
+      },
+      {
+        "id": "freelancer",
+        "label": {
+          "it": "Freelancer",
+          "en": "Freelancer"
+        }
+      },
+      {
+        "id": "work-experience",
+        "label": {
+          "it": "Work Experience",
+          "en": "Work Experience"
+        }
+      }
     ],
-    "allServices": { "it": "Tutti i servizi", "en": "All services" },
-    "searchPlaceholder": { "it": "Cerca per titolo, cliente, anno, tag...", "en": "Search by title, client, year, tags..." },
-    "searchAria": { "it": "Cerca progetti", "en": "Search projects" },
-    "serviceAria": { "it": "Filtra per servizio", "en": "Filter by service" },
-    "resetFilters": { "it": "Reset filtri ✕", "en": "Reset filters ✕" },
-    "countSingular": { "it": "progetto", "en": "project" },
-    "countPlural": { "it": "progetti", "en": "projects" },
-    "emptyState": { "it": "Nessun progetto trovato con i filtri attuali.", "en": "No projects match the current filters." },
-    "workTogether": { "it": "Lavoriamo Insieme", "en": "Work Together" }
+    "allServices": {
+      "it": "Tutti i servizi",
+      "en": "All services"
+    },
+    "searchPlaceholder": {
+      "it": "Cerca per titolo, cliente, anno, tag...",
+      "en": "Search by title, client, year, tags..."
+    },
+    "searchAria": {
+      "it": "Cerca progetti",
+      "en": "Search projects"
+    },
+    "serviceAria": {
+      "it": "Filtra per servizio",
+      "en": "Filter by service"
+    },
+    "resetFilters": {
+      "it": "Reset filtri ✕",
+      "en": "Reset filters ✕"
+    },
+    "countSingular": {
+      "it": "progetto",
+      "en": "project"
+    },
+    "countPlural": {
+      "it": "progetti",
+      "en": "projects"
+    },
+    "emptyState": {
+      "it": "Nessun progetto trovato con i filtri attuali.",
+      "en": "No projects match the current filters."
+    },
+    "workTogether": {
+      "it": "Lavoriamo Insieme",
+      "en": "Work Together"
+    }
   },
   "projectDetail": {
-    "clientLabel": { "it": "Client:", "en": "Client:" },
-    "categoryLabel": { "it": "Category:", "en": "Category:" },
-    "roleLabel": { "it": "Role:", "en": "Role:" },
-    "contextLabel": { "it": "Context:", "en": "Context:" },
-    "teamLabel": { "it": "Team:", "en": "Team:" },
-    "yearLabel": { "it": "Year:", "en": "Year:" },
-    "creditsLabel": { "it": "Credits:", "en": "Credits:" },
-    "seeMoreLabel": { "it": "See more:", "en": "See more:" },
-    "prev": { "it": "Prec", "en": "Prev" },
-    "next": { "it": "Succ", "en": "Next" },
-    "notFoundTitle": { "it": "Progetto non trovato", "en": "Project not found" },
-    "notFoundText": { "it": "Il progetto richiesto non è disponibile. Torna all'[archivio progetti](works.html).", "en": "The requested project is not available. Return to the [works archive](works.html)." }
+    "clientLabel": {
+      "it": "Client:",
+      "en": "Client:"
+    },
+    "categoryLabel": {
+      "it": "Category:",
+      "en": "Category:"
+    },
+    "roleLabel": {
+      "it": "Role:",
+      "en": "Role:"
+    },
+    "contextLabel": {
+      "it": "Context:",
+      "en": "Context:"
+    },
+    "teamLabel": {
+      "it": "Team:",
+      "en": "Team:"
+    },
+    "yearLabel": {
+      "it": "Year:",
+      "en": "Year:"
+    },
+    "creditsLabel": {
+      "it": "Credits:",
+      "en": "Credits:"
+    },
+    "seeMoreLabel": {
+      "it": "See more:",
+      "en": "See more:"
+    },
+    "prev": {
+      "it": "Prec",
+      "en": "Prev"
+    },
+    "next": {
+      "it": "Succ",
+      "en": "Next"
+    },
+    "notFoundTitle": {
+      "it": "Progetto non trovato",
+      "en": "Project not found"
+    },
+    "notFoundText": {
+      "it": "Il progetto richiesto non è disponibile. Torna all'[archivio progetti](works.html).",
+      "en": "The requested project is not available. Return to the [works archive](works.html)."
+    }
   },
   "about": {
     "paragraph1": {
@@ -158,67 +353,148 @@
       "en": "Moving between physical objects and visual systems, I treat every project as a way to express a clear point of view and turn ideas into functional, real-world results."
     },
     "headings": {
-      "experience": { "it": "Esperienze", "en": "Experience" },
-      "education": { "it": "Formazione", "en": "Education" },
-      "language": { "it": "Lingue", "en": "Language" }
+      "experience": {
+        "it": "Esperienze",
+        "en": "Experience"
+      },
+      "education": {
+        "it": "Formazione",
+        "en": "Education"
+      },
+      "language": {
+        "it": "Lingue",
+        "en": "Language"
+      }
     },
     "experiences": [
       {
-        "company": { "it": "Ursus", "en": "Ursus" },
+        "company": {
+          "it": "Ursus",
+          "en": "Ursus"
+        },
         "url": "https://www.ursus.it/",
-        "role": { "it": "Graphic Design", "en": "Graphic Design" },
-        "type": { "it": "Tirocinio", "en": "Internship" },
+        "role": {
+          "it": "Graphic Design",
+          "en": "Graphic Design"
+        },
+        "type": {
+          "it": "Tirocinio",
+          "en": "Internship"
+        },
         "year": "2026"
       },
       {
-        "company": { "it": "Ambienti Sonori", "en": "Ambienti Sonori" },
+        "company": {
+          "it": "Ambienti Sonori",
+          "en": "Ambienti Sonori"
+        },
         "url": "https://www.instagram.com/ambienti.sonori/",
-        "role": { "it": "Product Design", "en": "Product Design" },
-        "type": { "it": "Freelancer", "en": "Freelancer" },
+        "role": {
+          "it": "Product Design",
+          "en": "Product Design"
+        },
+        "type": {
+          "it": "Freelancer",
+          "en": "Freelancer"
+        },
         "year": "2026"
       },
       {
-        "company": { "it": "Ambienti Sonori", "en": "Ambienti Sonori" },
+        "company": {
+          "it": "Ambienti Sonori",
+          "en": "Ambienti Sonori"
+        },
         "url": "https://www.instagram.com/ambienti.sonori/",
-        "role": { "it": "Product Design", "en": "Product Design" },
-        "type": { "it": "Freelancer", "en": "Freelancer" },
+        "role": {
+          "it": "Product Design",
+          "en": "Product Design"
+        },
+        "type": {
+          "it": "Freelancer",
+          "en": "Freelancer"
+        },
         "year": "2025"
       },
       {
-        "company": { "it": "Highsociety", "en": "Highsociety" },
+        "company": {
+          "it": "Highsociety",
+          "en": "Highsociety"
+        },
         "url": "https://www.instagram.com/highsocietyvnc/",
-        "role": { "it": "Product Design", "en": "Product Design" },
-        "type": { "it": "Freelancer", "en": "Freelancer" },
+        "role": {
+          "it": "Product Design",
+          "en": "Product Design"
+        },
+        "type": {
+          "it": "Freelancer",
+          "en": "Freelancer"
+        },
         "year": "2025"
       },
       {
-        "company": { "it": "DC× Cortina Design Weekend", "en": "DC× Cortina Design Weekend" },
+        "company": {
+          "it": "DC× Cortina Design Weekend",
+          "en": "DC× Cortina Design Weekend"
+        },
         "url": "https://www.dolomiticontemporanee.net/22-maggio-2025-scale-trasformative-del-frammento/",
-        "role": { "it": "Exhibit Design", "en": "Exhibit Design" },
-        "type": { "it": "Workshop", "en": "Workshop" },
+        "role": {
+          "it": "Exhibit Design",
+          "en": "Exhibit Design"
+        },
+        "type": {
+          "it": "Workshop",
+          "en": "Workshop"
+        },
         "year": "2025"
       },
       {
-        "company": { "it": "DC× Cortina Design Weekend", "en": "DC× Cortina Design Weekend" },
+        "company": {
+          "it": "DC× Cortina Design Weekend",
+          "en": "DC× Cortina Design Weekend"
+        },
         "url": "https://www.dolomiticontemporanee.net/cortina-design-weekend-formazione-1214-luglio-2024/",
-        "role": { "it": "Exhibit Design", "en": "Exhibit Design" },
-        "type": { "it": "Workshop", "en": "Workshop" },
+        "role": {
+          "it": "Exhibit Design",
+          "en": "Exhibit Design"
+        },
+        "type": {
+          "it": "Workshop",
+          "en": "Workshop"
+        },
         "year": "2024"
       }
     ],
     "education": [
       {
-        "school": { "it": "Scuola Italiana Design (SID) / Padova", "en": "Scuola Italiana Design (SID) / Padova" },
-        "degree": { "it": "Laurea Triennale in Product & Communication Design (2022 – 2025)", "en": "Bachelor Degree in Product & Communication Design (2022 – 2025)" }
+        "school": {
+          "it": "Scuola Italiana Design (SID) / Padova",
+          "en": "Scuola Italiana Design (SID) / Padova"
+        },
+        "degree": {
+          "it": "Laurea Triennale in Product & Communication Design (2022 – 2025)",
+          "en": "Bachelor Degree in Product & Communication Design (2022 – 2025)"
+        }
       },
       {
-        "school": { "it": "Liceo Artistico Statale / Treviso", "en": "Liceo Artistico Statale / Treviso" },
-        "degree": { "it": "Diploma di Maturità in Industrial Design (2017 – 2022)", "en": "High School Diploma in Industrial Design (2017 – 2022)" }
+        "school": {
+          "it": "Liceo Artistico Statale / Treviso",
+          "en": "Liceo Artistico Statale / Treviso"
+        },
+        "degree": {
+          "it": "Diploma di Maturità in Industrial Design (2017 – 2022)",
+          "en": "High School Diploma in Industrial Design (2017 – 2022)"
+        }
       }
     ],
     "languages": [
-      { "it": "Italiano", "en": "Italian" },
-      { "it": "Inglese", "en": "English" }
+      {
+        "it": "Italiano",
+        "en": "Italian"
+      },
+      {
+        "it": "Inglese",
+        "en": "English"
+      }
     ],
     "cta": {
       "it": "Lavoriamo Insieme",
@@ -226,17 +502,29 @@
     }
   },
   "contacts": {
-    "emailLabel": { "it": "Email:", "en": "Email:" },
+    "emailLabel": {
+      "it": "Email:",
+      "en": "Email:"
+    },
     "email": "work.francescobertolo@gmail.com",
-    "phoneLabel": { "it": "Tel:", "en": "Tel:" },
+    "phoneLabel": {
+      "it": "Tel:",
+      "en": "Tel:"
+    },
     "phone": "+39 334 877 9118",
     "socials": [
       {
-        "label": { "it": "Linkedin", "en": "Linkedin" },
+        "label": {
+          "it": "Linkedin",
+          "en": "Linkedin"
+        },
         "url": "https://www.linkedin.com/in/francesco-bertolo-4ba6282b8/"
       },
       {
-        "label": { "it": "Instagram", "en": "Instagram" },
+        "label": {
+          "it": "Instagram",
+          "en": "Instagram"
+        },
         "url": "https://www.instagram.com/francesco.bertolo__/"
       }
     ],
@@ -248,19 +536,31 @@
   "footer": {
     "links": [
       {
-        "label": { "it": "work.francescobertolo@gmail.com", "en": "work.francescobertolo@gmail.com" },
+        "label": {
+          "it": "work.francescobertolo@gmail.com",
+          "en": "work.francescobertolo@gmail.com"
+        },
         "url": "mailto:work.francescobertolo@gmail.com"
       },
       {
-        "label": { "it": "+39 334 877 9118", "en": "+39 334 877 9118" },
+        "label": {
+          "it": "+39 334 877 9118",
+          "en": "+39 334 877 9118"
+        },
         "url": "tel:+393348779118"
       },
       {
-        "label": { "it": "Linkedin", "en": "Linkedin" },
+        "label": {
+          "it": "Linkedin",
+          "en": "Linkedin"
+        },
         "url": "https://www.linkedin.com/in/francesco-bertolo-4ba6282b8/"
       },
       {
-        "label": { "it": "Instagram", "en": "Instagram" },
+        "label": {
+          "it": "Instagram",
+          "en": "Instagram"
+        },
         "url": "https://www.instagram.com/francesco.bertolo__/"
       }
     ]
