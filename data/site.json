@@ -295,19 +295,19 @@
   },
   "projectDetail": {
     "clientLabel": {
-      "it": "Client:",
+      "it": "Cliente:",
       "en": "Client:"
     },
     "categoryLabel": {
-      "it": "Category:",
+      "it": "Categoria:",
       "en": "Category:"
     },
     "roleLabel": {
-      "it": "Role:",
+      "it": "Ruolo:",
       "en": "Role:"
     },
     "contextLabel": {
-      "it": "Context:",
+      "it": "Contesto:",
       "en": "Context:"
     },
     "teamLabel": {
@@ -315,11 +315,11 @@
       "en": "Team:"
     },
     "yearLabel": {
-      "it": "Year:",
+      "it": "Anno:",
       "en": "Year:"
     },
     "creditsLabel": {
-      "it": "Credits:",
+      "it": "Crediti:",
       "en": "Credits:"
     },
     "seeMoreLabel": {
