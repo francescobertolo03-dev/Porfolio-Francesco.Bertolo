@@ -1077,10 +1077,16 @@
     state.pendingAssets.clear();
   }
 
+  function isImageFile(file) {
+    if (!file) return false;
+    if (file.type && file.type.startsWith('image/')) return true;
+    return /\.(webp|png|jpe?g|gif|bmp|avif|svg)$/i.test(file.name || '');
+  }
+
   function compressImageToWebP(file) {
     return new Promise((resolve, reject) => {
-      if (!file || !file.type || !file.type.startsWith('image/')) {
-        reject(new Error('Seleziona un file immagine valido.'));
+      if (!isImageFile(file)) {
+        reject(new Error('Seleziona un file immagine valido (.webp, .png, .jpg).'));
         return;
       }
 
@@ -2313,7 +2319,7 @@
 
   function convertImageToFaviconPng(file) {
     return new Promise((resolve, reject) => {
-      if (!file || !file.type || !file.type.startsWith('image/')) {
+      if (!isImageFile(file)) {
         reject(new Error('Seleziona un file immagine valido (.png, .jpg, .webp).'));
         return;
       }
