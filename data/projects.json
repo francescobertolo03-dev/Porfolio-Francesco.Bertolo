@@ -21,7 +21,7 @@
     "cover": "./assets/projects/multi-3-5/rebder-madda-197.webp",
     "coverVideo": "./assets/projects/multi-3-5/registrazione-dello-schermo-2024-12-18-192213.mp4",
     "coverVideoAudio": false,
-    "heroMedia": "./assets/projects/multi-3-5/img-6832.webp",
+    "heroMedia": "",
     "heroMediaAudio": false,
     "hoverSlides": [],
     "categories": [
@@ -194,7 +194,7 @@
             }
           },
           {
-            "src": "./assets/projects/multi-3-5/img-6803.webp",
+            "src": "./assets/projects/multi-3-5/img-6832.webp",
             "alt": {
               "it": "",
               "en": ""
