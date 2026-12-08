@@ -84,6 +84,7 @@
     },
     collapsedBlocks: new Set(),
     pendingAssets: new Map(), // jsonPath -> { jsonPath, repoPath, blob, base64, objectUrl, sizeKB, originalSizeKB, width, height }
+    publishedCache: new Map(), // jsonPath -> objectUrl (keeps preview working during GitHub Pages 30-60s rebuild)
     isDirty: false,
     preview: {
       open: false,
@@ -280,11 +281,24 @@
     if (state.pendingAssets.has(normalizedDot)) {
       return state.pendingAssets.get(normalizedDot).objectUrl;
     }
+    if (state.publishedCache.has(trimmed)) {
+      return state.publishedCache.get(trimmed);
+    }
+    if (state.publishedCache.has(normalizedDot)) {
+      return state.publishedCache.get(normalizedDot);
+    }
     if (/^https?:\/\//i.test(trimmed)) {
       return trimmed;
     }
     const repoPath = toRepoPath(trimmed);
     return new URL(repoPath, getSiteRootUrl()).href;
+  }
+
+  function getRawGithubFallbackUrl(src) {
+    if (!state.auth || !state.auth.owner || !state.auth.repo) return '';
+    const repoPath = toRepoPath(src);
+    if (!repoPath) return '';
+    return `https://raw.githubusercontent.com/${encodeURIComponent(state.auth.owner)}/${encodeURIComponent(state.auth.repo)}/${encodeURIComponent(state.auth.branch)}/${encodeRepoPath(repoPath)}`;
   }
 
   function showToast(message, type) {
@@ -1049,6 +1063,8 @@
     }
     clearStoredAuth();
     clearPendingAssets();
+    state.publishedCache.forEach((url) => URL.revokeObjectURL(url));
+    state.publishedCache.clear();
     state.auth.token = '';
     state.auth.userLogin = '';
     state.site = null;
@@ -1572,6 +1588,14 @@
           alt: 'Anteprima immagine',
         });
         img.addEventListener('error', () => {
+          if (!img.dataset.rawTried && !/^https?:\/\//i.test(val)) {
+            const rawUrl = getRawGithubFallbackUrl(val);
+            if (rawUrl) {
+              img.dataset.rawTried = 'true';
+              img.src = rawUrl;
+              return;
+            }
+          }
           previewBox.innerHTML = '';
           previewBox.appendChild(el('span', { text: 'Non trovata' }));
         });
@@ -5556,7 +5580,9 @@
           `assets(admin): upload ${asset.repoPath}`,
           existingSha
         );
-        URL.revokeObjectURL(asset.objectUrl);
+        if (asset.objectUrl) {
+          state.publishedCache.set(asset.jsonPath, asset.objectUrl);
+        }
         state.pendingAssets.delete(asset.jsonPath);
       }
 
@@ -5615,27 +5641,24 @@
    * LIVE PREVIEW (USING ../css/style.css & ../js/renderer.js)
    * ========================================================================== */
   function replacePendingMediaSrcInHtml(html) {
-    if (!state.pendingAssets.size) return html;
+    if (!state.pendingAssets.size && !state.publishedCache.size) return html;
     const temp = document.createElement('div');
     temp.innerHTML = html;
+    const resolveLocal = (attrVal) => {
+      if (!attrVal) return null;
+      const norm = `./${toRepoPath(attrVal)}`;
+      const pending = state.pendingAssets.get(attrVal) || state.pendingAssets.get(norm);
+      if (pending) return pending.objectUrl;
+      return state.publishedCache.get(attrVal) || state.publishedCache.get(norm) || null;
+    };
     temp.querySelectorAll('img, video').forEach((mediaEl) => {
-      const attrSrc = mediaEl.getAttribute('src');
-      if (attrSrc) {
-        const pending =
-          state.pendingAssets.get(attrSrc) ||
-          state.pendingAssets.get(`./${toRepoPath(attrSrc)}`);
-        if (pending) {
-          mediaEl.setAttribute('src', pending.objectUrl);
-        }
+      const resolvedSrc = resolveLocal(mediaEl.getAttribute('src'));
+      if (resolvedSrc) {
+        mediaEl.setAttribute('src', resolvedSrc);
       }
-      const attrPoster = mediaEl.getAttribute('poster');
-      if (attrPoster) {
-        const pendingPoster =
-          state.pendingAssets.get(attrPoster) ||
-          state.pendingAssets.get(`./${toRepoPath(attrPoster)}`);
-        if (pendingPoster) {
-          mediaEl.setAttribute('poster', pendingPoster.objectUrl);
-        }
+      const resolvedPoster = resolveLocal(mediaEl.getAttribute('poster'));
+      if (resolvedPoster) {
+        mediaEl.setAttribute('poster', resolvedPoster);
       }
     });
     return temp.innerHTML;
