@@ -255,10 +255,10 @@
       "en": "Personal Research"
     },
     "year": "2025",
-    "cover": "",
+    "cover": "./assets/projects/sottosuola/img-6801.webp",
     "coverVideo": "",
     "coverVideoAudio": false,
-    "heroMedia": "",
+    "heroMedia": "./assets/projects/sottosuola/img-6803.webp",
     "heroMediaAudio": false,
     "hoverSlides": [],
     "categories": [
