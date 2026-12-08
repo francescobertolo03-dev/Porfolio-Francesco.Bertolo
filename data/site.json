@@ -73,21 +73,21 @@
     {
       "id": "product",
       "label": {
-        "it": "Product",
+        "it": "Prodotto",
         "en": "Product"
       }
     },
     {
       "id": "communication",
       "label": {
-        "it": "Communication",
+        "it": "Comunicazione",
         "en": "Communication"
       }
     },
     {
       "id": "experimental",
       "label": {
-        "it": "Experimental",
+        "it": "Sperimentale",
         "en": "Experimental"
       }
     }
@@ -202,21 +202,21 @@
       {
         "id": "digital",
         "label": {
-          "it": "Digital",
+          "it": "Digitale",
           "en": "Digital"
         }
       },
       {
         "id": "prototyping",
         "label": {
-          "it": "Prototyping",
+          "it": "Prototipazione",
           "en": "Prototyping"
         }
       },
       {
         "id": "editorial",
         "label": {
-          "it": "Editorial",
+          "it": "Editoriale",
           "en": "Editorial"
         }
       },
@@ -230,14 +230,14 @@
       {
         "id": "experimental",
         "label": {
-          "it": "Experimental",
+          "it": "Sperimentale",
           "en": "Experimental"
         }
       },
       {
         "id": "case-study",
         "label": {
-          "it": "Case Study",
+          "it": "Casi Studio",
           "en": "Case Study"
         }
       },
@@ -251,7 +251,7 @@
       {
         "id": "work-experience",
         "label": {
-          "it": "Work Experience",
+          "it": "Esperienze Lavorative",
           "en": "Work Experience"
         }
       }
