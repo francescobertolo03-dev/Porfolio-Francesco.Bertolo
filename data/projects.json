@@ -3004,7 +3004,7 @@
           "en": ""
         },
         "text": {
-          "it": "Il multistrato di betulla da 18 mm controlla le vibrazioni del cabinet, mentre le trombe stampate in 3D aggiungono micro-irregolarità tattili che scaldano la dispersione sonora.",
+          "it": "Il multistrato di betulla da 18 mm controlla le vibrazioni del cabinet, mentre le trombe stampate in 3D aggiungono micro irregolarità tattili che scaldano la dispersione sonora.",
           "en": "18 mm birch plywood dampens cabinet resonances, while 3D printed horns introduce subtle surface micro irregularities that shape a warmer, less clinical sound dispersion."
         },
         "layout": {
@@ -3074,22 +3074,6 @@
         "layout": {
           "width": "wide",
           "spacing": "small"
-        }
-      },
-      {
-        "type": "text",
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "Il lavoro ha coperto ricerca acustica, modellazione 3D, stampa additiva delle trombe e costruzione del cabinet, portando al prototipo di impianto a tre vie.",
-          "en": "The work covered acoustic research, 3D modeling, additive horn printing, and cabinet fabrication, delivering a three way custom sound system prototype."
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "textAlign": "left"
         }
       },
       {
