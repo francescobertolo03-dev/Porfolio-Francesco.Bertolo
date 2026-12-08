@@ -163,7 +163,7 @@
      ---------------------------------------- */
   function initHoverSlideshow() {
     const hoverContainers = document.querySelectorAll(
-      '.project__image[data-hover="true"], .project-detail__hero-image[data-hover="true"]'
+      '.project__image[data-hover="true"], .works-grid__image[data-hover="true"], .project-detail__hero-image[data-hover="true"]'
     );
     if (!hoverContainers.length) return;
 
@@ -646,7 +646,7 @@
           <article class="works-grid__item is-visible" data-anim="fade-up">
             <a href="${href}" class="works-grid__image-link">
               <div class="works-grid__image" data-hover="true">
-                ${renderStaticCoverMedia(p, idx + 1, 'works-grid__placeholder')}
+                ${renderCardMedia(p, idx + 1, 'works-grid__placeholder')}
               </div>
             </a>
             <div class="works-grid__info">
