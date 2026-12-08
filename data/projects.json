@@ -303,7 +303,7 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "./assets/projects/sottosuola/rebder-madda-198.webp",
+        "src": "./assets/projects/sottosuola/img-6803.webp",
         "alt": {
           "it": "Sottosuola [Research] vista principale",
           "en": "Sottosuola [Research] main view"
@@ -320,7 +320,7 @@
       },
       {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/sottosuola/img-6803.webp",
         "alt": {
           "it": "Sottosuola [Research] dettaglio costruttivo",
           "en": "Sottosuola [Research] construction detail"
