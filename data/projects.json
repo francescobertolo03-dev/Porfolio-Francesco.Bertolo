@@ -255,10 +255,10 @@
       "en": "Personal Research"
     },
     "year": "2025",
-    "cover": "./assets/projects/sottosuola/img-6801.webp",
+    "cover": "./assets/projects/sottosuola/images-8.webp",
     "coverVideo": "",
     "coverVideoAudio": false,
-    "heroMedia": "./assets/projects/sottosuola/img-6803.webp",
+    "heroMedia": "./assets/projects/sottosuola/whatsapp-image-2026-12-03-at-14-35-41.webp",
     "heroMediaAudio": false,
     "hoverSlides": [],
     "categories": [
@@ -303,7 +303,7 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/sottosuola/rebder-madda-198.webp",
         "alt": {
           "it": "Sottosuola [Research] vista principale",
           "en": "Sottosuola [Research] main view"
