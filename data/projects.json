@@ -496,10 +496,10 @@
       "en": "Ursus Cycling"
     },
     "year": "2024",
-    "cover": "",
+    "cover": "./assets/projects/ursus/backassemblyflange.webp",
     "coverVideo": "",
     "coverVideoAudio": false,
-    "heroMedia": "",
+    "heroMedia": "./assets/projects/ursus/img-6803.webp",
     "heroMediaAudio": false,
     "hoverSlides": [],
     "categories": [
