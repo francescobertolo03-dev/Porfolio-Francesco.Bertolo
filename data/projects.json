@@ -2,7 +2,7 @@
   {
     "id": "multi-3-5",
     "slug": "multi-3-5",
-    "status": "published",
+    "status": "draft",
     "featured": true,
     "order": 1,
     "title": {
@@ -239,7 +239,7 @@
   {
     "id": "sottosuola",
     "slug": "sottosuola",
-    "status": "published",
+    "status": "draft",
     "featured": true,
     "order": 2,
     "title": {
@@ -1994,8 +1994,8 @@
       }
     },
     "credits": {
-      "it": " Fornea Beatrice\nGostini Alessandro\nTagliapietra Tommaso\nTonietto Giovanni\n",
-      "en": "Adv, Poster, Brand Identity"
+      "it": "Fornea Beatrice, Gostini Alessandro, Tagliapietra Tommaso, Tonietto Giovanni\n",
+      "en": "Fornea Beatrice, Gostini Alessandro, Tagliapietra Tommaso, Tonietto Giovanni\n"
     },
     "seeMore": [
       {
@@ -3147,7 +3147,7 @@
   {
     "id": "traforo-belts",
     "slug": "traforo-belts",
-    "status": "published",
+    "status": "draft",
     "featured": false,
     "order": 14,
     "title": {
