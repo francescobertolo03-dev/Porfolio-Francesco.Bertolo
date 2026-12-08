@@ -252,6 +252,16 @@
     return clean ? `./${clean}` : '';
   }
 
+  function normalizeMediaJsonPath(raw) {
+    const val = String(raw || '').trim();
+    if (!val) return '';
+    if (/^https?:\/\//i.test(val)) return val;
+    if (/^\/(assets|img)\//i.test(val)) return '.' + val;
+    if (/^\.\.\/(assets|img)\//i.test(val)) return './' + val.slice(3);
+    if (/^(assets|img)\//i.test(val)) return './' + val;
+    return val;
+  }
+
   function getSiteRootUrl() {
     let href = window.location.href.split('#')[0].split('?')[0];
     if (/\/admin$/i.test(href)) {
@@ -707,12 +717,12 @@
       subtitle: ensureBi(p.subtitle),
       client: ensureBi(p.client),
       year: String(p.year != null ? p.year : new Date().getFullYear()),
-      cover: String(p.cover || ''),
-      coverVideo: String(p.coverVideo || ''),
+      cover: normalizeMediaJsonPath(p.cover),
+      coverVideo: normalizeMediaJsonPath(p.coverVideo),
       coverVideoAudio: Boolean(p.coverVideoAudio),
-      heroMedia: String(p.heroMedia || ''),
+      heroMedia: normalizeMediaJsonPath(p.heroMedia),
       heroMediaAudio: Boolean(p.heroMediaAudio),
-      hoverSlides: Array.isArray(p.hoverSlides) ? p.hoverSlides.map((s) => String(s || '')) : [],
+      hoverSlides: Array.isArray(p.hoverSlides) ? p.hoverSlides.map((s) => normalizeMediaJsonPath(s)) : [],
       categories: Array.isArray(p.categories) ? p.categories.map((c) => String(c)) : [],
       service: String(p.service || ''),
       searchFilters: Array.isArray(p.searchFilters) ? p.searchFilters.map((f) => String(f)) : [],
@@ -1145,9 +1155,12 @@
     const usedPaths = new Set(state.pendingAssets.keys());
     state.projects.forEach((p) => {
       if (p.cover) usedPaths.add(p.cover);
+      if (p.coverVideo) usedPaths.add(p.coverVideo);
+      if (p.heroMedia) usedPaths.add(p.heroMedia);
       (p.hoverSlides || []).forEach((hs) => usedPaths.add(hs));
       (p.blocks || []).forEach((b) => {
         if (b.src) usedPaths.add(b.src);
+        if (b.poster) usedPaths.add(b.poster);
         if (Array.isArray(b.items)) {
           b.items.forEach((it) => {
             if (it && it.src) usedPaths.add(it.src);
@@ -1604,9 +1617,15 @@
     }
 
     pathInput.addEventListener('input', () => {
-      setSrc(pathInput.value.trim());
+      const normalized = normalizeMediaJsonPath(pathInput.value);
+      setSrc(normalized);
       markDirty(true);
       refreshPreviewAndMeta();
+    });
+    pathInput.addEventListener('blur', () => {
+      const normalized = normalizeMediaJsonPath(pathInput.value);
+      pathInput.value = normalized;
+      setSrc(normalized);
     });
 
     fileInput.addEventListener('change', () => {
@@ -1655,10 +1674,64 @@
       ? el('div', { className: 'field__label', text: label })
       : null;
 
+    const browseGithubSelect = el('select', { className: 'select select--sm', hidden: true });
+    browseGithubSelect.addEventListener('change', () => {
+      if (!browseGithubSelect.value) return;
+      setSrc(browseGithubSelect.value);
+      pathInput.value = browseGithubSelect.value;
+      markDirty(true);
+      refreshPreviewAndMeta();
+    });
+
+    const browseGithubBtn = el('button', {
+      type: 'button',
+      className: 'btn btn--ghost btn--xs',
+      text: 'Scegli da GitHub',
+      title: 'Elenca i file già presenti su GitHub in assets/',
+      onClick: async () => {
+        browseGithubBtn.disabled = true;
+        browseGithubBtn.textContent = 'Caricamento...';
+        try {
+          const { owner, repo, branch } = state.auth;
+          const slug = slugify(getSlug()) || 'project';
+          const dirs = [`assets/projects/${slug}`, 'assets'];
+          const files = [];
+          for (const dir of dirs) {
+            try {
+              const res = await githubRequest(
+                `${GITHUB_API}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeRepoPath(dir)}?ref=${encodeURIComponent(branch)}`
+              );
+              if (Array.isArray(res)) {
+                res.forEach((entry) => {
+                  if (entry && entry.type === 'file' && /\.(webp|png|jpe?g|gif|svg)$/i.test(entry.name)) {
+                    files.push(`./${entry.path}`);
+                  }
+                });
+              }
+            } catch (_) {}
+          }
+          browseGithubSelect.innerHTML = '';
+          if (!files.length) {
+            browseGithubSelect.appendChild(el('option', { value: '', text: 'Nessuna immagine trovata su GitHub' }));
+          } else {
+            browseGithubSelect.appendChild(el('option', { value: '', text: `— Seleziona da GitHub (${files.length}) —` }));
+            files.forEach((fp) => {
+              browseGithubSelect.appendChild(el('option', { value: fp, text: fp }));
+            });
+          }
+          browseGithubSelect.hidden = false;
+        } finally {
+          browseGithubBtn.disabled = false;
+          browseGithubBtn.textContent = 'Scegli da GitHub';
+        }
+      },
+    });
+
     const mainRow = el('div', { className: 'uploader__main' }, [
       previewBox,
       el('div', { className: 'uploader__controls' }, [
-        el('div', { className: 'btn-group' }, [uploadBtn, clearBtn]),
+        el('div', { className: 'btn-group' }, [uploadBtn, browseGithubBtn, clearBtn]),
+        browseGithubSelect,
         pathInput,
         metaRow,
       ]),
