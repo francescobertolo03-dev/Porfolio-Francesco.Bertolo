@@ -2681,7 +2681,7 @@
     "cover": "./assets/projects/816-custom/frontassembly.webp",
     "coverVideo": "",
     "coverVideoAudio": false,
-    "heroMedia": "./assets/projects/816-custom/img-6803-2.webp",
+    "heroMedia": "./assets/projects/816-custom/img-6803.webp",
     "heroMediaAudio": false,
     "hoverSlides": [],
     "categories": [
@@ -2730,7 +2730,7 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/816-custom/img-6868.webp",
         "alt": {
           "it": "816 custom — Ambienti Sonori vista principale",
           "en": "816 custom — Ambienti Sonori main view"
@@ -2747,7 +2747,7 @@
       },
       {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/816-custom/img-6839.webp",
         "alt": {
           "it": "816 custom — Ambienti Sonori dettaglio costruttivo",
           "en": "816 custom — Ambienti Sonori construction detail"
@@ -2783,7 +2783,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "",
+            "src": "./assets/projects/816-custom/img-6952.webp",
             "alt": {
               "it": "816 custom — Ambienti Sonori modulo A",
               "en": "816 custom — Ambienti Sonori module A"
@@ -2794,7 +2794,7 @@
             }
           },
           {
-            "src": "",
+            "src": "./assets/projects/816-custom/img-6905.webp",
             "alt": {
               "it": "816 custom — Ambienti Sonori modulo B",
               "en": "816 custom — Ambienti Sonori module B"
@@ -2815,21 +2815,21 @@
         "type": "special",
         "items": [
           {
-            "src": "",
+            "src": "./assets/projects/816-custom/img-6841.webp",
             "alt": {
               "it": "816 custom — Ambienti Sonori dettaglio 1",
               "en": "816 custom — Ambienti Sonori detail 1"
             }
           },
           {
-            "src": "",
+            "src": "./assets/projects/816-custom/img-6852.webp",
             "alt": {
               "it": "816 custom — Ambienti Sonori dettaglio 2",
               "en": "816 custom — Ambienti Sonori detail 2"
             }
           },
           {
-            "src": "",
+            "src": "./assets/projects/816-custom/img-6805.webp",
             "alt": {
               "it": "816 custom — Ambienti Sonori vista verticale",
               "en": "816 custom — Ambienti Sonori tall view"
