@@ -49,8 +49,17 @@
       return null;
     }
 
+    let normalizedHref = trimmed;
+    if (/^\/(assets|img|data)\//i.test(normalizedHref)) {
+      normalizedHref = '.' + normalizedHref;
+    } else if (/^\.\.\/(assets|img|data)\//i.test(normalizedHref)) {
+      normalizedHref = './' + normalizedHref.slice(3);
+    } else if (/^(assets|img)\//i.test(normalizedHref)) {
+      normalizedHref = './' + normalizedHref;
+    }
+
     return {
-      href: trimmed,
+      href: normalizedHref,
       isExternal: isHttp,
     };
   }
@@ -210,7 +219,7 @@
       mediaEl = renderVideoElement(item, lang);
     } else {
       mediaEl = safeMedia
-        ? `<div class="project-block__media"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}" loading="lazy"></div>`
+        ? `<div class="project-block__media"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}" loading="lazy" onerror="this.style.display='none'"></div>`
         : '<div class="project-block__media"><div class="project-detail__gallery-placeholder"></div></div>';
     }
 
@@ -260,7 +269,7 @@
             return `<div class="project-block__media ${extraClass}"><video src="${escapeHtml(safeMedia.href)}" autoplay loop muted playsinline preload="metadata" aria-label="${alt}"></video></div>`;
           }
           if (safeMedia) {
-            return `<div class="project-block__media ${extraClass}"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}" loading="lazy"></div>`;
+            return `<div class="project-block__media ${extraClass}"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}" loading="lazy" onerror="this.style.display='none'"></div>`;
           }
           return `<div class="project-detail__gallery-placeholder ${extraClass}"></div>`;
         };

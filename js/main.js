@@ -456,11 +456,11 @@
         ? [coverSrc, ...slides]
             .map(
               (src, idx) =>
-                `<div class="project__slide${idx === 0 ? ' is-active' : ''}"><img src="${esc(src)}" alt="${altText}" loading="lazy"></div>`
+                `<div class="project__slide${idx === 0 ? ' is-active' : ''}"><img src="${esc(src)}" alt="${altText}" loading="lazy" onerror="this.style.display='none'"></div>`
             )
             .join('')
         : '';
-      return `<img src="${esc(coverSrc)}" alt="${altText}" loading="lazy">${slidesHtml}${videoHtml}`;
+      return `<img src="${esc(coverSrc)}" alt="${altText}" loading="lazy" onerror="this.style.display='none'">${slidesHtml}${videoHtml}`;
     }
 
     return `<div class="${placeholderClass}">${indexNumber}</div>${videoHtml}`;
@@ -475,7 +475,7 @@
   function renderStaticCoverMedia(project, indexNumber, placeholderClass) {
     const coverSrc = sanitizeMediaUrl(project.cover);
     if (coverSrc) {
-      return `<img src="${esc(coverSrc)}" alt="${esc(t(project.title))}" loading="lazy">`;
+      return `<img src="${esc(coverSrc)}" alt="${esc(t(project.title))}" loading="lazy" onerror="this.style.display='none'">`;
     }
     return `<div class="${placeholderClass}">${indexNumber}</div>`;
   }
@@ -493,7 +493,7 @@
         : '';
       return `<video src="${esc(heroSrc)}" autoplay loop muted playsinline preload="metadata"${wantHeroAudio ? ' data-audio="true"' : ''} aria-label="${altText}"></video>${btnHtml}`;
     }
-    return `<img src="${esc(heroSrc)}" alt="${esc(t(project.title))}" loading="eager">`;
+    return `<img src="${esc(heroSrc)}" alt="${esc(t(project.title))}" loading="eager" onerror="this.style.display='none'">`;
   }
 
   /* ----------------------------------------
