@@ -1684,11 +1684,256 @@
     ]
   },
   {
+    "id": "816-custom",
+    "slug": "816-custom",
+    "status": "published",
+    "featured": false,
+    "order": 8,
+    "title": {
+      "it": "816 Custom",
+      "en": "816 Custom"
+    },
+    "subtitle": {
+      "it": "Sviluppato come impianto audio su misura, 816 custom esplora un'alternativa alla standardizzazione sonora moderna attraverso un'architettura acustica ispirata alla tradizione vintage. Il concept abbina midbass a caricamento posteriore o a tromba ripiegata, noti per chiarezza, dinamica e direttività controllata su voci e strumenti, a trombe multicellulari e bassi caricati a tromba.",
+      "en": "Developed as a bespoke sound system, 816 custom challenges modern audio standardization through an acoustic architecture inspired by vintage tradition. The concept pairs rear loaded or folded horn midbass drivers, known for clear, dynamic vocals and instruments with controlled directivity, with multicell horns and horn loaded low frequencies."
+    },
+    "client": {
+      "it": "Ambienti Sonori",
+      "en": "Ambienti Sonori"
+    },
+    "year": "2025",
+    "cover": "",
+    "coverVideo": "",
+    "coverVideoAudio": false,
+    "heroMedia": "",
+    "heroMediaAudio": false,
+    "hoverSlides": [],
+    "categories": [
+      "product"
+    ],
+    "service": "product-design",
+    "searchFilters": [
+      "product-design",
+      "prototyping",
+      "freelancer",
+      "3d"
+    ],
+    "tags": [
+      {
+        "it": "acustica",
+        "en": "acoustics"
+      },
+      {
+        "it": "legno",
+        "en": "timber"
+      },
+      {
+        "it": "freelance",
+        "en": "freelancer"
+      }
+    ],
+    "meta": {
+      "roleOrCourse": {
+        "it": "Product Design / 3d / Prototipazione",
+        "en": "Product Design / 3d / Prototyping"
+      },
+      "context": {
+        "it": "Freelance",
+        "en": "Freelance"
+      },
+      "team": {
+        "it": "Solo",
+        "en": "Solo"
+      }
+    },
+    "credits": {
+      "it": "Massimo Santi, Isolani Srl, Federico Composella",
+      "en": "Massimo Santi\nIsolani Srl\nFederico Composella"
+    },
+    "seeMore": [],
+    "blocks": [
+      {
+        "type": "image-single",
+        "src": "",
+        "alt": {
+          "it": "816 custom — Ambienti Sonori vista principale",
+          "en": "816 custom — Ambienti Sonori main view"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "",
+        "alt": {
+          "it": "816 custom — Ambienti Sonori dettaglio costruttivo",
+          "en": "816 custom — Ambienti Sonori construction detail"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "text",
+        "label": {
+          "it": "",
+          "en": ""
+        },
+        "text": {
+          "it": "Il multistrato di betulla da 18 mm controlla le vibrazioni del cabinet, mentre le trombe stampate in 3D aggiungono micro irregolarità tattili che scaldano la dispersione sonora.",
+          "en": "18 mm birch plywood dampens cabinet resonances, while 3D printed horns introduce subtle surface micro irregularities that shape a warmer, less clinical sound dispersion."
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "textAlign": "left"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "",
+            "alt": {
+              "it": "816 custom — Ambienti Sonori modulo A",
+              "en": "816 custom — Ambienti Sonori module A"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "",
+            "alt": {
+              "it": "816 custom — Ambienti Sonori modulo B",
+              "en": "816 custom — Ambienti Sonori module B"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "7-8"
+        }
+      },
+      {
+        "type": "special",
+        "items": [
+          {
+            "src": "",
+            "alt": {
+              "it": "816 custom — Ambienti Sonori dettaglio 1",
+              "en": "816 custom — Ambienti Sonori detail 1"
+            }
+          },
+          {
+            "src": "",
+            "alt": {
+              "it": "816 custom — Ambienti Sonori dettaglio 2",
+              "en": "816 custom — Ambienti Sonori detail 2"
+            }
+          },
+          {
+            "src": "",
+            "alt": {
+              "it": "816 custom — Ambienti Sonori vista verticale",
+              "en": "816 custom — Ambienti Sonori tall view"
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 3,
+        "items": [
+          {
+            "src": "",
+            "alt": {
+              "it": "816 custom — Ambienti Sonori vista 1",
+              "en": "816 custom — Ambienti Sonori view 1"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "",
+            "alt": {
+              "it": "816 custom — Ambienti Sonori vista 2",
+              "en": "816 custom — Ambienti Sonori view 2"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "",
+            "alt": {
+              "it": "816 custom — Ambienti Sonori vista 3",
+              "en": "816 custom — Ambienti Sonori view 3"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "9-16"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "",
+        "alt": {
+          "it": "816 custom — Ambienti Sonori vista finale",
+          "en": "816 custom — Ambienti Sonori final view"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "none",
+          "aspectRatio": "16-9"
+        }
+      }
+    ]
+  },
+  {
     "id": "la-voce-del-sid",
     "slug": "la-voce-del-sid",
     "status": "published",
     "featured": false,
-    "order": 8,
+    "order": 9,
     "title": {
       "it": "La voce del Sid",
       "en": "La voce del Sid"
@@ -1943,7 +2188,7 @@
     "slug": "texture-research",
     "status": "published",
     "featured": false,
-    "order": 9,
+    "order": 10,
     "title": {
       "it": "Texture Research",
       "en": "Texture Research"
@@ -2183,7 +2428,7 @@
     "slug": "area-ecotonale",
     "status": "published",
     "featured": false,
-    "order": 10,
+    "order": 11,
     "title": {
       "it": "Area Ecotonale",
       "en": "Area Ecotonale"
@@ -2424,7 +2669,7 @@
     "slug": "cx-01",
     "status": "published",
     "featured": false,
-    "order": 11,
+    "order": 12,
     "title": {
       "it": "CX-01",
       "en": "CX-01"
@@ -2646,251 +2891,6 @@
         "alt": {
           "it": "CX-01 vista finale",
           "en": "CX-01 final view"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "none",
-          "aspectRatio": "16-9"
-        }
-      }
-    ]
-  },
-  {
-    "id": "816-custom",
-    "slug": "816-custom",
-    "status": "published",
-    "featured": false,
-    "order": 12,
-    "title": {
-      "it": "816 Custom",
-      "en": "816 Custom"
-    },
-    "subtitle": {
-      "it": "Sviluppato come impianto audio su misura, 816 custom esplora un'alternativa alla standardizzazione sonora moderna attraverso un'architettura acustica ispirata alla tradizione vintage. Il concept abbina midbass a caricamento posteriore o a tromba ripiegata, noti per chiarezza, dinamica e direttività controllata su voci e strumenti, a trombe multicellulari e bassi caricati a tromba.",
-      "en": "Developed as a bespoke sound system, 816 custom challenges modern audio standardization through an acoustic architecture inspired by vintage tradition. The concept pairs rear loaded or folded horn midbass drivers, known for clear, dynamic vocals and instruments with controlled directivity, with multicell horns and horn loaded low frequencies."
-    },
-    "client": {
-      "it": "Ambienti Sonori",
-      "en": "Ambienti Sonori"
-    },
-    "year": "2025",
-    "cover": "./assets/projects/816-custom/frontassembly.webp",
-    "coverVideo": "",
-    "coverVideoAudio": false,
-    "heroMedia": "./assets/projects/816-custom/img-6905.webp",
-    "heroMediaAudio": false,
-    "hoverSlides": [],
-    "categories": [
-      "product"
-    ],
-    "service": "product-design",
-    "searchFilters": [
-      "product-design",
-      "prototyping",
-      "freelancer",
-      "3d"
-    ],
-    "tags": [
-      {
-        "it": "acustica",
-        "en": "acoustics"
-      },
-      {
-        "it": "legno",
-        "en": "timber"
-      },
-      {
-        "it": "freelance",
-        "en": "freelancer"
-      }
-    ],
-    "meta": {
-      "roleOrCourse": {
-        "it": "Product Design / 3d / Prototipazione",
-        "en": "Product Design / 3d / Prototyping"
-      },
-      "context": {
-        "it": "Freelance",
-        "en": "Freelance"
-      },
-      "team": {
-        "it": "Solo",
-        "en": "Solo"
-      }
-    },
-    "credits": {
-      "it": "Massimo Santi, Isolani Srl, Federico Composella",
-      "en": "Massimo Santi\nIsolani Srl\nFederico Composella"
-    },
-    "seeMore": [],
-    "blocks": [
-      {
-        "type": "image-single",
-        "src": "./assets/projects/816-custom/img-6868.webp",
-        "alt": {
-          "it": "816 custom — Ambienti Sonori vista principale",
-          "en": "816 custom — Ambienti Sonori main view"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "./assets/projects/816-custom/img-6839.webp",
-        "alt": {
-          "it": "816 custom — Ambienti Sonori dettaglio costruttivo",
-          "en": "816 custom — Ambienti Sonori construction detail"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "text",
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "Il multistrato di betulla da 18 mm controlla le vibrazioni del cabinet, mentre le trombe stampate in 3D aggiungono micro irregolarità tattili che scaldano la dispersione sonora.",
-          "en": "18 mm birch plywood dampens cabinet resonances, while 3D printed horns introduce subtle surface micro irregularities that shape a warmer, less clinical sound dispersion."
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "textAlign": "left"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 2,
-        "items": [
-          {
-            "src": "./assets/projects/816-custom/img-6952.webp",
-            "alt": {
-              "it": "816 custom — Ambienti Sonori modulo A",
-              "en": "816 custom — Ambienti Sonori module A"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "./assets/projects/816-custom/img-6905.webp",
-            "alt": {
-              "it": "816 custom — Ambienti Sonori modulo B",
-              "en": "816 custom — Ambienti Sonori module B"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "7-8"
-        }
-      },
-      {
-        "type": "special",
-        "items": [
-          {
-            "src": "./assets/projects/816-custom/img-6841.webp",
-            "alt": {
-              "it": "816 custom — Ambienti Sonori dettaglio 1",
-              "en": "816 custom — Ambienti Sonori detail 1"
-            }
-          },
-          {
-            "src": "./assets/projects/816-custom/img-6852.webp",
-            "alt": {
-              "it": "816 custom — Ambienti Sonori dettaglio 2",
-              "en": "816 custom — Ambienti Sonori detail 2"
-            }
-          },
-          {
-            "src": "./assets/projects/816-custom/img-6834.webp",
-            "alt": {
-              "it": "816 custom — Ambienti Sonori vista verticale",
-              "en": "816 custom — Ambienti Sonori tall view"
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 3,
-        "items": [
-          {
-            "src": "",
-            "alt": {
-              "it": "816 custom — Ambienti Sonori vista 1",
-              "en": "816 custom — Ambienti Sonori view 1"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "816 custom — Ambienti Sonori vista 2",
-              "en": "816 custom — Ambienti Sonori view 2"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "816 custom — Ambienti Sonori vista 3",
-              "en": "816 custom — Ambienti Sonori view 3"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "9-16"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "",
-        "alt": {
-          "it": "816 custom — Ambienti Sonori vista finale",
-          "en": "816 custom — Ambienti Sonori final view"
         },
         "caption": {
           "it": "",
