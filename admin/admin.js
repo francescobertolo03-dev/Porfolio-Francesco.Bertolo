@@ -1674,21 +1674,18 @@
       ? el('div', { className: 'field__label', text: label })
       : null;
 
-    const browseGithubSelect = el('select', { className: 'select select--sm', hidden: true });
-    browseGithubSelect.addEventListener('change', () => {
-      if (!browseGithubSelect.value) return;
-      setSrc(browseGithubSelect.value);
-      pathInput.value = browseGithubSelect.value;
-      markDirty(true);
-      refreshPreviewAndMeta();
-    });
+    const browseGithubPanel = el('div', { className: 'gh-picker', hidden: true });
 
     const browseGithubBtn = el('button', {
       type: 'button',
       className: 'btn btn--ghost btn--xs',
       text: 'Scegli da GitHub',
-      title: 'Elenca i file già presenti su GitHub in assets/',
+      title: 'Mostra anteprima dei file già presenti su GitHub in assets/',
       onClick: async () => {
+        if (!browseGithubPanel.hidden) {
+          browseGithubPanel.hidden = true;
+          return;
+        }
         browseGithubBtn.disabled = true;
         browseGithubBtn.textContent = 'Caricamento...';
         try {
@@ -1704,22 +1701,69 @@
               if (Array.isArray(res)) {
                 res.forEach((entry) => {
                   if (entry && entry.type === 'file' && /\.(webp|png|jpe?g|gif|svg)$/i.test(entry.name)) {
-                    files.push(`./${entry.path}`);
+                    files.push({
+                      jsonPath: `./${entry.path}`,
+                      name: entry.name,
+                      thumbUrl: entry.download_url || resolveAssetUrlForDisplay(`./${entry.path}`),
+                    });
                   }
                 });
               }
             } catch (_) {}
           }
-          browseGithubSelect.innerHTML = '';
+          browseGithubPanel.innerHTML = '';
+          browseGithubPanel.appendChild(
+            el('div', { className: 'gh-picker__head' }, [
+              el('strong', { text: `Immagini su GitHub (${files.length})` }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn--ghost btn--xs',
+                text: 'Chiudi',
+                onClick: () => {
+                  browseGithubPanel.hidden = true;
+                },
+              }),
+            ])
+          );
           if (!files.length) {
-            browseGithubSelect.appendChild(el('option', { value: '', text: 'Nessuna immagine trovata su GitHub' }));
+            browseGithubPanel.appendChild(
+              el('p', { className: 'muted', style: 'margin:0;font-size:12px;', text: 'Nessuna immagine trovata su GitHub in questa cartella.' })
+            );
           } else {
-            browseGithubSelect.appendChild(el('option', { value: '', text: `— Seleziona da GitHub (${files.length}) —` }));
-            files.forEach((fp) => {
-              browseGithubSelect.appendChild(el('option', { value: fp, text: fp }));
-            });
+            const currentVal = (getSrc() || '').trim();
+            const grid = el(
+              'div',
+              { className: 'gh-picker__grid' },
+              files.map((item) =>
+                el(
+                  'button',
+                  {
+                    type: 'button',
+                    className: `gh-picker__item ${currentVal === item.jsonPath ? 'is-selected' : ''}`,
+                    title: item.jsonPath,
+                    onClick: () => {
+                      setSrc(item.jsonPath);
+                      pathInput.value = item.jsonPath;
+                      markDirty(true);
+                      refreshPreviewAndMeta();
+                      browseGithubPanel.hidden = true;
+                    },
+                  },
+                  [
+                    el('img', {
+                      className: 'gh-picker__thumb',
+                      src: item.thumbUrl,
+                      alt: item.name,
+                      loading: 'lazy',
+                    }),
+                    el('span', { className: 'gh-picker__name', text: item.name }),
+                  ]
+                )
+              )
+            );
+            browseGithubPanel.appendChild(grid);
           }
-          browseGithubSelect.hidden = false;
+          browseGithubPanel.hidden = false;
         } finally {
           browseGithubBtn.disabled = false;
           browseGithubBtn.textContent = 'Scegli da GitHub';
@@ -1731,7 +1775,6 @@
       previewBox,
       el('div', { className: 'uploader__controls' }, [
         el('div', { className: 'btn-group' }, [uploadBtn, browseGithubBtn, clearBtn]),
-        browseGithubSelect,
         pathInput,
         metaRow,
       ]),
@@ -1740,6 +1783,7 @@
     if (topLabel) wrapper.appendChild(topLabel);
     wrapper.appendChild(fileInput);
     wrapper.appendChild(mainRow);
+    wrapper.appendChild(browseGithubPanel);
     refreshPreviewAndMeta();
 
     return wrapper;
