@@ -2901,18 +2901,18 @@
     "featured": false,
     "order": 13,
     "title": {
-      "it": "816 custom",
-      "en": "816 custom"
+      "it": "816 Custom",
+      "en": "816 Custom"
     },
     "subtitle": {
       "it": "Sviluppato come impianto audio su misura, 816 custom esplora un'alternativa alla standardizzazione sonora moderna attraverso un'architettura acustica ispirata alla tradizione vintage. Il concept abbina midbass a caricamento posteriore o a tromba ripiegata, noti per chiarezza, dinamica e direttività controllata su voci e strumenti, a trombe multicellulari e bassi caricati a tromba.",
-      "en": "Bespoke acoustic enclosure balancing warm timber resonance with modular metal hardware."
+      "en": "Developed as a bespoke sound system, 816 custom challenges modern audio standardization through an acoustic architecture inspired by vintage tradition. The concept pairs rear loaded or folded horn midbass drivers, known for clear, dynamic vocals and instruments with controlled directivity, with multicell horns and horn loaded low frequencies."
     },
     "client": {
       "it": "Ambienti Sonori",
       "en": "Ambienti Sonori"
     },
-    "year": "2026",
+    "year": "2025",
     "cover": "",
     "coverVideo": "",
     "coverVideoAudio": false,
@@ -2958,8 +2958,8 @@
       }
     },
     "credits": {
-      "it": "Massimo Santi\nIsolani Srl",
-      "en": "Massimo Santi\nIsolani Srl"
+      "it": "Massimo Santi\nIsolani Srl\nFederico Composella",
+      "en": "Massimo Santi\nIsolani Srl\nFederico Composella"
     },
     "seeMore": [],
     "blocks": [
@@ -3005,7 +3005,7 @@
         },
         "text": {
           "it": "Il multistrato di betulla da 18 mm controlla le vibrazioni del cabinet, mentre le trombe stampate in 3D aggiungono micro-irregolarità tattili che scaldano la dispersione sonora.",
-          "en": "Bespoke acoustic enclosure balancing warm timber resonance with modular metal hardware."
+          "en": "18 mm birch plywood dampens cabinet resonances, while 3D printed horns introduce subtle surface micro irregularities that shape a warmer, less clinical sound dispersion."
         },
         "layout": {
           "width": "wide",
@@ -3084,7 +3084,7 @@
         },
         "text": {
           "it": "Il lavoro ha coperto ricerca acustica, modellazione 3D, stampa additiva delle trombe e costruzione del cabinet, portando al prototipo di impianto a tre vie.",
-          "en": ""
+          "en": "The work covered acoustic research, 3D modeling, additive horn printing, and cabinet fabrication, delivering a three way custom sound system prototype."
         },
         "layout": {
           "width": "wide",
