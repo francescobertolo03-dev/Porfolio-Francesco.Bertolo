@@ -2901,8 +2901,8 @@
     "featured": false,
     "order": 13,
     "title": {
-      "it": "816 custom — Ambienti Sonori",
-      "en": "816 custom — Ambienti Sonori"
+      "it": "816 custom",
+      "en": "816 custom"
     },
     "subtitle": {
       "it": "Diffusore acustico su misura che bilancia la risonanza calda del legno con ferramenta metallica modulare.",
@@ -2923,7 +2923,12 @@
       "product"
     ],
     "service": "product-design",
-    "searchFilters": [],
+    "searchFilters": [
+      "product-design",
+      "prototyping",
+      "freelancer",
+      "3d"
+    ],
     "tags": [
       {
         "it": "acustica",
