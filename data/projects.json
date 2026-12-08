@@ -718,14 +718,14 @@
     ]
   },
   {
-    "id": "vnc-ring",
-    "slug": "vnc-ring",
+    "id": "vnc-collection",
+    "slug": "vnc-collection",
     "status": "published",
     "featured": true,
     "order": 4,
     "title": {
-      "it": "Vnc 925 Silver ring",
-      "en": "Vnc 925 Silver ring"
+      "it": "Vnc Collection",
+      "en": "Vnc Collection"
     },
     "subtitle": {
       "it": "Anello in argento 925 fuso a cera persa che unisce erosione superficiale organica e geometria architettonica.",
@@ -746,7 +746,12 @@
       "product"
     ],
     "service": "product-design",
-    "searchFilters": [],
+    "searchFilters": [
+      "freelancer",
+      "product-design",
+      "3d",
+      "prototyping"
+    ],
     "tags": [
       {
         "it": "3d",
@@ -1439,251 +1444,11 @@
     ]
   },
   {
-    "id": "vnc-bracelet",
-    "slug": "vnc-bracelet",
-    "status": "published",
-    "featured": false,
-    "order": 7,
-    "title": {
-      "it": "Vnc 925 Silver bracelet",
-      "en": "Vnc 925 Silver bracelet"
-    },
-    "subtitle": {
-      "it": "Chiusura ingegnerizzata su misura e maglie modulari in argento progettate per peso bilanciato e uso quotidiano.",
-      "en": "Custom-engineered clasp and modular silver links crafted for balanced weight and daily wear."
-    },
-    "client": {
-      "it": "High Society",
-      "en": "High Society"
-    },
-    "year": "2025",
-    "cover": "",
-    "coverVideo": "",
-    "coverVideoAudio": false,
-    "heroMedia": "",
-    "heroMediaAudio": false,
-    "hoverSlides": [],
-    "categories": [
-      "product"
-    ],
-    "service": "product-design",
-    "searchFilters": [],
-    "tags": [
-      {
-        "it": "3d",
-        "en": "3d"
-      },
-      {
-        "it": "prototipazione",
-        "en": "prototyping"
-      },
-      {
-        "it": "freelance",
-        "en": "freelancer"
-      }
-    ],
-    "meta": {
-      "roleOrCourse": {
-        "it": "Product Design / 3D / Prototyping",
-        "en": "Product Design / 3D / Prototyping"
-      },
-      "context": {
-        "it": "Freelance",
-        "en": "Freelance"
-      },
-      "team": {
-        "it": "Solo",
-        "en": "Solo"
-      }
-    },
-    "credits": {
-      "it": "Product Design, 3D, Prototyping",
-      "en": "Product Design, 3D, Prototyping"
-    },
-    "seeMore": [],
-    "blocks": [
-      {
-        "type": "image-single",
-        "src": "",
-        "alt": {
-          "it": "Vnc 925 Silver bracelet vista principale",
-          "en": "Vnc 925 Silver bracelet main view"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "",
-        "alt": {
-          "it": "Vnc 925 Silver bracelet dettaglio costruttivo",
-          "en": "Vnc 925 Silver bracelet construction detail"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "text",
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "Chiusura ingegnerizzata su misura e maglie modulari in argento progettate per peso bilanciato e uso quotidiano.",
-          "en": "Custom-engineered clasp and modular silver links crafted for balanced weight and daily wear."
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "textAlign": "left"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 2,
-        "items": [
-          {
-            "src": "",
-            "alt": {
-              "it": "Vnc 925 Silver bracelet modulo A",
-              "en": "Vnc 925 Silver bracelet module A"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Vnc 925 Silver bracelet modulo B",
-              "en": "Vnc 925 Silver bracelet module B"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "7-8"
-        }
-      },
-      {
-        "type": "special",
-        "items": [
-          {
-            "src": "",
-            "alt": {
-              "it": "Vnc 925 Silver bracelet dettaglio 1",
-              "en": "Vnc 925 Silver bracelet detail 1"
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Vnc 925 Silver bracelet dettaglio 2",
-              "en": "Vnc 925 Silver bracelet detail 2"
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Vnc 925 Silver bracelet vista verticale",
-              "en": "Vnc 925 Silver bracelet tall view"
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 3,
-        "items": [
-          {
-            "src": "",
-            "alt": {
-              "it": "Vnc 925 Silver bracelet vista 1",
-              "en": "Vnc 925 Silver bracelet view 1"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Vnc 925 Silver bracelet vista 2",
-              "en": "Vnc 925 Silver bracelet view 2"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Vnc 925 Silver bracelet vista 3",
-              "en": "Vnc 925 Silver bracelet view 3"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "9-16"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "",
-        "alt": {
-          "it": "Vnc 925 Silver bracelet vista finale",
-          "en": "Vnc 925 Silver bracelet final view"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "none",
-          "aspectRatio": "16-9"
-        }
-      }
-    ]
-  },
-  {
     "id": "flintstones",
     "slug": "flintstones",
     "status": "published",
     "featured": false,
-    "order": 8,
+    "order": 7,
     "title": {
       "it": "Flintstones",
       "en": "Flintstones"
@@ -1923,7 +1688,7 @@
     "slug": "la-voce-del-sid",
     "status": "published",
     "featured": false,
-    "order": 9,
+    "order": 8,
     "title": {
       "it": "La voce del Sid",
       "en": "La voce del Sid"
@@ -2178,7 +1943,7 @@
     "slug": "texture-research",
     "status": "published",
     "featured": false,
-    "order": 10,
+    "order": 9,
     "title": {
       "it": "Texture Research",
       "en": "Texture Research"
@@ -2418,7 +2183,7 @@
     "slug": "area-ecotonale",
     "status": "published",
     "featured": false,
-    "order": 11,
+    "order": 10,
     "title": {
       "it": "Area Ecotonale",
       "en": "Area Ecotonale"
@@ -2659,7 +2424,7 @@
     "slug": "cx-01",
     "status": "published",
     "featured": false,
-    "order": 12,
+    "order": 11,
     "title": {
       "it": "CX-01",
       "en": "CX-01"
@@ -2899,7 +2664,7 @@
     "slug": "816-custom",
     "status": "published",
     "featured": false,
-    "order": 13,
+    "order": 12,
     "title": {
       "it": "816 Custom",
       "en": "816 Custom"
@@ -3144,7 +2909,7 @@
     "slug": "anatomia-del-peccato",
     "status": "published",
     "featured": false,
-    "order": 14,
+    "order": 13,
     "title": {
       "it": "Anatomia Del Peccato",
       "en": "Anatomia Del Peccato"
@@ -3384,7 +3149,7 @@
     "slug": "traforo-belts",
     "status": "published",
     "featured": false,
-    "order": 15,
+    "order": 14,
     "title": {
       "it": "Traforo Belts — High Society",
       "en": "Traforo Belts — High Society"
@@ -3624,7 +3389,7 @@
     "slug": "interferenza",
     "status": "published",
     "featured": false,
-    "order": 16,
+    "order": 15,
     "title": {
       "it": "Interferenza",
       "en": "Interferenza"
