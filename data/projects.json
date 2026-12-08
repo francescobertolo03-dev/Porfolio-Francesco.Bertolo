@@ -2905,7 +2905,7 @@
       "en": "816 custom"
     },
     "subtitle": {
-      "it": "Diffusore acustico su misura che bilancia la risonanza calda del legno con ferramenta metallica modulare.",
+      "it": "Sviluppato come impianto audio su misura, 816 custom esplora un'alternativa alla standardizzazione sonora moderna attraverso un'architettura acustica ispirata alla tradizione vintage. Il concept abbina midbass a caricamento posteriore o a tromba ripiegata, noti per chiarezza, dinamica e direttività controllata su voci e strumenti, a trombe multicellulari e bassi caricati a tromba.",
       "en": "Bespoke acoustic enclosure balancing warm timber resonance with modular metal hardware."
     },
     "client": {
@@ -2945,8 +2945,8 @@
     ],
     "meta": {
       "roleOrCourse": {
-        "it": "Product Design / Acoustic Engineering",
-        "en": "Product Design / Acoustic Engineering"
+        "it": "Product Design / 3d / Prototipazione",
+        "en": "Product Design / 3d / Prototyping"
       },
       "context": {
         "it": "Freelance",
@@ -2958,8 +2958,8 @@
       }
     },
     "credits": {
-      "it": "Product Design, Acoustic Engineering",
-      "en": "Product Design, Acoustic Engineering"
+      "it": "Massimo Santi\nIsolani Srl",
+      "en": "Massimo Santi\nIsolani Srl"
     },
     "seeMore": [],
     "blocks": [
@@ -3004,7 +3004,7 @@
           "en": ""
         },
         "text": {
-          "it": "Diffusore acustico su misura che bilancia la risonanza calda del legno con ferramenta metallica modulare.",
+          "it": "Il multistrato di betulla da 18 mm controlla le vibrazioni del cabinet, mentre le trombe stampate in 3D aggiungono micro-irregolarità tattili che scaldano la dispersione sonora.",
           "en": "Bespoke acoustic enclosure balancing warm timber resonance with modular metal hardware."
         },
         "layout": {
@@ -3074,6 +3074,22 @@
         "layout": {
           "width": "wide",
           "spacing": "small"
+        }
+      },
+      {
+        "type": "text",
+        "label": {
+          "it": "",
+          "en": ""
+        },
+        "text": {
+          "it": "Il lavoro ha coperto ricerca acustica, modellazione 3D, stampa additiva delle trombe e costruzione del cabinet, portando al prototipo di impianto a tre vie.",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "textAlign": "left"
         }
       },
       {
