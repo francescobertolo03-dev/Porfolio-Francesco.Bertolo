@@ -969,16 +969,16 @@
     "featured": true,
     "order": 5,
     "title": {
-      "it": "Cubo — Sottosuola",
-      "en": "Cubo — Sottosuola"
+      "it": "Cubo",
+      "en": "Cubo"
     },
     "subtitle": {
       "it": "Sistema espositivo ad incastro in alluminio grezzo e gomma riciclata progettato per installazioni pop-up.",
       "en": "Interlocking raw aluminum and recycled rubber display system designed for pop-up installations."
     },
     "client": {
-      "it": "Sottosuola",
-      "en": "Sottosuola"
+      "it": "Sottosuola [Research]",
+      "en": "Sottosuola [Research]"
     },
     "year": "2025",
     "cover": "",
