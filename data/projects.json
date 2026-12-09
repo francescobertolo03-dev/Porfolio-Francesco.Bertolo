@@ -17,7 +17,7 @@
       "it": "Ambienti Sonori",
       "en": "Ambienti Sonori"
     },
-    "year": "2025",
+    "year": "2026",
     "cover": "",
     "coverVideo": "",
     "coverVideoAudio": false,
@@ -28,7 +28,13 @@
       "product"
     ],
     "service": "product-design",
-    "searchFilters": [],
+    "searchFilters": [
+      "product-design",
+      "3d",
+      "prototyping",
+      "experimental",
+      "freelancer"
+    ],
     "tags": [
       {
         "it": "prototipazione",
@@ -45,8 +51,8 @@
     ],
     "meta": {
       "roleOrCourse": {
-        "it": "Product design / Brand identity / Visual Design / Editorial",
-        "en": "Product design / Brand identity / visual Design / Editorial"
+        "it": "Product Design / 3d / Prototipazione",
+        "en": "Product Design / 3d / Prototyping"
       },
       "context": {
         "it": "Freelance",
@@ -58,8 +64,8 @@
       }
     },
     "credits": {
-      "it": "Product design, Brand identity, Visual Design, Editorial Design",
-      "en": "Product design, Brand identity, Visual Design, Editorial Design"
+      "it": "Sottosuola[Research]",
+      "en": "Sottosuola[Research]"
     },
     "seeMore": [
       {
