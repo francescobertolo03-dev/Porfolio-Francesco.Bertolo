@@ -748,8 +748,8 @@
       "en": "Created in collaboration with Venetian streetwear brand Highsociety, Vnc Collection is a jewelry capsule featuring a bracelet and a ring. The project draws inspiration from the lines of lagoon facades and railings, transforming historical ornamental details into essential, wearable forms. \n\n\nSculpted solids and open voids give rhythm to the metal: the bracelet pairs arches and tracery in four finishes (steel, silver, gold, rose gold), while the open band ring reworks a bas relief."
     },
     "client": {
-      "it": "High Society",
-      "en": "High Society"
+      "it": "High Society ",
+      "en": "High Society "
     },
     "year": "2025",
     "cover": "",
@@ -784,8 +784,8 @@
     ],
     "meta": {
       "roleOrCourse": {
-        "it": "Product Design / 3D Modeling / Prototyping",
-        "en": "Product Design / 3D Modeling / Prototyping"
+        "it": "Product Design / 3d / Prototyping",
+        "en": "Product Design / 3d / Prototyping"
       },
       "context": {
         "it": "Freelance",
@@ -797,10 +797,18 @@
       }
     },
     "credits": {
-      "it": "Product Design, 3D Modeling, Prototyping",
-      "en": "Product Design, 3D Modeling, Prototyping"
+      "it": "Marco Bozzi, Christian Pigozzo (Foto)",
+      "en": "Marco Bozzi, Christian Pigozzo (Pictures)"
     },
-    "seeMore": [],
+    "seeMore": [
+      {
+        "label": {
+          "it": "High Society ",
+          "en": "High Society "
+        },
+        "url": "https://www.instagram.com/highsocietyvnc/"
+      }
+    ],
     "blocks": [
       {
         "type": "image-single",
