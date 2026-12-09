@@ -994,7 +994,7 @@
       "it": "Sottosuola [Research]",
       "en": "Sottosuola [Research]"
     },
-    "year": "2025",
+    "year": "2026",
     "cover": "",
     "coverVideo": "",
     "coverVideoAudio": false,
@@ -1005,8 +1005,14 @@
       "product",
       "experimental"
     ],
-    "service": "exhibit-design",
-    "searchFilters": [],
+    "service": "product-design",
+    "searchFilters": [
+      "product-design",
+      "prototyping",
+      "3d",
+      "freelancer",
+      "experimental"
+    ],
     "tags": [
       {
         "it": "allestimento",
@@ -1023,12 +1029,12 @@
     ],
     "meta": {
       "roleOrCourse": {
-        "it": "Product Design / Exhibit Design",
-        "en": "Product Design / Exhibit Design"
+        "it": "Product Design / Prototipazione / Sperimentale",
+        "en": "Product Design / Prototyping / Experimental"
       },
       "context": {
-        "it": "Exhibit Design",
-        "en": "Exhibit Design"
+        "it": "Product Design",
+        "en": "Product Design"
       },
       "team": {
         "it": "Solo",
@@ -1036,8 +1042,8 @@
       }
     },
     "credits": {
-      "it": "Product Design, Exhibit Design",
-      "en": "Product Design, Exhibit Design"
+      "it": "Sottosuola[Research]",
+      "en": "Sottosuola[Research]"
     },
     "seeMore": [],
     "blocks": [
