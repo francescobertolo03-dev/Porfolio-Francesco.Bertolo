@@ -490,16 +490,16 @@
     "featured": true,
     "order": 3,
     "title": {
-      "it": "Ursus",
-      "en": "Ursus"
+      "it": "Ursus Intern",
+      "en": "Ursus Intern"
     },
     "subtitle": {
-      "it": "Direzione artistica, impaginazione editoriale e sistema grafico tecnico sviluppati durante l'esperienza lavorativa per componentistica cycling ad alta precisione.",
-      "en": "Art direction, editorial layout, and technical graphic system developed during work experience for precision cycling hardware."
+      "it": "Sviluppato all'interno dei reparti marketing e tecnico di Ursus S.p.A., il progetto raccoglie gli interventi di comunicazione visiva realizzati per l'azienda di componenti ciclistici. \n\n\nL'attività ha seguito e contribuito allo sviluppo dell'identità del brand tra comunicazione di prodotto, canali digitali e presenza fisica, traducendo le specifiche meccaniche dei componenti in un linguaggio visivo coerente.",
+      "en": "Developed within the marketing and technical departments of Ursus S.p.A., the project brings together visual communication work created for the cycling components company. \n\n\nThe role managed and contributed to the development of the brand identity across product communication, digital channels, and physical presence, translating mechanical specifications into a consistent visual language."
     },
     "client": {
-      "it": "Ursus Cycling",
-      "en": "Ursus Cycling"
+      "it": "Ursus Spa",
+      "en": "Ursus Spa"
     },
     "year": "2026",
     "cover": "",
@@ -556,8 +556,8 @@
     "seeMore": [
       {
         "label": {
-          "it": "Ursus",
-          "en": "Ursus"
+          "it": "Ursus Spa",
+          "en": "Ursus Spa"
         },
         "url": "https://www.ursus.it/"
       }
@@ -595,22 +595,6 @@
           "width": "wide",
           "spacing": "small",
           "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "text",
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "Direzione artistica, impaginazione editoriale e sistema grafico tecnico sviluppati durante l'esperienza lavorativa per componentistica cycling ad alta precisione.",
-          "en": "Art direction, editorial layout, and technical graphic system developed during work experience for precision cycling hardware."
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "textAlign": "left"
         }
       },
       {
