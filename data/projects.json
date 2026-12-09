@@ -2913,14 +2913,14 @@
       "en": "Anatomia Del Peccato"
     },
     "subtitle": {
-      "it": "Serie editoriale pubblicitaria costruita su fotografia chiaroscuro drammatica e tipografia essenziale.",
-      "en": "Editorial advertising series built around dramatic chiaroscuro photography and stark typography."
+      "it": "Progettato per la mostra collettiva presso Spazio 5 in Pescheria a Treviso, Anatomia del Peccato definisce l'identità visiva e i materiali promozionali dell'esposizione. Il sistema visivo rielabora il passo biblico della prima pietra, traducendo in chiave simbolica l'indagine dei tre artisti sul corpo umano e sui suoi vizi.",
+      "en": "Designed for a group exhibition at Spazio 5 in Pescheria, Treviso, Anatomia del Peccato defines the visual identity and promotional collateral for the event. The visual system reinterprets the biblical passage of casting the first stone, symbolically framing the three artists' investigation into the human body and its vices."
     },
     "client": {
-      "it": "Campagna Editoriale",
-      "en": "Editorial Campaign"
+      "it": "Sottosuola[Research]",
+      "en": "Sottosuola[Research]"
     },
-    "year": "2024",
+    "year": "2026",
     "cover": "",
     "coverVideo": "",
     "coverVideoAudio": false,
@@ -2930,8 +2930,14 @@
     "categories": [
       "communication"
     ],
-    "service": "visual-research",
-    "searchFilters": [],
+    "service": "adv",
+    "searchFilters": [
+      "graphic-design",
+      "adv",
+      "poster",
+      "editorial",
+      "freelancer"
+    ],
     "tags": [
       {
         "it": "adv",
@@ -2948,8 +2954,8 @@
     ],
     "meta": {
       "roleOrCourse": {
-        "it": "Adv / Art Direction / Graphic Design",
-        "en": "Adv / Art Direction / Graphic Design"
+        "it": "Adv / Graphic Design",
+        "en": "Adv / Graphic Design"
       },
       "context": {
         "it": "Adv",
@@ -2961,8 +2967,8 @@
       }
     },
     "credits": {
-      "it": "Adv, Art Direction, Graphic Design",
-      "en": "Adv, Art Direction, Graphic Design"
+      "it": "Marco Bertani",
+      "en": "Marco Bertani"
     },
     "seeMore": [],
     "blocks": [
@@ -2998,22 +3004,6 @@
           "width": "wide",
           "spacing": "small",
           "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "text",
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "Serie editoriale pubblicitaria costruita su fotografia chiaroscuro drammatica e tipografia essenziale.",
-          "en": "Editorial advertising series built around dramatic chiaroscuro photography and stark typography."
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "textAlign": "left"
         }
       },
       {
