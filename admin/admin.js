@@ -1560,20 +1560,30 @@
     ]);
   }
 
-  function createWebpUploader({ label, getSrc, setSrc, getSlug, onClear }) {
+  function createWebpUploader({ label, getSrc, setSrc, getSlug, onClear, allowVideo = false }) {
+    const isVideoPath = (v) => /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test((v || '').trim());
+    const isEmbedPath = (v) =>
+      /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/|vimeo\.com\/|player\.vimeo\.com\/video\/)/i.test((v || '').trim());
+    const isVideoFileObj = (f) =>
+      Boolean(f && ((f.type && f.type.startsWith('video/')) || /\.(mp4|webm|mov|m4v|ogv)$/i.test(f.name || '')));
+
     const currentSrc = getSrc() || '';
     const wrapper = el('div', { className: 'uploader' });
     const previewBox = el('div', { className: 'uploader__preview' });
     const pathInput = el('input', {
       type: 'text',
       className: 'input input--sm mono',
-      placeholder: './assets/projects/slug/immagine.webp',
+      placeholder: allowVideo
+        ? './assets/projects/slug/media.webp oppure video.mp4 (o URL YouTube/Vimeo)'
+        : './assets/projects/slug/immagine.webp',
       value: currentSrc,
     });
     const metaRow = el('div', { className: 'uploader__meta' });
     const fileInput = el('input', {
       type: 'file',
-      accept: 'image/*',
+      accept: allowVideo
+        ? 'image/*,video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v'
+        : 'image/*',
       hidden: true,
     });
 
@@ -1582,7 +1592,34 @@
       previewBox.innerHTML = '';
       metaRow.innerHTML = '';
 
-      if (val) {
+      const isVid = allowVideo && isVideoPath(val);
+      const isEmbed = allowVideo && isEmbedPath(val);
+
+      if (val && isVid) {
+        const vEl = el('video', {
+          src: resolveAssetUrlForDisplay(val),
+          autoplay: true,
+          muted: true,
+          loop: true,
+          playsinline: true,
+          style: 'width:100%;height:100%;object-fit:cover;',
+        });
+        vEl.addEventListener('error', () => {
+          if (!vEl.dataset.rawTried && !/^https?:\/\//i.test(val)) {
+            const rawUrl = getRawGithubFallbackUrl(val);
+            if (rawUrl) {
+              vEl.dataset.rawTried = 'true';
+              vEl.src = rawUrl;
+              return;
+            }
+          }
+          previewBox.innerHTML = '';
+          previewBox.appendChild(el('span', { text: 'Video non trovato' }));
+        });
+        previewBox.appendChild(vEl);
+      } else if (val && isEmbed) {
+        previewBox.appendChild(el('span', { text: 'Video Embed' }));
+      } else if (val) {
         const img = el('img', {
           src: resolveAssetUrlForDisplay(val),
           alt: 'Anteprima immagine',
@@ -1601,7 +1638,7 @@
         });
         previewBox.appendChild(img);
       } else {
-        previewBox.appendChild(el('span', { text: 'Nessuna immagine' }));
+        previewBox.appendChild(el('span', { text: allowVideo ? 'Nessun media' : 'Nessuna immagine' }));
       }
 
       const pending =
@@ -1610,18 +1647,25 @@
         metaRow.appendChild(
           el('span', {
             className: 'badge badge--blue',
-            text: `WebP pronta: ${pending.sizeKB} KB (${pending.width}×${pending.height}px, da ${pending.originalSizeKB} KB)`,
+            text: isVid
+              ? `Video pronto: ${pending.sizeKB > 1024 ? (pending.sizeKB / 1024).toFixed(1) + ' MB' : pending.sizeKB + ' KB'}`
+              : `WebP pronta: ${pending.sizeKB} KB (${pending.width}×${pending.height}px, da ${pending.originalSizeKB} KB)`,
           })
         );
       } else if (val) {
         metaRow.appendChild(
-          el('span', { className: 'badge badge--neutral', text: 'Percorso repository' })
+          el('span', {
+            className: 'badge badge--neutral',
+            text: isEmbed ? 'Video Embed (YouTube/Vimeo)' : isVid ? 'Video (repo)' : 'Percorso repository',
+          })
         );
       } else {
         metaRow.appendChild(
           el('span', {
             className: 'muted',
-            text: 'Trascina un’immagine qui o clicca per comprimere in .webp (max 2000px, q 0.85)',
+            text: allowVideo
+              ? 'Trascina una foto (compressa in .webp) o un video (.mp4/.webm), oppure incolla un URL.'
+              : 'Trascina un’immagine qui o clicca per comprimere in .webp (max 2000px, q 0.85)',
           })
         );
       }
@@ -1631,18 +1675,34 @@
       const file = files && files[0];
       if (!file) return;
       try {
+        const isVideo = isVideoFileObj(file);
+        if (isVideo && !allowVideo) {
+          throw new Error('Questo campo accetta solo immagini.');
+        }
         metaRow.innerHTML = '';
-        metaRow.appendChild(el('span', { className: 'badge badge--amber', text: 'Compressione WebP in corso...' }));
-        const jsonPath = await processUploadedImageForProject(file, getSlug());
+        metaRow.appendChild(
+          el('span', {
+            className: 'badge badge--amber',
+            text: isVideo ? 'Lettura video in corso...' : 'Compressione WebP in corso...',
+          })
+        );
+        const jsonPath = isVideo
+          ? await processUploadedVideoForProject(file, getSlug())
+          : await processUploadedImageForProject(file, getSlug());
         setSrc(jsonPath);
         pathInput.value = jsonPath;
         markDirty(true);
         refreshPreviewAndMeta();
         const asset = state.pendingAssets.get(jsonPath);
-        showToast(`Immagine WebP pronta (${asset.sizeKB} KB)`, 'success');
+        showToast(
+          isVideo
+            ? `Video pronto (${asset.sizeKB > 1024 ? (asset.sizeKB / 1024).toFixed(1) + ' MB' : asset.sizeKB + ' KB'})`
+            : `Immagine WebP pronta (${asset.sizeKB} KB)`,
+          'success'
+        );
       } catch (err) {
         refreshPreviewAndMeta();
-        showToast(err.message || 'Errore compressione immagine', 'error');
+        showToast(err.message || 'Errore caricamento media', 'error');
       }
     }
 
@@ -1668,7 +1728,7 @@
     const uploadBtn = el('button', {
       type: 'button',
       className: 'btn btn--secondary btn--xs',
-      text: 'Carica / Sostituisci Immagine',
+      text: allowVideo ? 'Carica Foto o Video' : 'Carica / Sostituisci Immagine',
       onClick: () => fileInput.click(),
     });
 
@@ -1730,10 +1790,14 @@
               );
               if (Array.isArray(res)) {
                 res.forEach((entry) => {
-                  if (entry && entry.type === 'file' && /\.(webp|png|jpe?g|gif|svg)$/i.test(entry.name)) {
+                  const isAllowed = allowVideo
+                    ? /\.(webp|png|jpe?g|gif|svg|mp4|webm|mov|m4v|ogv)$/i.test(entry.name)
+                    : /\.(webp|png|jpe?g|gif|svg)$/i.test(entry.name);
+                  if (entry && entry.type === 'file' && isAllowed) {
                     files.push({
                       jsonPath: `./${entry.path}`,
                       name: entry.name,
+                      isVideo: isVideoPath(entry.name),
                       thumbUrl: entry.download_url || resolveAssetUrlForDisplay(`./${entry.path}`),
                     });
                   }
@@ -1780,12 +1844,19 @@
                     },
                   },
                   [
-                    el('img', {
-                      className: 'gh-picker__thumb',
-                      src: item.thumbUrl,
-                      alt: item.name,
-                      loading: 'lazy',
-                    }),
+                    item.isVideo
+                      ? el('video', {
+                          className: 'gh-picker__thumb',
+                          src: item.thumbUrl,
+                          muted: true,
+                          preload: 'metadata',
+                        })
+                      : el('img', {
+                          className: 'gh-picker__thumb',
+                          src: item.thumbUrl,
+                          alt: item.name,
+                          loading: 'lazy',
+                        }),
                     el('span', { className: 'gh-picker__name', text: item.name }),
                   ]
                 )
@@ -4345,12 +4416,13 @@
     if (normType === 'image-single') {
       wrap.appendChild(
         createWebpUploader({
-          label: 'Immagine',
+          label: 'Foto o Video',
           getSrc: () => block.src,
           setSrc: (v) => {
             block.src = v;
           },
           getSlug,
+          allowVideo: true,
         })
       );
       wrap.appendChild(createBiField({ label: 'Testo Alternativo (alt)', obj: block.alt }));
@@ -4368,26 +4440,36 @@
 
     if (normType === 'image-grid') {
       const items = Array.isArray(block.items) ? block.items : (block.items = []);
-      const multiInput = el('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true });
+      const multiInput = el('input', {
+        type: 'file',
+        accept: 'image/*,video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v',
+        multiple: true,
+        hidden: true,
+      });
       multiInput.addEventListener('change', async () => {
         const files = Array.from(multiInput.files || []);
         if (!files.length) return;
         for (const f of files) {
           try {
-            const jsonPath = await processUploadedImageForProject(f, getSlug());
+            const isVid =
+              (f.type && f.type.startsWith('video/')) ||
+              /\.(mp4|webm|mov|m4v|ogv)$/i.test(f.name || '');
+            const jsonPath = isVid
+              ? await processUploadedVideoForProject(f, getSlug())
+              : await processUploadedImageForProject(f, getSlug());
             items.push({
               src: jsonPath,
               alt: { it: '', en: '' },
               caption: { it: '', en: '' },
             });
           } catch (err) {
-            showToast(err.message || 'Errore immagine', 'error');
+            showToast(err.message || 'Errore caricamento media', 'error');
           }
         }
         multiInput.value = '';
         markDirty(true);
         drawBlocks();
-        showToast(`Caricate ${files.length} immagini WebP nella griglia.`, 'success');
+        showToast(`Caricati ${files.length} media nella griglia.`, 'success');
       });
 
       wrap.appendChild(
@@ -4398,7 +4480,7 @@
             el('button', {
               type: 'button',
               className: 'btn btn--secondary btn--xs',
-              text: '+ Carica più immagini WebP',
+              text: '+ Carica più Foto / Video',
               onClick: () => multiInput.click(),
             }),
             el('button', {
@@ -4462,6 +4544,7 @@
                 item.src = v;
               },
               getSlug,
+              allowVideo: true,
             }),
             createBiField({ label: 'Alt', obj: item.alt }),
             createBiField({
@@ -4497,6 +4580,7 @@
                 item.src = v;
               },
               getSlug,
+              allowVideo: true,
             }),
             createBiField({ label: 'Alt', obj: item.alt }),
           ])
@@ -4509,12 +4593,13 @@
     if (normType === 'split') {
       wrap.appendChild(
         createWebpUploader({
-          label: 'Immagine Split',
+          label: 'Foto o Video Split',
           getSrc: () => block.src,
           setSrc: (v) => {
             block.src = v;
           },
           getSlug,
+          allowVideo: true,
         })
       );
       wrap.appendChild(createBiField({ label: 'Alt Immagine', obj: block.alt }));
