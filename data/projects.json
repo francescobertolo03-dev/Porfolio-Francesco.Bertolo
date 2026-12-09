@@ -2491,7 +2491,7 @@
         "en": "Exhibit Design "
       },
       "context": {
-        "it": " Casi Studio",
+        "it": " Caso Studio",
         "en": "Case Study"
       },
       "team": {
@@ -2545,22 +2545,6 @@
           "width": "wide",
           "spacing": "small",
           "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "text",
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "Struttura espositiva site-specific che indaga le transizioni ecologiche tra materiali alpini.",
-          "en": "Site-specific exhibition structure investigating ecological transitions between alpine materials."
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "textAlign": "left"
         }
       },
       {
