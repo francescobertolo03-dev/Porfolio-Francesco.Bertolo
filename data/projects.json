@@ -2684,12 +2684,12 @@
       "en": "CX-01"
     },
     "subtitle": {
-      "it": "Scocca in alluminio fresato ad alta precisione e interfaccia ergonomica progettata per ambienti studio.",
-      "en": "Precision-milled aluminum housing and ergonomic interface engineered for studio environments."
+      "it": "CX-01 è una piantana dal linguaggio brutalista che unisce estetica industriale e regolazione meccanica della luce. Il sistema meccanico riprende i selettori delle biciclette, utilizzando cavi, guaine e due alberi assiali con cuscinetti per regolare con fluidità l'inclinazione del fascio luminoso.",
+      "en": "CX-01 is a brutalist floor lamp that combines industrial aesthetics with mechanical light adjustment. The mechanical system draws from bicycle shifters, using cables, housings, and two axial shafts with bearings to smoothly adjust the tilt of the light beam."
     },
     "client": {
-      "it": "Progetto Personale",
-      "en": "Personal Project"
+      "it": "SID",
+      "en": "SID"
     },
     "year": "2025",
     "cover": "",
@@ -2702,7 +2702,12 @@
       "product"
     ],
     "service": "product-design",
-    "searchFilters": [],
+    "searchFilters": [
+      "product-design",
+      "3d",
+      "prototyping",
+      "case-study"
+    ],
     "tags": [
       {
         "it": "cnc",
@@ -2719,12 +2724,12 @@
     ],
     "meta": {
       "roleOrCourse": {
-        "it": "Product Design / Prototyping",
+        "it": "Product Design / Prototipazione",
         "en": "Product Design / Prototyping"
       },
       "context": {
-        "it": "Product Design",
-        "en": "Product Design"
+        "it": "Caso Studio",
+        "en": "Case Study"
       },
       "team": {
         "it": "Solo",
@@ -2732,8 +2737,8 @@
       }
     },
     "credits": {
-      "it": "Product Design, Prototyping",
-      "en": "Product Design, Prototyping"
+      "it": "Tonietto Giovanni, Klaudio Kakija.",
+      "en": "Tonietto Giovanni, Klaudio Kakija."
     },
     "seeMore": [],
     "blocks": [
@@ -2778,8 +2783,8 @@
           "en": ""
         },
         "text": {
-          "it": "Scocca in alluminio fresato ad alta precisione e interfaccia ergonomica progettata per ambienti studio.",
-          "en": "Precision-milled aluminum housing and ergonomic interface engineered for studio environments."
+          "it": "Due tubolari in acciaio inox definiscono la struttura portante, collegati da giunzioni e supporto portalampada stampati in 3D; un paralume termoformato completa il volume lasciando la meccanica a vista.",
+          "en": "Two stainless steel tubes form the load bearing frame, joined by 3D printed connectors and lamp holder; a thermoformed shade completes the volume while leaving the mechanism exposed."
         },
         "layout": {
           "width": "wide",
