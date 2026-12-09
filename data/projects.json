@@ -484,8 +484,8 @@
     "featured": true,
     "order": 3,
     "title": {
-      "it": "Ursus — Esperienza lavorativa",
-      "en": "Ursus — Work experience"
+      "it": "Ursus",
+      "en": "Ursus"
     },
     "subtitle": {
       "it": "Direzione artistica, impaginazione editoriale e sistema grafico tecnico sviluppati durante l'esperienza lavorativa per componentistica cycling ad alta precisione.",
@@ -495,7 +495,7 @@
       "it": "Ursus Cycling",
       "en": "Ursus Cycling"
     },
-    "year": "2024",
+    "year": "2026",
     "cover": "",
     "coverVideo": "",
     "coverVideoAudio": false,
@@ -506,7 +506,15 @@
       "communication"
     ],
     "service": "graphic-design",
-    "searchFilters": [],
+    "searchFilters": [
+      "graphic-design",
+      "adv",
+      "digital",
+      "exhibit-design",
+      "poster",
+      "editorial",
+      "work-experience"
+    ],
     "tags": [
       {
         "it": "editoriale",
@@ -523,8 +531,8 @@
     ],
     "meta": {
       "roleOrCourse": {
-        "it": "Graphic Design / Editorial / Art Direction",
-        "en": "Graphic Design / Editorial / Art Direction"
+        "it": "Graphic Design / Editorial / Digital / Adv",
+        "en": "Graphic Design / Editorial / Digital / Adv"
       },
       "context": {
         "it": "Esperienza lavorativa",
@@ -536,10 +544,18 @@
       }
     },
     "credits": {
-      "it": "Graphic Design, Editorial, Art Direction",
-      "en": "Graphic Design, Editorial, Art Direction"
+      "it": "Ursus R&D",
+      "en": "Ursus R&D"
     },
-    "seeMore": [],
+    "seeMore": [
+      {
+        "label": {
+          "it": "Ursus",
+          "en": "Ursus"
+        },
+        "url": "https://www.ursus.it/"
+      }
+    ],
     "blocks": [
       {
         "type": "image-single",
