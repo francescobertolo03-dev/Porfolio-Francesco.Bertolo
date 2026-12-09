@@ -1238,12 +1238,12 @@
       "en": "Kodama"
     },
     "subtitle": {
-      "it": "Sistema di identità minimalista che abbina carte tattili a una gerarchia tipografica essenziale.",
-      "en": "Minimalist identity system pairing tactile paper stocks with restrained typographic hierarchy."
+      "it": "Ambientato nel 2075, Kodama è il sistema di identità e comunicazione del Nuovo Ordine Universale, concepito per promuovere una simbiosi globale tra uomo, tecnologia e natura. Ispirato agli spiriti degli alberi e al payoff \"it's in the little things\", il concept traduce l'equilibrio ecologico in gesti quotidiani e codici visivi discreti. \n\n\nIl lavoro ha coperto ricerca semiotica, disegno del marchio, sistema tipografico e confezione manuale, portando al libro \"13 consigli imposti\", affissioni, poster, sito web e biglietti da visita.",
+      "en": "Set in 2075, Kodama is the identity and communication system for the New Universal Order, conceived to foster global symbiosis between humans, technology, and nature. Inspired by tree spirits and the line \"it's in the little things,\" the concept turns ecological balance into everyday habits and quiet visual cues. \n\nThe work covered semiotic research, mark design, type setup, and hand binding, delivering the \"13 consigli imposti\" book, street posters, billboards, website and cards."
     },
     "client": {
-      "it": "Kodama",
-      "en": "Kodama"
+      "it": "SID",
+      "en": "SID"
     },
     "year": "2025",
     "cover": "",
@@ -1256,7 +1256,16 @@
       "communication"
     ],
     "service": "brand-identity",
-    "searchFilters": [],
+    "searchFilters": [
+      "graphic-design",
+      "brand-identity",
+      "adv",
+      "digital",
+      "editorial",
+      "poster",
+      "experimental",
+      "case-study"
+    ],
     "tags": [
       {
         "it": "branding",
@@ -1273,12 +1282,12 @@
     ],
     "meta": {
       "roleOrCourse": {
-        "it": "Brand Identity / Editorial / Packaging",
-        "en": "Brand Identity / Editorial / Packaging"
+        "it": "Brand Identity / Editorial / Digital",
+        "en": "Brand Identity / Editorial / Digital"
       },
       "context": {
-        "it": "Brand Identity",
-        "en": "Brand Identity"
+        "it": "Caso Studio",
+        "en": "Case Study"
       },
       "team": {
         "it": "Solo",
@@ -1286,8 +1295,8 @@
       }
     },
     "credits": {
-      "it": "Brand Identity, Editorial, Packaging",
-      "en": "Brand Identity, Editorial, Packaging"
+      "it": "Chiara Grandesso",
+      "en": "Chiara Grandesso"
     },
     "seeMore": [],
     "blocks": [
@@ -1323,22 +1332,6 @@
           "width": "wide",
           "spacing": "small",
           "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "text",
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "Sistema di identità minimalista che abbina carte tattili a una gerarchia tipografica essenziale.",
-          "en": "Minimalist identity system pairing tactile paper stocks with restrained typographic hierarchy."
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "textAlign": "left"
         }
       },
       {
