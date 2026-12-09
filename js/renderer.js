@@ -265,6 +265,10 @@
           const src = item && typeof item.src === 'string' ? item.src.trim() : '';
           const safeMedia = src ? sanitizeUrl(src) : null;
           const alt = escapeHtml(t(item && item.alt, lang));
+          const embedUrl = getEmbedVideoUrl(src);
+          if (embedUrl) {
+            return `<div class="project-block__media project-block__media--embed ${extraClass}"><iframe src="${escapeHtml(embedUrl)}" title="${alt || 'Video'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+          }
           if (safeMedia && isVideoFileUrl(src)) {
             return `<div class="project-block__media ${extraClass}"><video src="${escapeHtml(safeMedia.href)}" autoplay loop muted playsinline preload="metadata" aria-label="${alt}"></video></div>`;
           }
