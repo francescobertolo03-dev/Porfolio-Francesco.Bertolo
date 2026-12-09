@@ -2211,12 +2211,12 @@
       "en": "Texture Research"
     },
     "subtitle": {
-      "it": "Esplorazione di minerali grezzi, texture da colata e trattamenti superficiali per applicazioni industriali.",
-      "en": "Exploration of raw minerals, casting textures, and surface treatments for industrial applications."
+      "it": "Texture Research è una ricerca visiva che ha l'obbiettivo di estrarre valore formale da elementi naturali e artificiali presenti nella vita quotidiana. Il progetto isola grane e microstrutture attraverso inquadrature ravvicinate, trasformando superfici ordinarie in campiture astratte prive del contesto originario. ",
+      "en": "Texture Research is a visual study focused on extracting formal value from everyday natural and artificial elements. By isolating grains and microstructures through close up framing, the project turns ordinary surfaces into abstract fields detached from their original context."
     },
     "client": {
-      "it": "Ricerca Personale",
-      "en": "Personal Research"
+      "it": "Progetto Personale",
+      "en": "Personal Project"
     },
     "year": "2025",
     "cover": "",
@@ -2228,8 +2228,13 @@
     "categories": [
       "experimental"
     ],
-    "service": "visual-research",
-    "searchFilters": [],
+    "service": "experimental",
+    "searchFilters": [
+      "case-study",
+      "graphic-design",
+      "digital",
+      "experimental"
+    ],
     "tags": [
       {
         "it": "materiali",
@@ -2246,12 +2251,12 @@
     ],
     "meta": {
       "roleOrCourse": {
-        "it": "Material Research / Experimental",
-        "en": "Material Research / Experimental"
+        "it": " Sperimentale / Editoriale/ Graphic Design",
+        "en": "Experimental / Editorial / Graphic Design"
       },
       "context": {
-        "it": "Experimental",
-        "en": "Experimental"
+        "it": "Caso Studio",
+        "en": "Case Study"
       },
       "team": {
         "it": "Solo",
@@ -2259,8 +2264,8 @@
       }
     },
     "credits": {
-      "it": "Material Research, Experimental",
-      "en": "Material Research, Experimental"
+      "it": "/",
+      "en": "/"
     },
     "seeMore": [],
     "blocks": [
@@ -2296,22 +2301,6 @@
           "width": "wide",
           "spacing": "small",
           "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "text",
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "Esplorazione di minerali grezzi, texture da colata e trattamenti superficiali per applicazioni industriali.",
-          "en": "Exploration of raw minerals, casting textures, and surface treatments for industrial applications."
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "textAlign": "left"
         }
       },
       {
