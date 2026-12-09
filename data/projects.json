@@ -2444,8 +2444,8 @@
       "en": "Site-specific exhibition structure investigating ecological transitions between alpine materials."
     },
     "client": {
-      "it": "DC× Cortina Design Weekend",
-      "en": "DC× Cortina Design Weekend"
+      "it": "Dolomiti Contemporanee",
+      "en": "Dolomiti Contemporanee"
     },
     "year": "2025",
     "cover": "",
@@ -2459,7 +2459,12 @@
       "experimental"
     ],
     "service": "exhibit-design",
-    "searchFilters": [],
+    "searchFilters": [
+      "exhibit-design",
+      "prototyping",
+      "experimental",
+      "case-study"
+    ],
     "tags": [
       {
         "it": "workshop",
@@ -2480,8 +2485,8 @@
         "en": "Exhibit Design / Spatial Architecture"
       },
       "context": {
-        "it": "Workshop",
-        "en": "Workshop"
+        "it": " Casi Studio",
+        "en": "Case Study"
       },
       "team": {
         "it": "Collettivo",
@@ -2489,7 +2494,7 @@
       }
     },
     "credits": {
-      "it": "Exhibit Design, Spatial Architecture",
+      "it": "Simone Baracco, Tommaso Populin, Pietro Fabris, Matilde Munarin, Matteo Solini, Pietro De Bortoli, Angelika Magnaguagno, Francesca Bozzato.",
       "en": "Exhibit Design, Spatial Architecture"
     },
     "seeMore": [],
