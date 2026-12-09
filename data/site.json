@@ -345,12 +345,12 @@
   },
   "about": {
     "paragraph1": {
-      "it": "Sono Francesco Bertolo, designer di [prodotto](works.html?cat=product) e [comunicazione](works.html?cat=communication) attivo in Italia. Il mio metodo si fonda su ricerca, test, [prototipazione](works.html?filter=prototyping) e lavoro diretto sui materiali.",
-      "en": "I’m Francesco Bertolo, a [product](works.html?cat=product) and [communication](works.html?cat=communication) designer based in Italy. My method is built on researching, testing, [prototyping](works.html?filter=prototyping), and working directly with materials."
+      "it": "Sono Francesco Bertolo, designer di [prodotto](works.html?cat=product) e [comunicazione](works.html?cat=communication) attivo in Italia. Il mio metodo si fonda su ricerca, [prototipazione](works.html?filter=prototyping) e lavoro diretto sui materiali.",
+      "en": "I’m Francesco Bertolo, a [product](works.html?cat=product) and [communication](works.html?cat=communication) designer based in Italy. My method is built on researching,  [prototyping](works.html?filter=prototyping) and working directly with materials."
     },
     "paragraph2": {
       "it": "Muovendomi tra oggetti fisici e sistemi visivi, affronto ogni progetto come un modo per esprimere il mio punto di vista e trasformare le idee in output funzionali e concreti.",
-      "en": "Moving between physical objects and visual systems, I treat every project as a way to express my point of view and turn ideas into functional, real-world results."
+      "en": "Moving between physical objects and visual systems, I treat every project as a way to express my point of view and turn ideas into functional, real world results."
     },
     "headings": {
       "experience": {
