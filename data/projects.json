@@ -2440,8 +2440,8 @@
       "en": "Area Ecotonale"
     },
     "subtitle": {
-      "it": "Struttura espositiva site-specific che indaga le transizioni ecologiche tra materiali alpini.",
-      "en": "Site-specific exhibition structure investigating ecological transitions between alpine materials."
+      "it": "Sviluppato durante lo SID Spring Camp ed esposto alla Cortina Design Week presso Dolomiti Contemporanee, Area Ecotonale è un'installazione materica realizzata in team.  \n\n\nIl progetto indaga l'ecotono come soglia di transizione e tensione tra ambienti diversi, mettendo a confronto materia costruita ed elementi naturali all'interno di un cubo. Il contrasto tra cemento e vegetazione definisce il volume dell'installazione, affiancato da un poster concettuale che mostra uno scontrino inglobato da elementi naturali per raccontare il rapporto tra uomo e ambiente.",
+      "en": "Developed during the SID Spring Camp and exhibited at Cortina Design Week at Dolomiti Contemporanee, Area Ecotonale is a team-based material installation.\n\nThe project explores the ecotone as a zone of transition and tension between distinct environments, staging a dialogue between built matter and natural elements inside a cube. Contrast between concrete and vegetation shapes the installation's volume, paired with a conceptual poster featuring a receipt overtaken by natural elements to address human-environment dynamics."
     },
     "client": {
       "it": "Dolomiti Contemporanee",
@@ -2481,8 +2481,8 @@
     ],
     "meta": {
       "roleOrCourse": {
-        "it": "Exhibit Design / Spatial Architecture",
-        "en": "Exhibit Design / Spatial Architecture"
+        "it": "Exhibit Design ",
+        "en": "Exhibit Design "
       },
       "context": {
         "it": " Casi Studio",
@@ -2495,9 +2495,17 @@
     },
     "credits": {
       "it": "Simone Baracco, Tommaso Populin, Pietro Fabris, Matilde Munarin, Matteo Solini, Pietro De Bortoli, Angelika Magnaguagno, Francesca Bozzato.",
-      "en": "Exhibit Design, Spatial Architecture"
+      "en": "Simone Baracco, Tommaso Populin, Pietro Fabris, Matilde Munarin, Matteo Solini, Pietro De Bortoli, Angelika Magnaguagno, Francesca Bozzato."
     },
-    "seeMore": [],
+    "seeMore": [
+      {
+        "label": {
+          "it": "Dolomiti Contemporanee",
+          "en": "Dolomiti Contemporanee"
+        },
+        "url": "https://www.instagram.com/dolomiticontemporanee?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw=="
+      }
+    ],
     "blocks": [
       {
         "type": "image-single",
