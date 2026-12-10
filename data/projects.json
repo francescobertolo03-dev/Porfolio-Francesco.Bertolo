@@ -1543,15 +1543,15 @@
       "en": "Flintstones"
     },
     "subtitle": {
-      "it": "Flintstones nasce da un uso alternativo del legno abbinato al cemento, per creare un oggetto ogni volta diverso ma riproducibile in serie. Un ramo d'albero fa da struttura centrale e impugnatura tra due dischi in cemento, unendo la forma naturale e irregolare del legno a un sistema preciso e ripetibile.",
-      "en": "Flintstones explores an alternative use of wood paired with concrete, to create a one of a kind object that can still be reproduced in series. A tree branch acts as the central structure and grip between two concrete plates, combining the natural, irregular shape of wood with a repeatable system."
+      "it": "Flintstones è un progetto sperimentale, che fa un uso alternativo del legno abbinato al cemento, per creare un oggetto ogni volta diverso ma riproducibile in serie. Un ramo d'albero fa da struttura centrale e impugnatura tra due dischi in cemento, unendo la forma naturale e irregolare del legno ad un sistema preciso e ripetibile.",
+      "en": "Flintstones is an experimental project exploring an alternative use of wood paired with concrete to create an object that is unique every time, yet reproducible in series. A tree branch serves as the central structure and handle between two concrete discs, combining the natural, irregular form of wood with a precise, repeatable system."
     },
     "client": {
       "it": "SID",
       "en": "SID"
     },
     "year": "2024",
-    "cover": "",
+    "cover": "./assets/projects/flintstones/dsc-5680.webp",
     "coverPosition": "",
     "coverVideo": "",
     "coverVideoAudio": false,
@@ -1607,7 +1607,7 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/flintstones/bilancere-1.webp",
         "position": "",
         "alt": {
           "it": "Flintstones vista principale",
@@ -1625,7 +1625,7 @@
       },
       {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/flintstones/bilancere-7.webp",
         "position": "",
         "alt": {
           "it": "Flintstones dettaglio costruttivo",
@@ -1642,128 +1642,44 @@
         }
       },
       {
-        "type": "image-grid",
-        "columns": 2,
-        "items": [
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "Flintstones modulo A",
-              "en": "Flintstones module A"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "Flintstones modulo B",
-              "en": "Flintstones module B"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
+        "type": "image-single",
+        "src": "./assets/projects/flintstones/bilancere-8.webp",
+        "position": "",
+        "alt": {
+          "it": "Flintstones dettaglio costruttivo",
+          "en": "Flintstones construction detail"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "7-8"
-        }
-      },
-      {
-        "type": "special",
-        "items": [
-          {
-            "src": "",
-            "position": "",
-            "alt": {
-              "it": "Flintstones dettaglio 1",
-              "en": "Flintstones detail 1"
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "alt": {
-              "it": "Flintstones dettaglio 2",
-              "en": "Flintstones detail 2"
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "alt": {
-              "it": "Flintstones vista verticale",
-              "en": "Flintstones tall view"
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 3,
-        "items": [
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "Flintstones vista 1",
-              "en": "Flintstones view 1"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "Flintstones vista 2",
-              "en": "Flintstones view 2"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "Flintstones vista 3",
-              "en": "Flintstones view 3"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "9-16"
+          "aspectRatio": "16-9"
         }
       },
       {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/flintstones/dsc-5664.webp",
+        "position": "",
+        "alt": {
+          "it": "Flintstones dettaglio costruttivo",
+          "en": "Flintstones construction detail"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/flintstones/pollo1.webp",
         "position": "",
         "alt": {
           "it": "Flintstones vista finale",
@@ -1775,8 +1691,69 @@
         },
         "layout": {
           "width": "wide",
-          "spacing": "none",
+          "spacing": "small",
           "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 4,
+        "items": [
+          {
+            "src": "./assets/projects/flintstones/immagine-whatsapp-2025-05-23-ore-18-32-57-0e4f318f-3.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            },
+            "position": "100% 19%"
+          },
+          {
+            "src": "./assets/projects/flintstones/immagine-whatsapp-2025-05-23-ore-18-32-58-e21bc052-3.webp",
+            "position": "50% 24%",
+            "aspectRatio": "",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/flintstones/foto-stampo.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            },
+            "position": "57% 50%"
+          },
+          {
+            "src": "./assets/projects/flintstones/immagine-whatsapp-2025-05-23-ore-18-32-58-15554d84-2.webp",
+            "position": "50% 100%",
+            "aspectRatio": "",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "1-1"
         }
       }
     ]
