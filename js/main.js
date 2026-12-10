@@ -446,8 +446,10 @@
       : [];
 
     const wantAudio = Boolean(project.coverVideoAudio);
+    const coverPosCss = R.sanitizeObjectPosition(project.coverPosition);
+    const coverStyleAttr = coverPosCss ? ` style="${coverPosCss}"` : '';
     const videoHtml = coverVideoSrc
-      ? `<video class="project__cover-video" src="${esc(coverVideoSrc)}" muted loop playsinline preload="metadata"${wantAudio ? ' data-audio="true"' : ''}></video>${wantAudio ? '<button type="button" class="video-audio-btn" aria-pressed="false">Audio: OFF</button>' : ''}`
+      ? `<video class="project__cover-video" src="${esc(coverVideoSrc)}"${coverStyleAttr} muted loop playsinline preload="metadata"${wantAudio ? ' data-audio="true"' : ''}></video>${wantAudio ? '<button type="button" class="video-audio-btn" aria-pressed="false">Audio: OFF</button>' : ''}`
       : '';
 
     if (coverSrc) {
@@ -456,11 +458,11 @@
         ? [coverSrc, ...slides]
             .map(
               (src, idx) =>
-                `<div class="project__slide${idx === 0 ? ' is-active' : ''}"><img src="${esc(src)}" alt="${altText}" loading="lazy" onerror="this.style.display='none'"></div>`
+                `<div class="project__slide${idx === 0 ? ' is-active' : ''}"><img src="${esc(src)}" alt="${altText}"${coverStyleAttr} loading="lazy" onerror="this.style.display='none'"></div>`
             )
             .join('')
         : '';
-      return `<img src="${esc(coverSrc)}" alt="${altText}" loading="lazy" onerror="this.style.display='none'">${slidesHtml}${videoHtml}`;
+      return `<img src="${esc(coverSrc)}" alt="${altText}"${coverStyleAttr} loading="lazy" onerror="this.style.display='none'">${slidesHtml}${videoHtml}`;
     }
 
     return `<div class="${placeholderClass}">${indexNumber}</div>${videoHtml}`;
@@ -474,8 +476,10 @@
 
   function renderStaticCoverMedia(project, indexNumber, placeholderClass) {
     const coverSrc = sanitizeMediaUrl(project.cover);
+    const coverPosCss = R.sanitizeObjectPosition(project.coverPosition);
+    const coverStyleAttr = coverPosCss ? ` style="${coverPosCss}"` : '';
     if (coverSrc) {
-      return `<img src="${esc(coverSrc)}" alt="${esc(t(project.title))}" loading="lazy" onerror="this.style.display='none'">`;
+      return `<img src="${esc(coverSrc)}" alt="${esc(t(project.title))}"${coverStyleAttr} loading="lazy" onerror="this.style.display='none'">`;
     }
     return `<div class="${placeholderClass}">${indexNumber}</div>`;
   }
@@ -485,15 +489,17 @@
     if (!heroSrc) {
       return `<div class="${placeholderClass}">${indexNumber}</div>`;
     }
+    const heroPosCss = R.sanitizeObjectPosition(project.heroPosition || project.coverPosition);
+    const heroStyleAttr = heroPosCss ? ` style="${heroPosCss}"` : '';
     if (isVideoAssetUrl(heroSrc)) {
       const altText = esc(t(project.title));
       const wantHeroAudio = Boolean(project.heroMediaAudio);
       const btnHtml = wantHeroAudio
         ? '<button type="button" class="video-audio-btn" aria-pressed="false">Audio: OFF</button>'
         : '';
-      return `<video src="${esc(heroSrc)}" autoplay loop muted playsinline preload="metadata"${wantHeroAudio ? ' data-audio="true"' : ''} aria-label="${altText}"></video>${btnHtml}`;
+      return `<video src="${esc(heroSrc)}"${heroStyleAttr} autoplay loop muted playsinline preload="metadata"${wantHeroAudio ? ' data-audio="true"' : ''} aria-label="${altText}"></video>${btnHtml}`;
     }
-    return `<img src="${esc(heroSrc)}" alt="${esc(t(project.title))}" loading="eager" onerror="this.style.display='none'">`;
+    return `<img src="${esc(heroSrc)}" alt="${esc(t(project.title))}"${heroStyleAttr} loading="eager" onerror="this.style.display='none'">`;
   }
 
   /* ----------------------------------------

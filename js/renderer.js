@@ -146,6 +146,16 @@
     return classes.join(' ');
   }
 
+  function sanitizeObjectPosition(rawPos) {
+    if (typeof rawPos !== 'string') return '';
+    const match = rawPos.trim().match(/^(\d{1,3}(?:\.\d+)?)\s*%\s+(\d{1,3}(?:\.\d+)?)\s*%$/);
+    if (!match) return '';
+    const x = Math.max(0, Math.min(100, parseFloat(match[1])));
+    const y = Math.max(0, Math.min(100, parseFloat(match[2])));
+    if (x === 50 && y === 50) return '';
+    return `object-position: ${x}% ${y}%;`;
+  }
+
   function getEmbedVideoUrl(rawUrl) {
     if (typeof rawUrl !== 'string') return null;
     const trimmed = rawUrl.trim();
@@ -199,10 +209,12 @@
     ]
       .filter(Boolean)
       .join(' ');
+    const posCss = sanitizeObjectPosition(item && item.position);
+    const styleAttr = posCss ? ` style="${posCss}"` : '';
     const audioBtnHtml = showAudioBtn
       ? `<button type="button" class="video-audio-btn" aria-pressed="${startMuted ? 'false' : 'true'}">${startMuted ? 'Audio: OFF' : 'Audio: ON'}</button>`
       : '';
-    return `<div class="project-block__media${showAudioBtn ? ' video-audio-wrap' : ''}"><video src="${escapeHtml(safeMedia.href)}"${posterAttr} ${attrs}${wantAudio ? ' data-audio="true"' : ''} aria-label="${alt}"></video>${audioBtnHtml}</div>`;
+    return `<div class="project-block__media${showAudioBtn ? ' video-audio-wrap' : ''}"><video src="${escapeHtml(safeMedia.href)}"${posterAttr}${styleAttr} ${attrs}${wantAudio ? ' data-audio="true"' : ''} aria-label="${alt}"></video>${audioBtnHtml}</div>`;
   }
 
   function renderMediaFrame(item, lang) {
@@ -218,8 +230,10 @@
     if (getEmbedVideoUrl(src) || isVideoFileUrl(src)) {
       mediaEl = renderVideoElement(item, lang);
     } else {
+      const posCss = sanitizeObjectPosition(item && item.position);
+      const styleAttr = posCss ? ` style="${posCss}"` : '';
       mediaEl = safeMedia
-        ? `<div class="project-block__media"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}" loading="lazy" onerror="this.style.display='none'"></div>`
+        ? `<div class="project-block__media"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}"${styleAttr} loading="lazy" onerror="this.style.display='none'"></div>`
         : '<div class="project-block__media"><div class="project-detail__gallery-placeholder"></div></div>';
     }
 
@@ -266,14 +280,16 @@
           const safeMedia = src ? sanitizeUrl(src) : null;
           const alt = escapeHtml(t(item && item.alt, lang));
           const embedUrl = getEmbedVideoUrl(src);
+          const posCss = sanitizeObjectPosition(item && item.position);
+          const styleAttr = posCss ? ` style="${posCss}"` : '';
           if (embedUrl) {
             return `<div class="project-block__media project-block__media--embed ${extraClass}"><iframe src="${escapeHtml(embedUrl)}" title="${alt || 'Video'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
           }
           if (safeMedia && isVideoFileUrl(src)) {
-            return `<div class="project-block__media ${extraClass}"><video src="${escapeHtml(safeMedia.href)}" autoplay loop muted playsinline preload="metadata" aria-label="${alt}"></video></div>`;
+            return `<div class="project-block__media ${extraClass}"><video src="${escapeHtml(safeMedia.href)}"${styleAttr} autoplay loop muted playsinline preload="metadata" aria-label="${alt}"></video></div>`;
           }
           if (safeMedia) {
-            return `<div class="project-block__media ${extraClass}"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}" loading="lazy" onerror="this.style.display='none'"></div>`;
+            return `<div class="project-block__media ${extraClass}"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}"${styleAttr} loading="lazy" onerror="this.style.display='none'"></div>`;
           }
           return `<div class="project-detail__gallery-placeholder ${extraClass}"></div>`;
         };
@@ -333,6 +349,7 @@
   global.PortfolioRenderer = {
     escapeHtml: escapeHtml,
     sanitizeUrl: sanitizeUrl,
+    sanitizeObjectPosition: sanitizeObjectPosition,
     t: t,
     renderRichText: renderRichText,
     renderBlock: renderBlock,
