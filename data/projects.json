@@ -2905,7 +2905,7 @@
     "cover": "",
     "coverVideo": "",
     "coverVideoAudio": false,
-    "heroMedia": "",
+    "heroMedia": "./assets/projects/anatomia-del-peccato/mockup-a6-1-1.webp",
     "heroMediaAudio": false,
     "hoverSlides": [],
     "categories": [
@@ -2955,7 +2955,7 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/anatomia-del-peccato/mockup-poster-completi.webp",
         "alt": {
           "it": "Anatomia Del Peccato vista principale",
           "en": "Anatomia Del Peccato main view"
@@ -2972,10 +2972,10 @@
       },
       {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/anatomia-del-peccato/mockup-poster-mano.webp",
         "alt": {
-          "it": "Anatomia Del Peccato dettaglio costruttivo",
-          "en": "Anatomia Del Peccato construction detail"
+          "it": "",
+          "en": ""
         },
         "caption": {
           "it": "",
@@ -2984,36 +2984,20 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9"
+          "aspectRatio": "7-8"
         }
       },
       {
-        "type": "image-grid",
-        "columns": 2,
-        "items": [
-          {
-            "src": "",
-            "alt": {
-              "it": "Anatomia Del Peccato modulo A",
-              "en": "Anatomia Del Peccato module A"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Anatomia Del Peccato modulo B",
-              "en": "Anatomia Del Peccato module B"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
+        "type": "image-single",
+        "src": "./assets/projects/anatomia-del-peccato/mockup-poster-sangue.webp",
+        "alt": {
+          "it": "",
+          "en": ""
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
         "layout": {
           "width": "wide",
           "spacing": "small",
@@ -3021,66 +3005,31 @@
         }
       },
       {
-        "type": "special",
-        "items": [
-          {
-            "src": "",
-            "alt": {
-              "it": "Anatomia Del Peccato dettaglio 1",
-              "en": "Anatomia Del Peccato detail 1"
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Anatomia Del Peccato dettaglio 2",
-              "en": "Anatomia Del Peccato detail 2"
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Anatomia Del Peccato vista verticale",
-              "en": "Anatomia Del Peccato tall view"
-            }
-          }
-        ],
+        "type": "image-single",
+        "src": "./assets/projects/anatomia-del-peccato/mockup-poster-sanguee.webp",
+        "alt": {
+          "it": "",
+          "en": ""
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
         "layout": {
           "width": "wide",
-          "spacing": "small"
+          "spacing": "small",
+          "aspectRatio": "7-8"
         }
       },
       {
         "type": "image-grid",
-        "columns": 3,
+        "columns": 2,
         "items": [
           {
-            "src": "",
+            "src": "./assets/projects/anatomia-del-peccato/422310529-11772947-4.mp4",
             "alt": {
-              "it": "Anatomia Del Peccato vista 1",
-              "en": "Anatomia Del Peccato view 1"
-            },
-            "caption": {
               "it": "",
               "en": ""
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Anatomia Del Peccato vista 2",
-              "en": "Anatomia Del Peccato view 2"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "alt": {
-              "it": "Anatomia Del Peccato vista 3",
-              "en": "Anatomia Del Peccato view 3"
             },
             "caption": {
               "it": "",
@@ -3092,23 +3041,6 @@
           "width": "wide",
           "spacing": "small",
           "aspectRatio": "9-16"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "",
-        "alt": {
-          "it": "Anatomia Del Peccato vista finale",
-          "en": "Anatomia Del Peccato final view"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "none",
-          "aspectRatio": "16-9"
         }
       }
     ]
