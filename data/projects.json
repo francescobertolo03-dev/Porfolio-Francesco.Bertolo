@@ -987,8 +987,8 @@
       "en": "Cubo"
     },
     "subtitle": {
-      "it": "Sistema espositivo ad incastro in alluminio grezzo e gomma riciclata progettato per installazioni pop-up.",
-      "en": "Interlocking raw aluminum and recycled rubber display system designed for pop-up installations."
+      "it": "Sviluppato all'interno di sottosuola [Research], Cubo è un prototipo funzionante di diffusore Hi-Fi passivo a 3 vie che mette a nudo la propria logica costruttiva. Nulla è nascosto, I coni non si limitano a emettere suono, ma scavano il proprio spazio nel volume, così come ogni vite si ricava la propria sede.\n\nUn volume cubico bianco ospita un woofer da 6\", un mid bass da 3\" e un tweeter da 1.2\" con una tromba dedicata; incavi frontali e fissaggi a vista definiscono l'estetica dell'oggetto.",
+      "en": "Developed within sottosuola [Research], Cubo is a working 3-way passive Hi-Fi speaker prototype that puts its constructive logic on full display. Nothing is concealed, The drivers do more than emit sound, they carve their own space into the volume, just as every screw claims its seat.\n\nA stark white cube houses a 6\" woofer, a 3\" mid bass, and a 1.2\" tweeter paired with a dedicated horn; recessed contours and exposed fasteners define the object's form."
     },
     "client": {
       "it": "Sottosuola [Research]",
@@ -1079,22 +1079,6 @@
           "width": "wide",
           "spacing": "small",
           "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "text",
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "Sistema espositivo ad incastro in alluminio grezzo e gomma riciclata progettato per installazioni pop-up.",
-          "en": "Interlocking raw aluminum and recycled rubber display system designed for pop-up installations."
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "textAlign": "left"
         }
       },
       {
