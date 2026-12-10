@@ -10,8 +10,8 @@
       "en": "Multi [3][5]"
     },
     "subtitle": {
-      "it": "Ambienti Sonori esplora l'intersezione tra suono e acustica spaziale attraverso un'architettura di prodotto modulare.\n\nSistema acustico progettato per integrarsi con discrezione nello spazio architettonico, bilanciando prestazioni sonore, modularità e cura dei materiali.",
-      "en": "Ambienti Sonori explores the intersection of sound and spatial acoustics through modular product architecture.\n\nAcoustic system designed to integrate seamlessly into architectural spaces, balancing sound performance, modularity, and material craft."
+      "it": "Progettata per Ambienti Sonori, Multi [3][5] è una tromba multicellulare stampata in 3D in materiale composito. Unisce diffusione sonora uniforme, solidità strutturale e peso contenuto. Definita attraverso test mirati, una rete esterna di nervature organiche a vista irrigidisce le pareti e smorza le risonanze senza appesantire la struttura. \n\nIl lavoro copre progettazione, prototipazione, montaggio, comunicazione e un case su misura per il trasporto della tromba nel suo utilizzo reale tra eventi musicali.",
+      "en": "Designed for Ambienti Sonori, Multi [3][5] is a composite 3D printed multicellular horn. It combines even sound dispersion, structural strength, and low weight. Developed through targeted testing, an exposed web of organic ribs stiffens the walls and dampens resonances without adding bulk. \n\nThe work spans design, prototyping, assembly, communication, and a custom case for transporting the horn across live music events."
     },
     "client": {
       "it": "Ambienti Sonori",
@@ -74,6 +74,41 @@
           "en": "Milano Design week 2026"
         },
         "url": "https://www.instagram.com/p/DXMr2qogiUT/?utm_source=ig_web_copy_link&lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+      },
+      {
+        "label": {
+          "it": "From Disco Vicenza",
+          "en": "From Disco Vicenza"
+        },
+        "url": "https://www.instagram.com/p/Ddd4WXuir1i/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+      },
+      {
+        "label": {
+          "it": "Aria Pura",
+          "en": "Aria Pura"
+        },
+        "url": "https://www.instagram.com/p/DcLjYIIDtn0/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+      },
+      {
+        "label": {
+          "it": "Dickies",
+          "en": "Dickies"
+        },
+        "url": "https://www.instagram.com/p/DY2khOgDLIp/?utm_source=ig_web_copy_link&bqrl=NTc4MTIwNjQ2YQ=="
+      },
+      {
+        "label": {
+          "it": "Crocs",
+          "en": "Crocs"
+        },
+        "url": "https://www.instagram.com/p/DfARR10COxj/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+      },
+      {
+        "label": {
+          "it": "Noto",
+          "en": "Noto"
+        },
+        "url": "https://www.instagram.com/p/DbRqe-GjF9D/?utm_source=ig_web_copy_link&cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
       }
     ],
     "blocks": [
@@ -167,22 +202,6 @@
         }
       },
       {
-        "type": "text",
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "With a GitHub Enterprise account, you can restrict access to your GitHub Pages site by publishing it privately. You can use privately published sites to share your internal documentation or knowledge base with members of your enterprise. You can try GitHub Enterprise risk-free for 30 days.",
-          "en": "With a GitHub Enterprise account, you can restrict access to your GitHub Pages site by publishing it privately. You can use privately published sites to share your internal documentation or knowledge base with members of your enterprise. You can try GitHub Enterprise risk-free for 30 days."
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "textAlign": "left"
-        }
-      },
-      {
         "type": "special",
         "items": [
           {
@@ -210,34 +229,6 @@
         "layout": {
           "width": "wide",
           "spacing": "small"
-        }
-      },
-      {
-        "type": "split",
-        "src": "./assets/projects/multi-3-5/images-8.webp",
-        "alt": {
-          "it": "",
-          "en": ""
-        },
-        "caption": {
-          "it": "With a GitHub Enterprise account, you can restrict access to your GitHub Pages site by publishing it privately. You can use privately published sites to share your internal documentation or knowledge base with members of your enterprise. You can try GitHub Enterprise risk-free for 30 days.",
-          "en": "With a GitHub Enterprise account, you can restrict access to your GitHub Pages site by publishing it privately. You can use privately published sites to share your internal documentation or knowledge base with members of your enterprise. You can try GitHub Enterprise risk-free for 30 days."
-        },
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "With a GitHub Enterprise account, you can restrict access to your GitHub Pages site by publishing it privately. You can use privately published sites to share your internal documentation or knowledge base with members of your enterprise. You can try GitHub Enterprise risk-free for 30 days.",
-          "en": "With a GitHub Enterprise account, you can restrict access to your GitHub Pages site by publishing it privately. You can use privately published sites to share your internal documentation or knowledge base with members of your enterprise. You can try GitHub Enterprise risk-free for 30 days."
-        },
-        "layout": {
-          "width": "wide",
-          "ratio": "50-50",
-          "reverse": false,
-          "spacing": "small",
-          "textAlign": "left",
-          "aspectRatio": "auto"
         }
       }
     ]
