@@ -653,6 +653,7 @@
           ? raw.items.map((it) => ({
               src: String((it && it.src) || ''),
               position: normalizeCropPosition(it && it.position),
+              aspectRatio: LAYOUT_ASPECTS.includes(it && it.aspectRatio) ? it.aspectRatio : '',
               alt: ensureBi(it && it.alt),
               caption: ensureBi(it && it.caption),
             }))
@@ -663,8 +664,8 @@
           items: items.length
             ? items
             : [
-                { src: '', position: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } },
-                { src: '', position: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } },
+                { src: '', position: '', aspectRatio: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } },
+                { src: '', position: '', aspectRatio: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } },
               ],
           layout: {
             width: LAYOUT_WIDTHS.includes(layout.width) ? layout.width : 'wide',
@@ -4588,6 +4589,8 @@
               : await processUploadedImageForProject(f, getSlug());
             items.push({
               src: jsonPath,
+              position: '',
+              aspectRatio: '',
               alt: { it: '', en: '' },
               caption: { it: '', en: '' },
             });
@@ -4617,7 +4620,7 @@
               className: 'btn btn--secondary btn--xs',
               text: '+ Aggiungi slot vuoto',
               onClick: () => {
-                items.push({ src: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } });
+                items.push({ src: '', position: '', aspectRatio: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } });
                 markDirty(true);
                 drawBlocks();
               },
@@ -4679,6 +4682,33 @@
               getSlug,
               allowVideo: true,
             }),
+            (() => {
+              const aspectOpts = [
+                ['', 'Eredita dal blocco'],
+                ['auto', 'Auto (originale)'],
+                ['16-9', '16:9'],
+                ['4-3', '4:3'],
+                ['1-1', '1:1'],
+                ['4-5', '4:5'],
+                ['7-8', '7:8 (690×788)'],
+                ['9-16', '9:16 (453×805)'],
+              ];
+              const sel = el(
+                'select',
+                { className: 'select select--sm' },
+                aspectOpts.map(([val, lbl]) => el('option', { value: val, text: lbl }))
+              );
+              sel.value = LAYOUT_ASPECTS.includes(item.aspectRatio) ? item.aspectRatio : '';
+              sel.addEventListener('change', () => {
+                item.aspectRatio = sel.value;
+                markDirty(true);
+                if (activeVisualFrame) renderVisualCanvas();
+              });
+              return el('div', { className: 'field' }, [
+                el('label', { className: 'field__label', text: 'Proporzioni slot (Aspect Ratio)' }),
+                sel,
+              ]);
+            })(),
             createBiField({ label: 'Alt', obj: item.alt }),
             createBiField({
               label: 'Didascalia (supporta [parola](url))',
