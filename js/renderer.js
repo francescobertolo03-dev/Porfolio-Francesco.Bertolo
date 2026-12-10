@@ -183,12 +183,16 @@
     const src = item && typeof item.src === 'string' ? item.src.trim() : '';
     const embedUrl = getEmbedVideoUrl(src);
     const alt = escapeHtml(t(item && item.alt, lang));
+    const itemAspect =
+      item && typeof item.aspectRatio === 'string' && ALLOWED_ASPECTS.has(item.aspectRatio)
+        ? ` media--aspect-${item.aspectRatio}`
+        : '';
     if (embedUrl) {
-      return `<div class="project-block__media project-block__media--embed"><iframe src="${escapeHtml(embedUrl)}" title="${alt || 'Video'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+      return `<div class="project-block__media project-block__media--embed${itemAspect}"><iframe src="${escapeHtml(embedUrl)}" title="${alt || 'Video'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
     }
     const safeMedia = src ? sanitizeUrl(src) : null;
     if (!safeMedia) {
-      return '<div class="project-block__media"><div class="project-detail__gallery-placeholder"></div></div>';
+      return `<div class="project-block__media${itemAspect}"><div class="project-detail__gallery-placeholder"></div></div>`;
     }
     const posterRaw = item && typeof item.poster === 'string' ? item.poster.trim() : '';
     const safePoster = posterRaw ? sanitizeUrl(posterRaw) : null;
@@ -214,7 +218,7 @@
     const audioBtnHtml = showAudioBtn
       ? `<button type="button" class="video-audio-btn" aria-pressed="${startMuted ? 'false' : 'true'}">${startMuted ? 'Audio: OFF' : 'Audio: ON'}</button>`
       : '';
-    return `<div class="project-block__media${showAudioBtn ? ' video-audio-wrap' : ''}"><video src="${escapeHtml(safeMedia.href)}"${posterAttr}${styleAttr} ${attrs}${wantAudio ? ' data-audio="true"' : ''} aria-label="${alt}"></video>${audioBtnHtml}</div>`;
+    return `<div class="project-block__media${itemAspect}${showAudioBtn ? ' video-audio-wrap' : ''}"><video src="${escapeHtml(safeMedia.href)}"${posterAttr}${styleAttr} ${attrs}${wantAudio ? ' data-audio="true"' : ''} aria-label="${alt}"></video>${audioBtnHtml}</div>`;
   }
 
   function renderMediaFrame(item, lang) {
@@ -232,9 +236,13 @@
     } else {
       const posCss = sanitizeObjectPosition(item && item.position);
       const styleAttr = posCss ? ` style="${posCss}"` : '';
+      const itemAspect =
+        item && typeof item.aspectRatio === 'string' && ALLOWED_ASPECTS.has(item.aspectRatio)
+          ? ` media--aspect-${item.aspectRatio}`
+          : '';
       mediaEl = safeMedia
-        ? `<div class="project-block__media"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}"${styleAttr} loading="lazy" onerror="this.style.display='none'"></div>`
-        : '<div class="project-block__media"><div class="project-detail__gallery-placeholder"></div></div>';
+        ? `<div class="project-block__media${itemAspect}"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}"${styleAttr} loading="lazy" onerror="this.style.display='none'"></div>`
+        : `<div class="project-block__media${itemAspect}"><div class="project-detail__gallery-placeholder"></div></div>`;
     }
 
     return `<figure class="project-block__figure">${mediaEl}${captionHtml}</figure>`;
