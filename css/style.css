@@ -631,7 +631,7 @@ img {
   font-size: 20px;
   font-weight: var(--font-weight-regular);
   line-height: 24px;
-  letter-spacing: -0.4px;
+  letter-spacing: 0.2px;
   padding-top: 0;
   max-width: 599px;
 }
@@ -757,7 +757,7 @@ img {
   font-size: 20px;
   font-weight: var(--font-weight-regular);
   line-height: 22px;
-  letter-spacing: -0.2px;
+  letter-spacing: 0.2px;
   max-width: 570px;
 }
 
@@ -2068,7 +2068,7 @@ a.about-table__cell--strong:hover {
     padding-top: 0;
     font-size: 18px;
     line-height: 24px;
-    letter-spacing: -0.36px;
+    letter-spacing: 0.2px;
   }
 
   .project-detail__meta-row {
@@ -2614,7 +2614,7 @@ a.about-table__cell--strong:hover {
   font-size: 20px;
   font-weight: var(--font-weight-regular);
   line-height: 24px;
-  letter-spacing: -0.2px;
+  letter-spacing: 0.2px;
   max-width: 570px;
 }
 
