@@ -599,6 +599,23 @@
     }
   }
 
+  function normalizeCropPosition(rawPos) {
+    if (typeof rawPos !== 'string') return '';
+    const match = rawPos.trim().match(/^(\d{1,3}(?:\.\d+)?)\s*%\s+(\d{1,3}(?:\.\d+)?)\s*%$/);
+    if (!match) return '';
+    const x = Math.round(Math.max(0, Math.min(100, parseFloat(match[1]))));
+    const y = Math.round(Math.max(0, Math.min(100, parseFloat(match[2]))));
+    if (x === 50 && y === 50) return '';
+    return `${x}% ${y}%`;
+  }
+
+  function parseCropXY(rawPos) {
+    const norm = normalizeCropPosition(rawPos);
+    if (!norm) return { x: 50, y: 50 };
+    const parts = norm.split(/\s+/);
+    return { x: parseInt(parts[0], 10) || 50, y: parseInt(parts[1], 10) || 50 };
+  }
+
   function normalizeBlock(raw) {
     if (!raw || typeof raw !== 'object') return createEmptyBlock('text');
     const type = raw.type === 'image-asymmetric' ? 'special' : raw.type;
@@ -620,6 +637,7 @@
         return {
           type: 'image-single',
           src: String(raw.src || ''),
+          position: normalizeCropPosition(raw.position),
           alt: ensureBi(raw.alt),
           caption: ensureBi(raw.caption),
           layout: {
@@ -634,6 +652,7 @@
         const items = Array.isArray(raw.items)
           ? raw.items.map((it) => ({
               src: String((it && it.src) || ''),
+              position: normalizeCropPosition(it && it.position),
               alt: ensureBi(it && it.alt),
               caption: ensureBi(it && it.caption),
             }))
@@ -644,8 +663,8 @@
           items: items.length
             ? items
             : [
-                { src: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } },
-                { src: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } },
+                { src: '', position: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } },
+                { src: '', position: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } },
               ],
           layout: {
             width: LAYOUT_WIDTHS.includes(layout.width) ? layout.width : 'wide',
@@ -660,6 +679,7 @@
           const it = srcItems[i] || {};
           return {
             src: String(it.src || ''),
+            position: normalizeCropPosition(it.position),
             alt: ensureBi(it.alt),
           };
         });
@@ -676,6 +696,7 @@
         return {
           type: 'split',
           src: String(raw.src || ''),
+          position: normalizeCropPosition(raw.position),
           alt: ensureBi(raw.alt),
           caption: ensureBi(raw.caption),
           label: ensureBi(raw.label),
@@ -732,9 +753,11 @@
       client: ensureBi(p.client),
       year: String(p.year != null ? p.year : new Date().getFullYear()),
       cover: normalizeMediaJsonPath(p.cover),
+      coverPosition: normalizeCropPosition(p.coverPosition),
       coverVideo: normalizeMediaJsonPath(p.coverVideo),
       coverVideoAudio: Boolean(p.coverVideoAudio),
       heroMedia: normalizeMediaJsonPath(p.heroMedia),
+      heroPosition: normalizeCropPosition(p.heroPosition),
       heroMediaAudio: Boolean(p.heroMediaAudio),
       hoverSlides: Array.isArray(p.hoverSlides) ? p.hoverSlides.map((s) => normalizeMediaJsonPath(s)) : [],
       categories: Array.isArray(p.categories) ? p.categories.map((c) => String(c)) : [],
@@ -1560,7 +1583,79 @@
     ]);
   }
 
-  function createWebpUploader({ label, getSrc, setSrc, getSlug, onClear, allowVideo = false }) {
+  function createCropPositionControl({ getPos, setPos, onPreviewUpdate }) {
+    const ctrl = el('div', { className: 'crop-pos-ctrl' });
+    const anchors = [
+      [0, 0, 'Alto Sinistra'],
+      [50, 0, 'Alto Centro'],
+      [100, 0, 'Alto Destra'],
+      [0, 50, 'Centro Sinistra'],
+      [50, 50, 'Centro'],
+      [100, 50, 'Centro Destra'],
+      [0, 100, 'Basso Sinistra'],
+      [50, 100, 'Basso Centro'],
+      [100, 100, 'Basso Destra'],
+    ];
+    const grid = el('div', { className: 'crop-pos-grid' });
+    const dotBtns = anchors.map(([ax, ay, title]) => {
+      const btn = el('button', {
+        type: 'button',
+        className: 'crop-pos-dot',
+        title: `Posizione crop: ${title}`,
+        onClick: () => applyPos(ax, ay),
+      });
+      grid.appendChild(btn);
+      return { btn, ax, ay };
+    });
+
+    const xSlider = el('input', { type: 'range', min: '0', max: '100', step: '1' });
+    const ySlider = el('input', { type: 'range', min: '0', max: '100', step: '1' });
+    const xValEl = el('span', { className: 'crop-pos-val' });
+    const yValEl = el('span', { className: 'crop-pos-val' });
+    const resetBtn = el('button', {
+      type: 'button',
+      className: 'btn btn--ghost btn--xs',
+      text: 'Centro',
+      title: 'Ripristina posizione crop al centro (50% 50%)',
+      onClick: () => applyPos(50, 50),
+    });
+
+    function syncUi() {
+      const { x, y } = parseCropXY(getPos());
+      xSlider.value = String(x);
+      ySlider.value = String(y);
+      xValEl.textContent = `${x}%`;
+      yValEl.textContent = `${y}%`;
+      dotBtns.forEach(({ btn, ax, ay }) => {
+        btn.classList.toggle('is-active', x === ax && y === ay);
+      });
+    }
+
+    function applyPos(x, y) {
+      const norm = x === 50 && y === 50 ? '' : `${x}% ${y}%`;
+      setPos(norm);
+      markDirty(true);
+      syncUi();
+      if (onPreviewUpdate) onPreviewUpdate();
+      if (activeVisualFrame) renderVisualCanvas();
+    }
+
+    xSlider.addEventListener('input', () => applyPos(parseInt(xSlider.value, 10), parseInt(ySlider.value, 10)));
+    ySlider.addEventListener('input', () => applyPos(parseInt(xSlider.value, 10), parseInt(ySlider.value, 10)));
+
+    ctrl.appendChild(grid);
+    ctrl.appendChild(
+      el('div', { className: 'crop-pos-sliders' }, [
+        el('div', { className: 'crop-pos-slider-row' }, [el('span', { text: 'Crop X' }), xSlider, xValEl]),
+        el('div', { className: 'crop-pos-slider-row' }, [el('span', { text: 'Crop Y' }), ySlider, yValEl]),
+      ])
+    );
+    ctrl.appendChild(resetBtn);
+    syncUi();
+    return ctrl;
+  }
+
+  function createWebpUploader({ label, getSrc, setSrc, getSlug, onClear, allowVideo = false, getPos, setPos }) {
     const isVideoPath = (v) => /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test((v || '').trim());
     const isEmbedPath = (v) =>
       /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/|vimeo\.com\/|player\.vimeo\.com\/video\/)/i.test((v || '').trim());
@@ -1595,6 +1690,9 @@
       const isVid = allowVideo && isVideoPath(val);
       const isEmbed = allowVideo && isEmbedPath(val);
 
+      const { x: posX, y: posY } = getPos ? parseCropXY(getPos()) : { x: 50, y: 50 };
+      const objPos = `${posX}% ${posY}%`;
+
       if (val && isVid) {
         const vEl = el('video', {
           src: resolveAssetUrlForDisplay(val),
@@ -1602,7 +1700,7 @@
           muted: true,
           loop: true,
           playsinline: true,
-          style: 'width:100%;height:100%;object-fit:cover;',
+          style: `width:100%;height:100%;object-fit:cover;object-position:${objPos};`,
         });
         vEl.addEventListener('error', () => {
           if (!vEl.dataset.rawTried && !/^https?:\/\//i.test(val)) {
@@ -1623,6 +1721,7 @@
         const img = el('img', {
           src: resolveAssetUrlForDisplay(val),
           alt: 'Anteprima immagine',
+          style: `object-position:${objPos};`,
         });
         img.addEventListener('error', () => {
           if (!img.dataset.rawTried && !/^https?:\/\//i.test(val)) {
@@ -1884,6 +1983,15 @@
     if (topLabel) wrapper.appendChild(topLabel);
     wrapper.appendChild(fileInput);
     wrapper.appendChild(mainRow);
+    if (getPos && setPos) {
+      wrapper.appendChild(
+        createCropPositionControl({
+          getPos,
+          setPos,
+          onPreviewUpdate: refreshPreviewAndMeta,
+        })
+      );
+    }
     wrapper.appendChild(browseGithubPanel);
     refreshPreviewAndMeta();
 
@@ -3655,6 +3763,10 @@
       setSrc: (val) => {
         proj.cover = val;
       },
+      getPos: () => proj.coverPosition,
+      setPos: (pos) => {
+        proj.coverPosition = pos;
+      },
       getSlug: () => proj.slug || proj.id,
     });
 
@@ -3694,6 +3806,9 @@
           state.pendingAssets.get(val) || state.pendingAssets.get(`./${toRepoPath(val)}`);
         const isVid = /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test(val);
 
+        const { x: heroPosX, y: heroPosY } = parseCropXY(proj.heroPosition || proj.coverPosition);
+        const heroObjPos = `${heroPosX}% ${heroPosY}%`;
+
         if (val && isVid) {
           const vEl = el('video', {
             src: pending ? pending.objectUrl : resolveAssetUrlForDisplay(val),
@@ -3701,13 +3816,14 @@
             muted: true,
             loop: true,
             playsinline: true,
-            style: 'width:100%;height:100%;object-fit:cover;',
+            style: `width:100%;height:100%;object-fit:cover;object-position:${heroObjPos};`,
           });
           previewBox.appendChild(vEl);
         } else if (val) {
           const img = el('img', {
             src: pending ? pending.objectUrl : resolveAssetUrlForDisplay(val),
             alt: 'Anteprima Hero progetto',
+            style: `object-position:${heroObjPos};`,
           });
           img.addEventListener('error', () => {
             previewBox.innerHTML = '';
@@ -3827,6 +3943,15 @@
             metaRow,
           ]),
         ])
+      );
+      box.appendChild(
+        createCropPositionControl({
+          getPos: () => proj.heroPosition,
+          setPos: (v) => {
+            proj.heroPosition = v;
+          },
+          onPreviewUpdate: refreshHeroUi,
+        })
       );
       box.appendChild(
         el('div', { style: 'margin-top: 4px;' }, [
@@ -4421,6 +4546,10 @@
           setSrc: (v) => {
             block.src = v;
           },
+          getPos: () => block.position,
+          setPos: (p) => {
+            block.position = p;
+          },
           getSlug,
           allowVideo: true,
         })
@@ -4543,6 +4672,10 @@
               setSrc: (v) => {
                 item.src = v;
               },
+              getPos: () => item.position,
+              setPos: (p) => {
+                item.position = p;
+              },
               getSlug,
               allowVideo: true,
             }),
@@ -4579,6 +4712,10 @@
               setSrc: (v) => {
                 item.src = v;
               },
+              getPos: () => item.position,
+              setPos: (p) => {
+                item.position = p;
+              },
               getSlug,
               allowVideo: true,
             }),
@@ -4597,6 +4734,10 @@
           getSrc: () => block.src,
           setSrc: (v) => {
             block.src = v;
+          },
+          getPos: () => block.position,
+          setPos: (p) => {
+            block.position = p;
           },
           getSlug,
           allowVideo: true,
@@ -4780,10 +4921,12 @@
 
     const heroMediaVal = (proj.heroMedia || proj.cover || '').trim();
     const isHeroVideo = /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test(heroMediaVal);
+    const heroPosCss = R.sanitizeObjectPosition(proj.heroPosition || proj.coverPosition);
+    const heroStyleAttr = heroPosCss ? ` style="${heroPosCss}"` : '';
     const heroInner = heroMediaVal
       ? isHeroVideo
-        ? `<video src="${escapeHtml(heroMediaVal)}" autoplay loop muted playsinline preload="metadata"></video>${proj.heroMediaAudio ? '<button type="button" class="video-audio-btn" aria-pressed="false">Audio: OFF</button>' : ''}`
-        : `<img src="${escapeHtml(heroMediaVal)}" alt="${escapeHtml(R.t(proj.title, lang))}">`
+        ? `<video src="${escapeHtml(heroMediaVal)}"${heroStyleAttr} autoplay loop muted playsinline preload="metadata"></video>${proj.heroMediaAudio ? '<button type="button" class="video-audio-btn" aria-pressed="false">Audio: OFF</button>' : ''}`
+        : `<img src="${escapeHtml(heroMediaVal)}" alt="${escapeHtml(R.t(proj.title, lang))}"${heroStyleAttr}>`
       : `<div class="project-detail__hero-placeholder">${state.selectedProjectIndex + 1}</div>`;
 
     const rawSubtitle = R.t(proj.subtitle, lang);
@@ -5327,6 +5470,10 @@
           setSrc: (v) => {
             proj.cover = v;
           },
+          getPos: () => proj.coverPosition,
+          setPos: (p) => {
+            proj.coverPosition = p;
+          },
           getSlug: () => proj.slug || proj.id,
         })
       );
@@ -5348,6 +5495,10 @@
           getSrc: () => proj.heroMedia,
           setSrc: (v) => {
             proj.heroMedia = v;
+          },
+          getPos: () => proj.heroPosition,
+          setPos: (p) => {
+            proj.heroPosition = p;
           },
           getSlug: () => proj.slug || proj.id,
         })
@@ -5811,10 +5962,12 @@
 
         const heroMediaVal = (proj.heroMedia || proj.cover || '').trim();
         const isHeroVideo = /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test(heroMediaVal);
+        const heroPosCss = R.sanitizeObjectPosition(proj.heroPosition || proj.coverPosition);
+        const heroStyleAttr = heroPosCss ? ` style="${heroPosCss}"` : '';
         const heroInner = heroMediaVal
           ? isHeroVideo
-            ? `<video src="${escapeHtml(heroMediaVal)}" autoplay loop muted playsinline preload="metadata"></video>${proj.heroMediaAudio ? '<button type="button" class="video-audio-btn" aria-pressed="false">Audio: OFF</button>' : ''}`
-            : `<img src="${escapeHtml(heroMediaVal)}" alt="${escapeHtml(R.t(proj.title, lang))}">`
+            ? `<video src="${escapeHtml(heroMediaVal)}"${heroStyleAttr} autoplay loop muted playsinline preload="metadata"></video>${proj.heroMediaAudio ? '<button type="button" class="video-audio-btn" aria-pressed="false">Audio: OFF</button>' : ''}`
+            : `<img src="${escapeHtml(heroMediaVal)}" alt="${escapeHtml(R.t(proj.title, lang))}"${heroStyleAttr}>`
           : `<div class="project-detail__hero-placeholder">${state.selectedProjectIndex + 1}</div>`;
 
         const rawSubtitle = R.t(proj.subtitle, lang);
@@ -5889,11 +6042,13 @@
       const cardsHtml = featuredProjects
         .map((p, idx) => {
           const svcLabel = getSvcLabel(p.service);
+          const coverPosCss = R.sanitizeObjectPosition(p.coverPosition);
+          const coverStyleAttr = coverPosCss ? ` style="${coverPosCss}"` : '';
           const hoverVideoTag = p.coverVideo
-            ? `<video class="project__cover-video" src="${escapeHtml(p.coverVideo)}" muted loop playsinline preload="metadata"></video>${p.coverVideoAudio ? '<button type="button" class="video-audio-btn" aria-pressed="false">Audio: OFF</button>' : ''}`
+            ? `<video class="project__cover-video" src="${escapeHtml(p.coverVideo)}"${coverStyleAttr} muted loop playsinline preload="metadata"></video>${p.coverVideoAudio ? '<button type="button" class="video-audio-btn" aria-pressed="false">Audio: OFF</button>' : ''}`
             : '';
           const mediaInner = p.cover
-            ? `<img src="${escapeHtml(p.cover)}" alt="${escapeHtml(R.t(p.title, lang))}">${hoverVideoTag}`
+            ? `<img src="${escapeHtml(p.cover)}" alt="${escapeHtml(R.t(p.title, lang))}"${coverStyleAttr}>${hoverVideoTag}`
             : `<div class="project__image-placeholder">${idx + 1}</div>${hoverVideoTag}`;
 
           return `
@@ -5951,8 +6106,10 @@
 
       const gridItemsHtml = publishedProjects
         .map((p, idx) => {
+          const coverPosCss = R.sanitizeObjectPosition(p.coverPosition);
+          const coverStyleAttr = coverPosCss ? ` style="${coverPosCss}"` : '';
           const mediaInner = p.cover
-            ? `<img src="${escapeHtml(p.cover)}" alt="${escapeHtml(R.t(p.title, lang))}" loading="lazy">`
+            ? `<img src="${escapeHtml(p.cover)}" alt="${escapeHtml(R.t(p.title, lang))}"${coverStyleAttr} loading="lazy">`
             : `<div class="works-grid__placeholder">${idx + 1}</div>`;
           return `
             <article class="works-grid__item is-visible">
