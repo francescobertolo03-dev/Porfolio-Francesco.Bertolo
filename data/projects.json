@@ -780,11 +780,11 @@
       "en": "High Society "
     },
     "year": "2025",
-    "cover": "",
-    "coverPosition": "",
-    "coverVideo": "",
+    "cover": "./assets/projects/vnc-collection/12.webp",
+    "coverPosition": "50% 22%",
+    "coverVideo": "./assets/projects/vnc-collection/video-whatsapp-2025-03-20-ore-21-30-02-44f2e753-2.mp4",
     "coverVideoAudio": false,
-    "heroMedia": "",
+    "heroMedia": "./assets/projects/vnc-collection/12.webp",
     "heroPosition": "",
     "heroMediaAudio": false,
     "hoverSlides": [],
@@ -841,12 +841,86 @@
     ],
     "blocks": [
       {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/vnc-collection/01.webp",
+            "position": "",
+            "aspectRatio": "",
+            "alt": {
+              "it": "Vnc 925 Silver ring modulo A",
+              "en": "Vnc 925 Silver ring module A"
+            },
+            "caption": {
+              "it": "Aggiungi gif di cambiamento materiale",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/vnc-collection/07-3.webp",
+            "position": "",
+            "aspectRatio": "",
+            "alt": {
+              "it": "Vnc 925 Silver ring modulo B",
+              "en": "Vnc 925 Silver ring module B"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "7-8"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/vnc-collection/09-1-2.webp",
+            "position": "50% 100%",
+            "aspectRatio": "",
+            "alt": {
+              "it": "Vnc 925 Silver ring modulo A",
+              "en": "Vnc 925 Silver ring module A"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/vnc-collection/14.webp",
+            "position": "",
+            "aspectRatio": "",
+            "alt": {
+              "it": "Vnc 925 Silver ring modulo B",
+              "en": "Vnc 925 Silver ring module B"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "4-5"
+        }
+      },
+      {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/vnc-collection/video-whatsapp-2025-03-20-ore-21-30-02-44f2e753.mp4",
         "position": "",
         "alt": {
-          "it": "Vnc 925 Silver ring vista principale",
-          "en": "Vnc 925 Silver ring main view"
+          "it": "Vnc 925 Silver ring dettaglio costruttivo",
+          "en": "Vnc 925 Silver ring construction detail"
         },
         "caption": {
           "it": "",
@@ -859,17 +933,21 @@
         }
       },
       {
-        "type": "image-single",
+        "type": "video",
         "src": "",
-        "position": "",
+        "poster": "",
         "alt": {
-          "it": "Vnc 925 Silver ring dettaglio costruttivo",
-          "en": "Vnc 925 Silver ring construction detail"
+          "it": "",
+          "en": ""
         },
         "caption": {
           "it": "",
           "en": ""
         },
+        "autoplay": true,
+        "loop": true,
+        "muted": true,
+        "controls": false,
         "layout": {
           "width": "wide",
           "spacing": "small",
@@ -897,8 +975,8 @@
         "columns": 2,
         "items": [
           {
-            "src": "",
-            "position": "",
+            "src": "./assets/projects/vnc-collection/06-2.webp",
+            "position": "50% 34%",
             "aspectRatio": "",
             "alt": {
               "it": "Vnc 925 Silver ring modulo A",
@@ -910,7 +988,44 @@
             }
           },
           {
-            "src": "",
+            "src": "./assets/projects/vnc-collection/13-2.webp",
+            "position": "50% 16%",
+            "aspectRatio": "",
+            "alt": {
+              "it": "Vnc 925 Silver ring modulo B",
+              "en": "Vnc 925 Silver ring module B"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "4-5"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/vnc-collection/19-3.webp",
+            "position": "50% 24%",
+            "aspectRatio": "",
+            "alt": {
+              "it": "Vnc 925 Silver ring modulo A",
+              "en": "Vnc 925 Silver ring module A"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/vnc-collection/20-2.webp",
             "position": "",
             "aspectRatio": "",
             "alt": {
@@ -926,107 +1041,50 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "7-8"
+          "aspectRatio": "4-5"
         }
       },
       {
-        "type": "special",
-        "items": [
-          {
-            "src": "",
-            "position": "",
-            "alt": {
-              "it": "Vnc 925 Silver ring dettaglio 1",
-              "en": "Vnc 925 Silver ring detail 1"
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "alt": {
-              "it": "Vnc 925 Silver ring dettaglio 2",
-              "en": "Vnc 925 Silver ring detail 2"
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "alt": {
-              "it": "Vnc 925 Silver ring vista verticale",
-              "en": "Vnc 925 Silver ring tall view"
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 3,
-        "items": [
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "Vnc 925 Silver ring vista 1",
-              "en": "Vnc 925 Silver ring view 1"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "Vnc 925 Silver ring vista 2",
-              "en": "Vnc 925 Silver ring view 2"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "Vnc 925 Silver ring vista 3",
-              "en": "Vnc 925 Silver ring view 3"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "9-16"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "",
-        "position": "",
+        "type": "video",
+        "src": "./assets/projects/vnc-collection/video-whatsapp-2025-01-30-ore-16-02-24-aaf5f271-trim.mp4",
+        "poster": "",
         "alt": {
-          "it": "Vnc 925 Silver ring vista finale",
-          "en": "Vnc 925 Silver ring final view"
+          "it": "",
+          "en": ""
         },
         "caption": {
           "it": "",
           "en": ""
         },
+        "autoplay": true,
+        "loop": true,
+        "muted": true,
+        "controls": false,
         "layout": {
           "width": "wide",
-          "spacing": "none",
+          "spacing": "small",
+          "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "video",
+        "src": "",
+        "poster": "",
+        "alt": {
+          "it": "",
+          "en": ""
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "autoplay": true,
+        "loop": true,
+        "muted": true,
+        "controls": false,
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
           "aspectRatio": "16-9"
         }
       }
