@@ -1617,10 +1617,9 @@
     "heroPosition": "",
     "heroMediaAudio": false,
     "hoverSlides": [
+      "./assets/projects/flintstones/bilancere-1.webp",
       "./assets/projects/flintstones/dsc-5664.webp",
-      "./assets/projects/flintstones/foto-stampo.webp",
-      "./assets/projects/flintstones/pollo1.webp",
-      "./assets/projects/flintstones/bilancere-2.webp"
+      "./assets/projects/flintstones/bilancere-7.webp"
     ],
     "categories": [
       "experimental"
