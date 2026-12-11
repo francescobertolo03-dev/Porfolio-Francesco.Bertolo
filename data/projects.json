@@ -3058,7 +3058,12 @@
     "heroMedia": "./assets/projects/anatomia-del-peccato/mockup-a6-1-1.webp",
     "heroPosition": "",
     "heroMediaAudio": false,
-    "hoverSlides": [],
+    "hoverSlides": [
+      "./assets/projects/anatomia-del-peccato/mockup-poster-completi.webp",
+      "./assets/projects/anatomia-del-peccato/mockup-poster-mano.webp",
+      "./assets/projects/anatomia-del-peccato/mockup-poster-sangue.webp",
+      "./assets/projects/anatomia-del-peccato/mockup-poster-sanguee.webp"
+    ],
     "categories": [
       "communication"
     ],
