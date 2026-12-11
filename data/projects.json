@@ -1692,6 +1692,30 @@
         }
       },
       {
+        "type": "image-single",
+        "src": "./assets/projects/flintstones/bilancere-8.webp",
+        "position": "",
+        "alt": {
+          "it": "Flintstones dettaglio costruttivo",
+          "en": "Flintstones construction detail"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "spacer",
+        "layout": {
+          "spacing": "medium"
+        }
+      },
+      {
         "type": "video",
         "src": "./assets/projects/flintstones/sequence-03.mp4",
         "poster": "",
@@ -1777,26 +1801,14 @@
         }
       },
       {
-        "type": "image-single",
-        "src": "./assets/projects/flintstones/dsc-5664.webp",
-        "position": "",
-        "alt": {
-          "it": "Flintstones dettaglio costruttivo",
-          "en": "Flintstones construction detail"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
+        "type": "spacer",
         "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
+          "spacing": "medium"
         }
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/flintstones/bilancere-8.webp",
+        "src": "./assets/projects/flintstones/dsc-5664.webp",
         "position": "",
         "alt": {
           "it": "Flintstones dettaglio costruttivo",
