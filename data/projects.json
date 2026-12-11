@@ -845,7 +845,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/vnc-collection/01.webp",
+            "src": "./assets/projects/vnc-collection/01.mp4",
             "position": "",
             "aspectRatio": "",
             "alt": {
@@ -853,7 +853,7 @@
               "en": "Vnc 925 Silver ring module A"
             },
             "caption": {
-              "it": "Aggiungi gif di cambiamento materiale",
+              "it": "",
               "en": ""
             }
           },
@@ -1759,6 +1759,8 @@
         "items": [
           {
             "src": "./assets/projects/flintstones/immagine-whatsapp-2025-05-23-ore-18-32-57-0e4f318f-3.webp",
+            "position": "100% 19%",
+            "aspectRatio": "",
             "alt": {
               "it": "",
               "en": ""
@@ -1766,8 +1768,7 @@
             "caption": {
               "it": "",
               "en": ""
-            },
-            "position": "100% 19%"
+            }
           },
           {
             "src": "./assets/projects/flintstones/immagine-whatsapp-2025-05-23-ore-18-32-58-e21bc052-3.webp",
@@ -1784,6 +1785,8 @@
           },
           {
             "src": "./assets/projects/flintstones/foto-stampo.webp",
+            "position": "57% 50%",
+            "aspectRatio": "",
             "alt": {
               "it": "",
               "en": ""
@@ -1791,8 +1794,7 @@
             "caption": {
               "it": "",
               "en": ""
-            },
-            "position": "57% 50%"
+            }
           },
           {
             "src": "./assets/projects/flintstones/immagine-whatsapp-2025-05-23-ore-18-32-58-15554d84-2.webp",
