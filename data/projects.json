@@ -1613,10 +1613,15 @@
     "coverPosition": "50% 44%",
     "coverVideo": "",
     "coverVideoAudio": false,
-    "heroMedia": "",
+    "heroMedia": "./assets/projects/flintstones/dsc-5680.webp",
     "heroPosition": "",
     "heroMediaAudio": false,
-    "hoverSlides": [],
+    "hoverSlides": [
+      "./assets/projects/flintstones/dsc-5664.webp",
+      "./assets/projects/flintstones/foto-stampo.webp",
+      "./assets/projects/flintstones/pollo1.webp",
+      "./assets/projects/flintstones/bilancere-2.webp"
+    ],
     "categories": [
       "experimental"
     ],
