@@ -915,6 +915,22 @@
         }
       },
       {
+        "type": "text",
+        "label": {
+          "it": "",
+          "en": ""
+        },
+        "text": {
+          "it": "Il lavoro ha coperto la modellazione 3D e il coordinamento produttivo con un orafo professionista, portando alla realizzazione fisica del bracciale e dell'anello.",
+          "en": "The work covered 3D modeling and production coordination with a professional goldsmith, delivering the physical bracelet and ring."
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "textAlign": "left"
+        }
+      },
+      {
         "type": "image-single",
         "src": "./assets/projects/vnc-collection/video-whatsapp-2025-03-20-ore-21-30-02-44f2e753.mp4",
         "position": "",
@@ -934,7 +950,7 @@
       },
       {
         "type": "video",
-        "src": "",
+        "src": "./assets/projects/vnc-collection/sequence-05.mp4",
         "poster": "",
         "alt": {
           "it": "",
@@ -955,19 +971,9 @@
         }
       },
       {
-        "type": "text",
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "Il lavoro ha coperto la modellazione 3D e il coordinamento produttivo con un orafo professionista, portando alla realizzazione fisica del bracciale e dell'anello.",
-          "en": "The work covered 3D modeling and production coordination with a professional goldsmith, delivering the physical bracelet and ring."
-        },
+        "type": "spacer",
         "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "textAlign": "left"
+          "spacing": "large"
         }
       },
       {
@@ -1068,7 +1074,7 @@
       },
       {
         "type": "video",
-        "src": "",
+        "src": "./assets/projects/vnc-collection/sequence-04-4.mp4",
         "poster": "",
         "alt": {
           "it": "",
@@ -1084,7 +1090,7 @@
         "controls": false,
         "layout": {
           "width": "wide",
-          "spacing": "small",
+          "spacing": "medium",
           "aspectRatio": "16-9"
         }
       }
