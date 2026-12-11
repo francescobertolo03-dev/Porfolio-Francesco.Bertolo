@@ -1687,75 +1687,25 @@
         }
       },
       {
-        "type": "image-single",
-        "src": "./assets/projects/flintstones/bilancere-7.webp",
-        "position": "",
+        "type": "video",
+        "src": "./assets/projects/flintstones/sequence-03.mp4",
+        "poster": "",
         "alt": {
-          "it": "Flintstones dettaglio costruttivo",
-          "en": "Flintstones construction detail"
+          "it": "",
+          "en": ""
         },
         "caption": {
           "it": "",
           "en": ""
         },
+        "autoplay": true,
+        "loop": true,
+        "muted": true,
+        "controls": false,
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "./assets/projects/flintstones/bilancere-8.webp",
-        "position": "",
-        "alt": {
-          "it": "Flintstones dettaglio costruttivo",
-          "en": "Flintstones construction detail"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "./assets/projects/flintstones/dsc-5664.webp",
-        "position": "",
-        "alt": {
-          "it": "Flintstones dettaglio costruttivo",
-          "en": "Flintstones construction detail"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "./assets/projects/flintstones/pollo1.webp",
-        "position": "",
-        "alt": {
-          "it": "Flintstones vista finale",
-          "en": "Flintstones final view"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
+          "aspectRatio": "auto"
         }
       },
       {
@@ -1819,6 +1769,78 @@
           "width": "wide",
           "spacing": "small",
           "aspectRatio": "1-1"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/flintstones/dsc-5664.webp",
+        "position": "",
+        "alt": {
+          "it": "Flintstones dettaglio costruttivo",
+          "en": "Flintstones construction detail"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/flintstones/bilancere-8.webp",
+        "position": "",
+        "alt": {
+          "it": "Flintstones dettaglio costruttivo",
+          "en": "Flintstones construction detail"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/flintstones/bilancere-7.webp",
+        "position": "",
+        "alt": {
+          "it": "Flintstones dettaglio costruttivo",
+          "en": "Flintstones construction detail"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/flintstones/pollo1.webp",
+        "position": "",
+        "alt": {
+          "it": "Flintstones vista finale",
+          "en": "Flintstones final view"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "16-9"
         }
       }
     ]
@@ -2196,8 +2218,7 @@
           "width": "wide",
           "spacing": "small",
           "aspectRatio": "4-3"
-        },
-        "audioToggle": true
+        }
       },
       {
         "type": "image-single",
@@ -2238,6 +2259,7 @@
       {
         "type": "split",
         "src": "./assets/projects/la-voce-del-sid/04-free-poster-holding-mockup.webp",
+        "position": "50% 0%",
         "alt": {
           "it": "",
           "en": ""
@@ -2261,8 +2283,7 @@
           "spacing": "small",
           "textAlign": "left",
           "aspectRatio": "auto"
-        },
-        "position": "50% 0%"
+        }
       }
     ]
   },
