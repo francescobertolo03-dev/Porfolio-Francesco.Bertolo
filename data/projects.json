@@ -1622,11 +1622,7 @@
     "heroMedia": "./assets/projects/flintstones/dsc-5680.webp",
     "heroPosition": "",
     "heroMediaAudio": false,
-    "hoverSlides": [
-      "./assets/projects/flintstones/bilancere-1.webp",
-      "./assets/projects/flintstones/dsc-5664.webp",
-      "./assets/projects/flintstones/bilancere-7.webp"
-    ],
+    "hoverSlides": [],
     "categories": [
       "experimental"
     ],
@@ -3096,12 +3092,7 @@
     "heroMedia": "./assets/projects/anatomia-del-peccato/mockup-a6-1-1.webp",
     "heroPosition": "",
     "heroMediaAudio": false,
-    "hoverSlides": [
-      "./assets/projects/anatomia-del-peccato/mockup-poster-completi.webp",
-      "./assets/projects/anatomia-del-peccato/mockup-poster-mano.webp",
-      "./assets/projects/anatomia-del-peccato/mockup-poster-sangue.webp",
-      "./assets/projects/anatomia-del-peccato/mockup-poster-sanguee.webp"
-    ],
+    "hoverSlides": [],
     "categories": [
       "communication"
     ],
