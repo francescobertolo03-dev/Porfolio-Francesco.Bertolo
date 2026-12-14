@@ -2290,8 +2290,8 @@
       "en": "Personal Project"
     },
     "year": "2025",
-    "cover": "./assets/projects/texture-research/img-2720.webp",
-    "coverPosition": "50% 0%",
+    "cover": "./assets/projects/texture-research/1-5.webp",
+    "coverPosition": "",
     "coverVideo": "",
     "coverVideoAudio": false,
     "heroMedia": "",
@@ -2342,24 +2342,6 @@
     },
     "seeMore": [],
     "blocks": [
-      {
-        "type": "image-single",
-        "src": "./assets/projects/texture-research/1-4.webp",
-        "position": "",
-        "alt": {
-          "it": "Texture Research vista principale",
-          "en": "Texture Research main view"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
-        }
-      },
       {
         "type": "image-single",
         "src": "./assets/projects/texture-research/2-3.webp",
@@ -2450,18 +2432,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/texture-research/img-7070.mp4",
-            "alt": {
-              "it": "",
-              "en": ""
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "./assets/projects/texture-research/img-7071.mp4",
+            "src": "./assets/projects/texture-research/sequence-03-5.mp4",
             "alt": {
               "it": "",
               "en": ""
