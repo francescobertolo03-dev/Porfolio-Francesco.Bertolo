@@ -2290,8 +2290,8 @@
       "en": "Personal Project"
     },
     "year": "2025",
-    "cover": "",
-    "coverPosition": "",
+    "cover": "./assets/projects/texture-research/img-2720.webp",
+    "coverPosition": "50% 0%",
     "coverVideo": "",
     "coverVideoAudio": false,
     "heroMedia": "",
@@ -2344,7 +2344,7 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/texture-research/1-4.webp",
         "position": "",
         "alt": {
           "it": "Texture Research vista principale",
@@ -2362,11 +2362,10 @@
       },
       {
         "type": "image-single",
-        "src": "",
-        "position": "",
+        "src": "./assets/projects/texture-research/2-3.webp",
         "alt": {
-          "it": "Texture Research dettaglio costruttivo",
-          "en": "Texture Research construction detail"
+          "it": "",
+          "en": ""
         },
         "caption": {
           "it": "",
@@ -2375,7 +2374,75 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9"
+          "aspectRatio": "auto"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/texture-research/3-2.webp",
+        "alt": {
+          "it": "",
+          "en": ""
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/texture-research/4-2.webp",
+        "alt": {
+          "it": "",
+          "en": ""
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/texture-research/5.webp",
+        "alt": {
+          "it": "",
+          "en": ""
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/texture-research/6.webp",
+        "alt": {
+          "it": "",
+          "en": ""
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
         }
       },
       {
@@ -2383,12 +2450,10 @@
         "columns": 2,
         "items": [
           {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
+            "src": "./assets/projects/texture-research/img-7070.mp4",
             "alt": {
-              "it": "Texture Research modulo A",
-              "en": "Texture Research module A"
+              "it": "",
+              "en": ""
             },
             "caption": {
               "it": "",
@@ -2396,95 +2461,10 @@
             }
           },
           {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
+            "src": "./assets/projects/texture-research/img-7071.mp4",
             "alt": {
-              "it": "Texture Research modulo B",
-              "en": "Texture Research module B"
-            },
-            "caption": {
               "it": "",
               "en": ""
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "7-8"
-        }
-      },
-      {
-        "type": "special",
-        "items": [
-          {
-            "src": "",
-            "position": "",
-            "alt": {
-              "it": "Texture Research dettaglio 1",
-              "en": "Texture Research detail 1"
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "alt": {
-              "it": "Texture Research dettaglio 2",
-              "en": "Texture Research detail 2"
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "alt": {
-              "it": "Texture Research vista verticale",
-              "en": "Texture Research tall view"
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 3,
-        "items": [
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "Texture Research vista 1",
-              "en": "Texture Research view 1"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "Texture Research vista 2",
-              "en": "Texture Research view 2"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "Texture Research vista 3",
-              "en": "Texture Research view 3"
             },
             "caption": {
               "it": "",
@@ -2494,26 +2474,8 @@
         ],
         "layout": {
           "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "9-16"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "",
-        "position": "",
-        "alt": {
-          "it": "Texture Research vista finale",
-          "en": "Texture Research final view"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "none",
-          "aspectRatio": "16-9"
+          "spacing": "medium",
+          "aspectRatio": "auto"
         }
       }
     ]
