@@ -1115,8 +1115,8 @@
       "en": "Sottosuola [Research]"
     },
     "year": "2026",
-    "cover": "",
-    "coverPosition": "",
+    "cover": "./assets/projects/cubo/15.webp",
+    "coverPosition": "50% 13%",
     "coverVideo": "",
     "coverVideoAudio": false,
     "heroMedia": "",
