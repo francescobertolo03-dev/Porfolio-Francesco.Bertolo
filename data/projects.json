@@ -2268,35 +2268,6 @@
           "spacing": "small",
           "aspectRatio": "auto"
         }
-      },
-      {
-        "type": "split",
-        "src": "./assets/projects/la-voce-del-sid/04-free-poster-holding-mockup.webp",
-        "position": "50% 0%",
-        "alt": {
-          "it": "",
-          "en": ""
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "ratio": "50-50",
-          "reverse": false,
-          "spacing": "small",
-          "textAlign": "left",
-          "aspectRatio": "auto"
-        }
       }
     ]
   },
