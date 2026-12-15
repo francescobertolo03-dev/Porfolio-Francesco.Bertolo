@@ -1016,8 +1016,8 @@
         "type": "image-single",
         "src": "./assets/projects/vnc-collection/video-whatsapp-2025-03-20-ore-21-30-02-44f2e753.mp4",
         "position": "",
-        "audioToggle": false,
-        "muted": true,
+        "audioToggle": true,
+        "muted": false,
         "alt": {
           "it": "Vnc 925 Silver ring dettaglio costruttivo",
           "en": "Vnc 925 Silver ring construction detail"
@@ -1052,12 +1052,6 @@
           "width": "wide",
           "spacing": "small",
           "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "spacer",
-        "layout": {
-          "spacing": "large"
         }
       },
       {
