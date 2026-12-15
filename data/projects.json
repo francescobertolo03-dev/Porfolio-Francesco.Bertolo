@@ -2009,12 +2009,6 @@
         }
       },
       {
-        "type": "spacer",
-        "layout": {
-          "spacing": "medium"
-        }
-      },
-      {
         "type": "video",
         "src": "./assets/projects/flintstones/sequence-03.mp4",
         "poster": "",
