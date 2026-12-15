@@ -644,6 +644,7 @@
             width: LAYOUT_WIDTHS.includes(layout.width) ? layout.width : 'wide',
             spacing: LAYOUT_SPACINGS.includes(layout.spacing) ? layout.spacing : 'medium',
             aspectRatio: LAYOUT_ASPECTS.includes(layout.aspectRatio) ? layout.aspectRatio : 'auto',
+            gridAlign: LAYOUT_ALIGNS.includes(layout.gridAlign) ? layout.gridAlign : 'left',
           },
         };
       case 'image-grid': {
@@ -671,6 +672,7 @@
             width: LAYOUT_WIDTHS.includes(layout.width) ? layout.width : 'wide',
             spacing: LAYOUT_SPACINGS.includes(layout.spacing) ? layout.spacing : 'medium',
             aspectRatio: LAYOUT_ASPECTS.includes(layout.aspectRatio) ? layout.aspectRatio : 'auto',
+            gridAlign: LAYOUT_ALIGNS.includes(layout.gridAlign) ? layout.gridAlign : 'left',
           },
         };
       }
@@ -681,6 +683,7 @@
           return {
             src: String(it.src || ''),
             position: normalizeCropPosition(it.position),
+            aspectRatio: LAYOUT_ASPECTS.includes(it.aspectRatio) ? it.aspectRatio : '',
             alt: ensureBi(it.alt),
           };
         });
@@ -4491,6 +4494,22 @@
           String(block.columns || 2),
           (v) => {
             block.columns = parseInt(v, 10) || 2;
+            if (activeVisualFrame) renderVisualCanvas();
+          }
+        )
+      );
+      bar.appendChild(
+        createSelectField(
+          'Posizione nella griglia',
+          [
+            { value: 'left', label: 'Sinistra (default)' },
+            { value: 'center', label: 'Al centro' },
+            { value: 'right', label: 'A destra' },
+          ],
+          block.layout.gridAlign || 'left',
+          (v) => {
+            block.layout.gridAlign = v;
+            if (activeVisualFrame) renderVisualCanvas();
           }
         )
       );
@@ -4518,6 +4537,34 @@
     }
 
     return bar;
+  }
+
+  function createSlotAspectRatioField(item, inheritLabel) {
+    const aspectOpts = [
+      ['', inheritLabel || 'Eredita dal blocco'],
+      ['auto', 'Auto (originale)'],
+      ['16-9', '16:9'],
+      ['4-3', '4:3'],
+      ['1-1', '1:1'],
+      ['4-5', '4:5'],
+      ['7-8', '7:8 (690×788)'],
+      ['9-16', '9:16 (453×805)'],
+    ];
+    const sel = el(
+      'select',
+      { className: 'select select--sm' },
+      aspectOpts.map(([val, lbl]) => el('option', { value: val, text: lbl }))
+    );
+    sel.value = LAYOUT_ASPECTS.includes(item.aspectRatio) ? item.aspectRatio : '';
+    sel.addEventListener('change', () => {
+      item.aspectRatio = sel.value;
+      markDirty(true);
+      if (activeVisualFrame) renderVisualCanvas();
+    });
+    return el('div', { className: 'field' }, [
+      el('label', { className: 'field__label', text: 'Proporzioni slot (Aspect Ratio)' }),
+      sel,
+    ]);
   }
 
   function renderBlockContentFields(block, proj, drawBlocks) {
@@ -4682,33 +4729,7 @@
               getSlug,
               allowVideo: true,
             }),
-            (() => {
-              const aspectOpts = [
-                ['', 'Eredita dal blocco'],
-                ['auto', 'Auto (originale)'],
-                ['16-9', '16:9'],
-                ['4-3', '4:3'],
-                ['1-1', '1:1'],
-                ['4-5', '4:5'],
-                ['7-8', '7:8 (690×788)'],
-                ['9-16', '9:16 (453×805)'],
-              ];
-              const sel = el(
-                'select',
-                { className: 'select select--sm' },
-                aspectOpts.map(([val, lbl]) => el('option', { value: val, text: lbl }))
-              );
-              sel.value = LAYOUT_ASPECTS.includes(item.aspectRatio) ? item.aspectRatio : '';
-              sel.addEventListener('change', () => {
-                item.aspectRatio = sel.value;
-                markDirty(true);
-                if (activeVisualFrame) renderVisualCanvas();
-              });
-              return el('div', { className: 'field' }, [
-                el('label', { className: 'field__label', text: 'Proporzioni slot (Aspect Ratio)' }),
-                sel,
-              ]);
-            })(),
+            createSlotAspectRatioField(item, 'Eredita dal blocco'),
             createBiField({ label: 'Alt', obj: item.alt }),
             createBiField({
               label: 'Didascalia (supporta [parola](url))',
@@ -4749,6 +4770,7 @@
               getSlug,
               allowVideo: true,
             }),
+            createSlotAspectRatioField(item, 'Default (allineato)'),
             createBiField({ label: 'Alt', obj: item.alt }),
           ])
         );
