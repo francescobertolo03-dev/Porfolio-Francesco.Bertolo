@@ -1188,29 +1188,11 @@
         }
       },
       {
-        "type": "image-single",
-        "src": "",
-        "position": "",
-        "alt": {
-          "it": "Cubo — Sottosuola dettaglio costruttivo",
-          "en": "Cubo — Sottosuola construction detail"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
-        }
-      },
-      {
         "type": "image-grid",
         "columns": 2,
         "items": [
           {
-            "src": "",
+            "src": "./assets/projects/cubo/05.webp",
             "position": "",
             "aspectRatio": "",
             "alt": {
@@ -1223,8 +1205,8 @@
             }
           },
           {
-            "src": "",
-            "position": "",
+            "src": "./assets/projects/cubo/render-cassa-175.mp4",
+            "position": "50% 0%",
             "aspectRatio": "",
             "alt": {
               "it": "Cubo — Sottosuola modulo B",
@@ -1246,7 +1228,7 @@
         "type": "special",
         "items": [
           {
-            "src": "",
+            "src": "./assets/projects/cubo/10.webp",
             "position": "",
             "alt": {
               "it": "Cubo — Sottosuola dettaglio 1",
@@ -1254,7 +1236,7 @@
             }
           },
           {
-            "src": "",
+            "src": "./assets/projects/cubo/11.webp",
             "position": "",
             "alt": {
               "it": "Cubo — Sottosuola dettaglio 2",
@@ -1262,8 +1244,8 @@
             }
           },
           {
-            "src": "",
-            "position": "",
+            "src": "./assets/projects/cubo/04.webp",
+            "position": "50% 100%",
             "alt": {
               "it": "Cubo — Sottosuola vista verticale",
               "en": "Cubo — Sottosuola tall view"
