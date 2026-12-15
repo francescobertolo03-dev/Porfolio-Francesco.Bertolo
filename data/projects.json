@@ -1203,7 +1203,18 @@
               "it": "",
               "en": ""
             }
-          },
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "7-8"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
           {
             "src": "./assets/projects/cubo/render-cassa-175.mp4",
             "position": "50% 0%",
@@ -1225,36 +1236,70 @@
         }
       },
       {
-        "type": "special",
+        "type": "image-grid",
+        "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/cubo/10.webp",
-            "position": "",
+            "src": "./assets/projects/cubo/06.webp",
+            "position": "50% 58%",
+            "aspectRatio": "",
             "alt": {
-              "it": "Cubo — Sottosuola dettaglio 1",
-              "en": "Cubo — Sottosuola detail 1"
+              "it": "Cubo — Sottosuola modulo B",
+              "en": "Cubo — Sottosuola module B"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
             }
           },
           {
-            "src": "./assets/projects/cubo/11.webp",
+            "src": "./assets/projects/cubo/08-3.webp",
             "position": "",
+            "aspectRatio": "",
             "alt": {
-              "it": "Cubo — Sottosuola dettaglio 2",
-              "en": "Cubo — Sottosuola detail 2"
-            }
-          },
-          {
-            "src": "./assets/projects/cubo/04.webp",
-            "position": "50% 100%",
-            "alt": {
-              "it": "Cubo — Sottosuola vista verticale",
-              "en": "Cubo — Sottosuola tall view"
+              "it": "Cubo — Sottosuola modulo A",
+              "en": "Cubo — Sottosuola module A"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
             }
           }
         ],
         "layout": {
           "width": "wide",
-          "spacing": "small"
+          "spacing": "small",
+          "aspectRatio": "7-8"
+        }
+      },
+      {
+        "type": "special",
+        "items": [
+          {
+            "src": "./assets/projects/cubo/10.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/cubo/11.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/cubo/04.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "medium"
         }
       },
       {
