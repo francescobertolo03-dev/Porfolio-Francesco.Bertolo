@@ -179,7 +179,7 @@
     return /\.(mp4|webm|mov|m4v|ogv)$/i.test(clean);
   }
 
-  function renderVideoElement(item, lang) {
+  function renderVideoElement(item, lang, extraClass) {
     const src = item && typeof item.src === 'string' ? item.src.trim() : '';
     const embedUrl = getEmbedVideoUrl(src);
     const alt = escapeHtml(t(item && item.alt, lang));
@@ -187,12 +187,13 @@
       item && typeof item.aspectRatio === 'string' && ALLOWED_ASPECTS.has(item.aspectRatio)
         ? ` media--aspect-${item.aspectRatio}`
         : '';
+    const extraCls = extraClass ? ` ${extraClass}` : '';
     if (embedUrl) {
-      return `<div class="project-block__media project-block__media--embed${itemAspect}"><iframe src="${escapeHtml(embedUrl)}" title="${alt || 'Video'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+      return `<div class="project-block__media project-block__media--embed${extraCls}${itemAspect}"><iframe src="${escapeHtml(embedUrl)}" title="${alt || 'Video'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
     }
     const safeMedia = src ? sanitizeUrl(src) : null;
     if (!safeMedia) {
-      return `<div class="project-block__media${itemAspect}"><div class="project-detail__gallery-placeholder"></div></div>`;
+      return `<div class="project-block__media${extraCls}${itemAspect}"><div class="project-detail__gallery-placeholder"></div></div>`;
     }
     const posterRaw = item && typeof item.poster === 'string' ? item.poster.trim() : '';
     const safePoster = posterRaw ? sanitizeUrl(posterRaw) : null;
@@ -218,7 +219,7 @@
     const audioBtnHtml = showAudioBtn
       ? `<button type="button" class="video-audio-btn" aria-pressed="${startMuted ? 'false' : 'true'}">${startMuted ? 'Audio: OFF' : 'Audio: ON'}</button>`
       : '';
-    return `<div class="project-block__media${itemAspect}${showAudioBtn ? ' video-audio-wrap' : ''}"><video src="${escapeHtml(safeMedia.href)}"${posterAttr}${styleAttr} ${attrs}${wantAudio ? ' data-audio="true"' : ''} aria-label="${alt}"></video>${audioBtnHtml}</div>`;
+    return `<div class="project-block__media${extraCls}${itemAspect}${showAudioBtn ? ' video-audio-wrap' : ''}"><video src="${escapeHtml(safeMedia.href)}"${posterAttr}${styleAttr} ${attrs}${wantAudio ? ' data-audio="true"' : ''} aria-label="${alt}"></video>${audioBtnHtml}</div>`;
   }
 
   function renderMediaFrame(item, lang) {
@@ -298,11 +299,8 @@
             item && typeof item.aspectRatio === 'string' && ALLOWED_ASPECTS.has(item.aspectRatio)
               ? ` media--aspect-${item.aspectRatio}`
               : '';
-          if (embedUrl) {
-            return `<div class="project-block__media project-block__media--embed ${extraClass}${itemAspect}"><iframe src="${escapeHtml(embedUrl)}" title="${alt || 'Video'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
-          }
-          if (safeMedia && isVideoFileUrl(src)) {
-            return `<div class="project-block__media ${extraClass}${itemAspect}"><video src="${escapeHtml(safeMedia.href)}"${styleAttr} autoplay loop muted playsinline preload="metadata" aria-label="${alt}"></video></div>`;
+          if (embedUrl || (safeMedia && isVideoFileUrl(src))) {
+            return renderVideoElement(item, lang, extraClass);
           }
           if (safeMedia) {
             return `<div class="project-block__media ${extraClass}${itemAspect}"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}"${styleAttr} loading="lazy" onerror="this.style.display='none'"></div>`;
