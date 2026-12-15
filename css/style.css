@@ -2542,18 +2542,26 @@ a.about-table__cell--strong:hover {
 
 .project-block--special .project-detail__gallery-col {
   min-width: 0;
+  height: 100%;
 }
 
 .project-block--special .project-detail__gallery-placeholder--half {
   width: 100%;
-  height: auto;
+  flex: 1 1 0;
+  min-height: 0;
   aspect-ratio: 690 / 491;
 }
 
 .project-block--special .project-detail__gallery-placeholder--tall {
   width: 100%;
   height: 100%;
-  aspect-ratio: auto;
+  min-height: 0;
+  aspect-ratio: 690 / 1001;
+}
+
+.project-block--special .project-block__media[class*="media--aspect-"] {
+  flex: 0 0 auto;
+  height: auto;
 }
 
 .project-block--special .project-block__media img,
@@ -2591,6 +2599,46 @@ a.about-table__cell--strong:hover {
 
 .block--cols-4 .project-block__grid {
   grid-template-columns: repeat(4, 1fr);
+}
+
+/* Grid alignment when items < columns (e.g. 1 image in 2/3/4-column grid) */
+@media (min-width: 768px) {
+  .block--cols-2.block--grid-align-right .project-block__grid > :first-child:last-child {
+    grid-column: 2;
+  }
+  .block--cols-2.block--grid-align-center .project-block__grid > :first-child:last-child {
+    grid-column: 1 / -1;
+    width: calc((100% - 20px) / 2);
+    justify-self: center;
+  }
+
+  .block--cols-3.block--grid-align-center .project-block__grid > :first-child:last-child {
+    grid-column: 2;
+  }
+  .block--cols-3.block--grid-align-right .project-block__grid > :first-child:last-child {
+    grid-column: 3;
+  }
+  .block--cols-3.block--grid-align-right .project-block__grid > :first-child:nth-last-child(2) {
+    grid-column: 2;
+  }
+
+  .block--cols-4.block--grid-align-center .project-block__grid > :first-child:last-child {
+    grid-column: 1 / -1;
+    width: calc((100% - 60px) / 4);
+    justify-self: center;
+  }
+  .block--cols-4.block--grid-align-center .project-block__grid > :first-child:nth-last-child(2) {
+    grid-column: 2;
+  }
+  .block--cols-4.block--grid-align-right .project-block__grid > :first-child:last-child {
+    grid-column: 4;
+  }
+  .block--cols-4.block--grid-align-right .project-block__grid > :first-child:nth-last-child(2) {
+    grid-column: 3;
+  }
+  .block--cols-4.block--grid-align-right .project-block__grid > :first-child:nth-last-child(3) {
+    grid-column: 2;
+  }
 }
 
 /* Split Block */
@@ -2709,6 +2757,12 @@ a.about-table__cell--strong:hover {
 
   .project-block--special .project-detail__gallery-col {
     gap: 12px;
+    height: auto;
+  }
+
+  .project-block--special .project-detail__gallery-placeholder--half {
+    flex: none;
+    height: auto;
   }
 
   .project-block--special .project-detail__gallery-placeholder--tall {
