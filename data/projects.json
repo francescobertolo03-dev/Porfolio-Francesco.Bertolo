@@ -57,8 +57,8 @@
         "en": "Product Design / 3d / Prototyping"
       },
       "context": {
-        "it": "Freelance",
-        "en": "Freelance"
+        "it": "Freelancer",
+        "en": "Freelancer"
       },
       "team": {
         "it": "Solo",
@@ -265,8 +265,8 @@
       "en": "An experimental research project studying circular construction techniques and bio-based soles for everyday urban footwear."
     },
     "client": {
-      "it": "Ricerca Personale",
-      "en": "Personal Research"
+      "it": "Sottosuola [Research]",
+      "en": "Sottosuola [Research]"
     },
     "year": "2025",
     "cover": "",
@@ -840,8 +840,8 @@
         "en": "Product Design / 3d / Prototyping"
       },
       "context": {
-        "it": "Freelance",
-        "en": "Freelance"
+        "it": "Freelancer",
+        "en": "Freelancer"
       },
       "team": {
         "it": "Solo",
@@ -896,7 +896,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "7-8",
+          "aspectRatio": "auto",
           "gridAlign": "left"
         }
       },
@@ -1182,8 +1182,8 @@
         "en": "Product Design / Prototyping / Experimental"
       },
       "context": {
-        "it": "Product Design",
-        "en": "Product Design"
+        "it": "Caso Studio",
+        "en": "Case Study"
       },
       "team": {
         "it": "Solo",
@@ -1191,8 +1191,8 @@
       }
     },
     "credits": {
-      "it": "Sottosuola[Research]",
-      "en": "Sottosuola[Research]"
+      "it": "Sottosuola[Research], Christian Pigozzo (Foto)",
+      "en": "Sottosuola[Research], Christian Pigozzo (Pictures)"
     },
     "seeMore": [],
     "blocks": [
@@ -2046,8 +2046,8 @@
         "en": "Product Design / 3d / Prototyping"
       },
       "context": {
-        "it": "Freelance",
-        "en": "Freelance"
+        "it": "Freelancer",
+        "en": "Freelancer"
       },
       "team": {
         "it": "Solo",
@@ -3197,8 +3197,8 @@
         "en": "Adv / Graphic Design"
       },
       "context": {
-        "it": "Adv",
-        "en": "Adv"
+        "it": "Freelancer",
+        "en": "Freelancer"
       },
       "team": {
         "it": "Solo",
