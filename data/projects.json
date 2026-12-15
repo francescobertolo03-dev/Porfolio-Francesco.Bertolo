@@ -140,6 +140,8 @@
         "type": "image-single",
         "src": "./assets/projects/multi-3-5/gemini-generated-image-8jjywk8jjywk8jjy-2.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "",
           "en": ""
@@ -151,14 +153,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "auto",
-          "gridAlign": "left"
+          "aspectRatio": "auto"
         }
       },
       {
         "type": "image-single",
         "src": "./assets/projects/multi-3-5/gemini-generated-image-kr7kktkr7kktkr7k.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "",
           "en": ""
@@ -170,8 +173,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "4-5",
-          "gridAlign": "left"
+          "aspectRatio": "4-5"
         }
       },
       {
@@ -182,6 +184,8 @@
             "src": "./assets/projects/multi-3-5/e2e0a4ebbc0c2269116e327fe8199105.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -195,6 +199,8 @@
             "src": "./assets/projects/multi-3-5/gemini-generated-image-im2xoxim2xoxim2x.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -219,6 +225,8 @@
             "src": "./assets/projects/multi-3-5/download-2.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -228,6 +236,8 @@
             "src": "./assets/projects/multi-3-5/download-1.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -237,6 +247,8 @@
             "src": "./assets/projects/multi-3-5/44954cf2-8347-4613-8060-45df4d4f72f9.mp4",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -321,6 +333,8 @@
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Sottosuola [Research] vista principale",
           "en": "Sottosuola [Research] main view"
@@ -332,14 +346,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Sottosuola [Research] dettaglio costruttivo",
           "en": "Sottosuola [Research] construction detail"
@@ -351,8 +366,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
@@ -379,6 +393,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Sottosuola [Research] modulo A",
               "en": "Sottosuola [Research] module A"
@@ -392,6 +408,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Sottosuola [Research] modulo B",
               "en": "Sottosuola [Research] module B"
@@ -416,6 +434,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Sottosuola [Research] dettaglio 1",
               "en": "Sottosuola [Research] detail 1"
@@ -425,6 +445,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Sottosuola [Research] dettaglio 2",
               "en": "Sottosuola [Research] detail 2"
@@ -434,6 +456,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Sottosuola [Research] vista verticale",
               "en": "Sottosuola [Research] tall view"
@@ -453,6 +477,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Sottosuola [Research] vista 1",
               "en": "Sottosuola [Research] view 1"
@@ -466,6 +492,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Sottosuola [Research] vista 2",
               "en": "Sottosuola [Research] view 2"
@@ -479,6 +507,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Sottosuola [Research] vista 3",
               "en": "Sottosuola [Research] view 3"
@@ -500,6 +530,8 @@
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Sottosuola [Research] vista finale",
           "en": "Sottosuola [Research] final view"
@@ -511,8 +543,7 @@
         "layout": {
           "width": "wide",
           "spacing": "none",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       }
     ]
@@ -603,6 +634,8 @@
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Ursus — Esperienza lavorativa vista principale",
           "en": "Ursus — Work experience main view"
@@ -614,14 +647,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Ursus — Esperienza lavorativa dettaglio costruttivo",
           "en": "Ursus — Work experience construction detail"
@@ -633,8 +667,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
@@ -645,6 +678,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Ursus — Esperienza lavorativa modulo A",
               "en": "Ursus — Work experience module A"
@@ -658,6 +693,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Ursus — Esperienza lavorativa modulo B",
               "en": "Ursus — Work experience module B"
@@ -682,6 +719,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Ursus — Esperienza lavorativa dettaglio 1",
               "en": "Ursus — Work experience detail 1"
@@ -691,6 +730,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Ursus — Esperienza lavorativa dettaglio 2",
               "en": "Ursus — Work experience detail 2"
@@ -700,6 +741,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Ursus — Esperienza lavorativa vista verticale",
               "en": "Ursus — Work experience tall view"
@@ -719,6 +762,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Ursus — Esperienza lavorativa vista 1",
               "en": "Ursus — Work experience view 1"
@@ -732,6 +777,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Ursus — Esperienza lavorativa vista 2",
               "en": "Ursus — Work experience view 2"
@@ -745,6 +792,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Ursus — Esperienza lavorativa vista 3",
               "en": "Ursus — Work experience view 3"
@@ -766,6 +815,8 @@
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Ursus — Esperienza lavorativa vista finale",
           "en": "Ursus — Work experience final view"
@@ -777,8 +828,7 @@
         "layout": {
           "width": "wide",
           "spacing": "none",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       }
     ]
@@ -870,6 +920,8 @@
             "src": "./assets/projects/vnc-collection/01.mp4",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Vnc 925 Silver ring modulo A",
               "en": "Vnc 925 Silver ring module A"
@@ -883,6 +935,8 @@
             "src": "./assets/projects/vnc-collection/07-3.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Vnc 925 Silver ring modulo B",
               "en": "Vnc 925 Silver ring module B"
@@ -908,6 +962,8 @@
             "src": "./assets/projects/vnc-collection/09-1-2.webp",
             "position": "50% 100%",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Vnc 925 Silver ring modulo A",
               "en": "Vnc 925 Silver ring module A"
@@ -921,6 +977,8 @@
             "src": "./assets/projects/vnc-collection/14.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Vnc 925 Silver ring modulo B",
               "en": "Vnc 925 Silver ring module B"
@@ -958,6 +1016,8 @@
         "type": "image-single",
         "src": "./assets/projects/vnc-collection/video-whatsapp-2025-03-20-ore-21-30-02-44f2e753.mp4",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Vnc 925 Silver ring dettaglio costruttivo",
           "en": "Vnc 925 Silver ring construction detail"
@@ -969,8 +1029,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
@@ -1009,6 +1068,8 @@
             "src": "./assets/projects/vnc-collection/06-2.webp",
             "position": "50% 34%",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Vnc 925 Silver ring modulo A",
               "en": "Vnc 925 Silver ring module A"
@@ -1022,6 +1083,8 @@
             "src": "./assets/projects/vnc-collection/13-2.webp",
             "position": "50% 16%",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Vnc 925 Silver ring modulo B",
               "en": "Vnc 925 Silver ring module B"
@@ -1047,6 +1110,8 @@
             "src": "./assets/projects/vnc-collection/19-3.webp",
             "position": "50% 24%",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Vnc 925 Silver ring modulo A",
               "en": "Vnc 925 Silver ring module A"
@@ -1060,6 +1125,8 @@
             "src": "./assets/projects/vnc-collection/20-2.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Vnc 925 Silver ring modulo B",
               "en": "Vnc 925 Silver ring module B"
@@ -1204,6 +1271,8 @@
             "src": "./assets/projects/cubo/05.webp",
             "position": "50% 68%",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Cubo — Sottosuola modulo A",
               "en": "Cubo — Sottosuola module A"
@@ -1229,6 +1298,8 @@
             "src": "./assets/projects/cubo/render-cassa-175.mp4",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -1254,6 +1325,8 @@
             "src": "./assets/projects/cubo/img-5107-jpg-2.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Cubo — Sottosuola vista 2",
               "en": "Cubo — Sottosuola view 2"
@@ -1267,6 +1340,8 @@
             "src": "./assets/projects/cubo/img-5105-jpg.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -1292,6 +1367,8 @@
             "src": "./assets/projects/cubo/02.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Cubo — Sottosuola modulo A",
               "en": "Cubo — Sottosuola module A"
@@ -1305,6 +1382,8 @@
             "src": "./assets/projects/cubo/09.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -1330,6 +1409,8 @@
             "src": "./assets/projects/cubo/06.webp",
             "position": "50% 58%",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Cubo — Sottosuola modulo B",
               "en": "Cubo — Sottosuola module B"
@@ -1343,6 +1424,8 @@
             "src": "./assets/projects/cubo/08-3.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Cubo — Sottosuola modulo A",
               "en": "Cubo — Sottosuola module A"
@@ -1367,6 +1450,8 @@
             "src": "./assets/projects/cubo/10.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -1376,6 +1461,8 @@
             "src": "./assets/projects/cubo/11.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -1385,6 +1472,8 @@
             "src": "./assets/projects/cubo/04.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -1400,6 +1489,8 @@
         "type": "image-single",
         "src": "./assets/projects/cubo/sequence-03-web.mp4",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Cubo — Sottosuola vista finale",
           "en": "Cubo — Sottosuola final view"
@@ -1411,14 +1502,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
         "type": "image-single",
         "src": "./assets/projects/cubo/12.webp",
         "position": "50% 100%",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Cubo — Sottosuola vista principale",
           "en": "Cubo — Sottosuola main view"
@@ -1430,8 +1522,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "auto",
-          "gridAlign": "left"
+          "aspectRatio": "auto"
         }
       },
       {
@@ -1442,6 +1533,8 @@
             "src": "./assets/projects/cubo/14.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Cubo — Sottosuola vista 1",
               "en": "Cubo — Sottosuola view 1"
@@ -1455,6 +1548,8 @@
             "src": "./assets/projects/cubo/15-2.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Cubo — Sottosuola vista 2",
               "en": "Cubo — Sottosuola view 2"
@@ -1480,6 +1575,8 @@
             "src": "./assets/projects/cubo/22.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -1505,6 +1602,8 @@
             "src": "./assets/projects/cubo/sequence-05-web-720p.mp4",
             "position": "50% 100%",
             "aspectRatio": "",
+            "audioToggle": true,
+            "muted": false,
             "alt": {
               "it": "",
               "en": ""
@@ -1603,6 +1702,8 @@
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Kodama vista principale",
           "en": "Kodama main view"
@@ -1614,14 +1715,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Kodama dettaglio costruttivo",
           "en": "Kodama construction detail"
@@ -1633,8 +1735,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
@@ -1645,6 +1746,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Kodama modulo A",
               "en": "Kodama module A"
@@ -1658,6 +1761,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Kodama modulo B",
               "en": "Kodama module B"
@@ -1682,6 +1787,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Kodama dettaglio 1",
               "en": "Kodama detail 1"
@@ -1691,6 +1798,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Kodama dettaglio 2",
               "en": "Kodama detail 2"
@@ -1700,6 +1809,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Kodama vista verticale",
               "en": "Kodama tall view"
@@ -1719,6 +1830,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Kodama vista 1",
               "en": "Kodama view 1"
@@ -1732,6 +1845,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Kodama vista 2",
               "en": "Kodama view 2"
@@ -1745,6 +1860,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Kodama vista 3",
               "en": "Kodama view 3"
@@ -1766,6 +1883,8 @@
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Kodama vista finale",
           "en": "Kodama final view"
@@ -1777,8 +1896,7 @@
         "layout": {
           "width": "wide",
           "spacing": "none",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       }
     ]
@@ -1860,6 +1978,8 @@
         "type": "image-single",
         "src": "./assets/projects/flintstones/bilancere-1.webp",
         "position": "50% 62%",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Flintstones vista principale",
           "en": "Flintstones main view"
@@ -1871,14 +1991,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
         "type": "image-single",
         "src": "./assets/projects/flintstones/bilancere-8.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Flintstones dettaglio costruttivo",
           "en": "Flintstones construction detail"
@@ -1890,8 +2011,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
@@ -1930,6 +2050,8 @@
             "src": "./assets/projects/flintstones/immagine-whatsapp-2025-05-23-ore-18-32-57-0e4f318f-3.webp",
             "position": "100% 19%",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -1943,6 +2065,8 @@
             "src": "./assets/projects/flintstones/immagine-whatsapp-2025-05-23-ore-18-32-58-e21bc052-3.webp",
             "position": "50% 24%",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -1956,6 +2080,8 @@
             "src": "./assets/projects/flintstones/foto-stampo.webp",
             "position": "57% 50%",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -1969,6 +2095,8 @@
             "src": "./assets/projects/flintstones/immagine-whatsapp-2025-05-23-ore-18-32-58-15554d84-2.webp",
             "position": "50% 100%",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -1996,6 +2124,8 @@
         "type": "image-single",
         "src": "./assets/projects/flintstones/dsc-5664.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Flintstones dettaglio costruttivo",
           "en": "Flintstones construction detail"
@@ -2007,14 +2137,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
         "type": "image-single",
         "src": "./assets/projects/flintstones/bilancere-7.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Flintstones dettaglio costruttivo",
           "en": "Flintstones construction detail"
@@ -2026,14 +2157,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
         "type": "image-single",
         "src": "./assets/projects/flintstones/pollo1.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Flintstones vista finale",
           "en": "Flintstones final view"
@@ -2045,8 +2177,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       }
     ]
@@ -2135,6 +2266,8 @@
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "816 custom — Ambienti Sonori vista principale",
           "en": "816 custom — Ambienti Sonori main view"
@@ -2146,14 +2279,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "816 custom — Ambienti Sonori dettaglio costruttivo",
           "en": "816 custom — Ambienti Sonori construction detail"
@@ -2165,8 +2299,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
@@ -2193,6 +2326,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "816 custom — Ambienti Sonori modulo A",
               "en": "816 custom — Ambienti Sonori module A"
@@ -2206,6 +2341,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "816 custom — Ambienti Sonori modulo B",
               "en": "816 custom — Ambienti Sonori module B"
@@ -2230,6 +2367,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "816 custom — Ambienti Sonori dettaglio 1",
               "en": "816 custom — Ambienti Sonori detail 1"
@@ -2239,6 +2378,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "816 custom — Ambienti Sonori dettaglio 2",
               "en": "816 custom — Ambienti Sonori detail 2"
@@ -2248,6 +2389,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "816 custom — Ambienti Sonori vista verticale",
               "en": "816 custom — Ambienti Sonori tall view"
@@ -2267,6 +2410,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "816 custom — Ambienti Sonori vista 1",
               "en": "816 custom — Ambienti Sonori view 1"
@@ -2280,6 +2425,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "816 custom — Ambienti Sonori vista 2",
               "en": "816 custom — Ambienti Sonori view 2"
@@ -2293,6 +2440,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "816 custom — Ambienti Sonori vista 3",
               "en": "816 custom — Ambienti Sonori view 3"
@@ -2314,6 +2463,8 @@
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "816 custom — Ambienti Sonori vista finale",
           "en": "816 custom — Ambienti Sonori final view"
@@ -2325,8 +2476,7 @@
         "layout": {
           "width": "wide",
           "spacing": "none",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       }
     ]
@@ -2438,6 +2588,8 @@
         "type": "image-single",
         "src": "./assets/projects/la-voce-del-sid/05-free-urban-poster-mockup.webp",
         "position": "50% 0%",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "La voce del Sid vista principale",
           "en": "La voce del Sid main view"
@@ -2449,14 +2601,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "auto",
-          "gridAlign": "left"
+          "aspectRatio": "auto"
         }
       },
       {
         "type": "image-single",
         "src": "./assets/projects/la-voce-del-sid/mockup-audio-matto.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "La voce del Sid dettaglio costruttivo",
           "en": "La voce del Sid construction detail"
@@ -2468,8 +2621,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "auto",
-          "gridAlign": "left"
+          "aspectRatio": "auto"
         }
       }
     ]
@@ -2549,6 +2701,8 @@
         "type": "image-single",
         "src": "./assets/projects/texture-research/2-3.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "",
           "en": ""
@@ -2560,14 +2714,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "auto",
-          "gridAlign": "left"
+          "aspectRatio": "auto"
         }
       },
       {
         "type": "image-single",
         "src": "./assets/projects/texture-research/3-2.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "",
           "en": ""
@@ -2579,14 +2734,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "auto",
-          "gridAlign": "left"
+          "aspectRatio": "auto"
         }
       },
       {
         "type": "image-single",
         "src": "./assets/projects/texture-research/4-2.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "",
           "en": ""
@@ -2598,14 +2754,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "auto",
-          "gridAlign": "left"
+          "aspectRatio": "auto"
         }
       },
       {
         "type": "image-single",
         "src": "./assets/projects/texture-research/5.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "",
           "en": ""
@@ -2617,14 +2774,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "auto",
-          "gridAlign": "left"
+          "aspectRatio": "auto"
         }
       },
       {
         "type": "image-single",
         "src": "./assets/projects/texture-research/6.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "",
           "en": ""
@@ -2636,8 +2794,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "auto",
-          "gridAlign": "left"
+          "aspectRatio": "auto"
         }
       },
       {
@@ -2648,6 +2805,8 @@
             "src": "./assets/projects/texture-research/sequence-03-5.mp4",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -2673,6 +2832,8 @@
             "src": "./assets/projects/texture-research/sequence-04-web-1080p.mp4",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -2776,6 +2937,8 @@
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Area Ecotonale vista principale",
           "en": "Area Ecotonale main view"
@@ -2787,14 +2950,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Area Ecotonale dettaglio costruttivo",
           "en": "Area Ecotonale construction detail"
@@ -2806,8 +2970,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
@@ -2818,6 +2981,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Area Ecotonale modulo A",
               "en": "Area Ecotonale module A"
@@ -2831,6 +2996,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Area Ecotonale modulo B",
               "en": "Area Ecotonale module B"
@@ -2855,6 +3022,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Area Ecotonale dettaglio 1",
               "en": "Area Ecotonale detail 1"
@@ -2864,6 +3033,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Area Ecotonale dettaglio 2",
               "en": "Area Ecotonale detail 2"
@@ -2873,6 +3044,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Area Ecotonale vista verticale",
               "en": "Area Ecotonale tall view"
@@ -2892,6 +3065,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Area Ecotonale vista 1",
               "en": "Area Ecotonale view 1"
@@ -2905,6 +3080,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Area Ecotonale vista 2",
               "en": "Area Ecotonale view 2"
@@ -2918,6 +3095,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "Area Ecotonale vista 3",
               "en": "Area Ecotonale view 3"
@@ -2939,6 +3118,8 @@
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Area Ecotonale vista finale",
           "en": "Area Ecotonale final view"
@@ -2950,8 +3131,7 @@
         "layout": {
           "width": "wide",
           "spacing": "none",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       }
     ]
@@ -3031,6 +3211,8 @@
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "CX-01 vista principale",
           "en": "CX-01 main view"
@@ -3042,14 +3224,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "CX-01 dettaglio costruttivo",
           "en": "CX-01 construction detail"
@@ -3061,8 +3244,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
@@ -3089,6 +3271,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "CX-01 modulo A",
               "en": "CX-01 module A"
@@ -3102,6 +3286,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "CX-01 modulo B",
               "en": "CX-01 module B"
@@ -3126,6 +3312,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "CX-01 dettaglio 1",
               "en": "CX-01 detail 1"
@@ -3135,6 +3323,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "CX-01 dettaglio 2",
               "en": "CX-01 detail 2"
@@ -3144,6 +3334,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "CX-01 vista verticale",
               "en": "CX-01 tall view"
@@ -3163,6 +3355,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "CX-01 vista 1",
               "en": "CX-01 view 1"
@@ -3176,6 +3370,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "CX-01 vista 2",
               "en": "CX-01 view 2"
@@ -3189,6 +3385,8 @@
             "src": "",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "CX-01 vista 3",
               "en": "CX-01 view 3"
@@ -3210,6 +3408,8 @@
         "type": "image-single",
         "src": "",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "CX-01 vista finale",
           "en": "CX-01 final view"
@@ -3221,8 +3421,7 @@
         "layout": {
           "width": "wide",
           "spacing": "none",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       }
     ]
@@ -3303,6 +3502,8 @@
         "type": "image-single",
         "src": "./assets/projects/anatomia-del-peccato/mockup-poster-completi.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "Anatomia Del Peccato vista principale",
           "en": "Anatomia Del Peccato main view"
@@ -3314,14 +3515,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9",
-          "gridAlign": "left"
+          "aspectRatio": "16-9"
         }
       },
       {
         "type": "image-single",
         "src": "./assets/projects/anatomia-del-peccato/mockup-poster-mano.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "",
           "en": ""
@@ -3333,14 +3535,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "7-8",
-          "gridAlign": "left"
+          "aspectRatio": "7-8"
         }
       },
       {
         "type": "image-single",
         "src": "./assets/projects/anatomia-del-peccato/mockup-poster-sangue.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "",
           "en": ""
@@ -3352,14 +3555,15 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "7-8",
-          "gridAlign": "left"
+          "aspectRatio": "7-8"
         }
       },
       {
         "type": "image-single",
         "src": "./assets/projects/anatomia-del-peccato/mockup-poster-sanguee.webp",
         "position": "",
+        "audioToggle": false,
+        "muted": true,
         "alt": {
           "it": "",
           "en": ""
@@ -3371,8 +3575,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "7-8",
-          "gridAlign": "left"
+          "aspectRatio": "7-8"
         }
       },
       {
@@ -3383,6 +3586,8 @@
             "src": "./assets/projects/anatomia-del-peccato/422310529-11772947-4.mp4",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
