@@ -2485,6 +2485,17 @@ a.about-table__cell--strong:hover {
   background-color: #d9d9d9;
 }
 
+.project__image:has(> img:not([style*="display: none"]):not([style*="display:none"])),
+.project__image:has(> video),
+.works-grid__image:has(> img:not([style*="display: none"]):not([style*="display:none"])),
+.works-grid__image:has(> video),
+.project-detail__hero-image:has(> img:not([style*="display: none"]):not([style*="display:none"])),
+.project-detail__hero-image:has(> video),
+.project-block__media:has(> img:not([style*="display: none"]):not([style*="display:none"])),
+.project-block__media:has(> video) {
+  background-color: transparent;
+}
+
 .project-block__media img,
 .project-block__media video,
 .project-block__media iframe {
