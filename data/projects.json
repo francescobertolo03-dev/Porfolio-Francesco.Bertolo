@@ -2601,6 +2601,31 @@
           "aspectRatio": "auto",
           "gridAlign": "left"
         }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/texture-research/sequence-04-web-1080p.mp4",
+            "position": "",
+            "aspectRatio": "",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto",
+          "gridAlign": "right"
+        }
       }
     ]
   },
