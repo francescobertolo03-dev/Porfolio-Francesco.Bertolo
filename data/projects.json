@@ -1210,7 +1210,7 @@
         },
         "layout": {
           "width": "wide",
-          "spacing": "small",
+          "spacing": "medium",
           "aspectRatio": "auto",
           "gridAlign": "left"
         }
@@ -1236,7 +1236,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "7-8",
+          "aspectRatio": "auto",
           "gridAlign": "left"
         }
       },
@@ -1260,9 +1260,95 @@
         ],
         "layout": {
           "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "7-8",
+          "spacing": "medium",
+          "aspectRatio": "auto",
           "gridAlign": "right"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/cubo/02.webp",
+            "position": "",
+            "aspectRatio": "",
+            "alt": {
+              "it": "Cubo — Sottosuola modulo A",
+              "en": "Cubo — Sottosuola module A"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto",
+          "gridAlign": "left"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/cubo/09.webp",
+            "position": "",
+            "aspectRatio": "",
+            "alt": {
+              "it": "Cubo — Sottosuola modulo A",
+              "en": "Cubo — Sottosuola module A"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "medium",
+          "aspectRatio": "auto",
+          "gridAlign": "right"
+        }
+      },
+      {
+        "type": "special",
+        "items": [
+          {
+            "src": "./assets/projects/cubo/10.webp",
+            "position": "",
+            "aspectRatio": "",
+            "alt": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/cubo/11.webp",
+            "position": "",
+            "aspectRatio": "",
+            "alt": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/cubo/04.webp",
+            "position": "",
+            "aspectRatio": "",
+            "alt": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small"
         }
       },
       {
@@ -1304,47 +1390,11 @@
         }
       },
       {
-        "type": "special",
-        "items": [
-          {
-            "src": "./assets/projects/cubo/10.webp",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "./assets/projects/cubo/11.webp",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "./assets/projects/cubo/04.webp",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "medium"
-        }
-      },
-      {
         "type": "image-grid",
         "columns": 3,
         "items": [
           {
-            "src": "",
+            "src": "./assets/projects/cubo/14.webp",
             "position": "",
             "aspectRatio": "",
             "alt": {
@@ -1357,7 +1407,7 @@
             }
           },
           {
-            "src": "",
+            "src": "./assets/projects/cubo/15-2.webp",
             "position": "",
             "aspectRatio": "",
             "alt": {
@@ -1370,7 +1420,7 @@
             }
           },
           {
-            "src": "",
+            "src": "./assets/projects/cubo/22.webp",
             "position": "",
             "aspectRatio": "",
             "alt": {
@@ -1386,7 +1436,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "9-16",
+          "aspectRatio": "auto",
           "gridAlign": "left"
         }
       },
@@ -1405,7 +1455,7 @@
         "layout": {
           "width": "wide",
           "spacing": "none",
-          "aspectRatio": "16-9",
+          "aspectRatio": "auto",
           "gridAlign": "left"
         }
       }
