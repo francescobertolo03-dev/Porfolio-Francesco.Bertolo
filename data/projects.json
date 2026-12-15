@@ -1442,7 +1442,7 @@
       },
       {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/cubo/sequence-03-web.mp4",
         "position": "",
         "alt": {
           "it": "Cubo — Sottosuola vista finale",
@@ -1455,7 +1455,7 @@
         "layout": {
           "width": "wide",
           "spacing": "none",
-          "aspectRatio": "auto",
+          "aspectRatio": "16-9",
           "gridAlign": "left"
         }
       }
