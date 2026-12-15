@@ -274,7 +274,11 @@
         const colsRaw = parseInt(block.columns, 10);
         const cols = colsRaw >= 2 && colsRaw <= 4 ? colsRaw : 2;
         const items = Array.isArray(block.items) ? block.items : [];
-        const cls = buildBlockClasses('project-block--image-grid', layout, [`block--cols-${cols}`]);
+        const extra = [`block--cols-${cols}`];
+        if (layout.gridAlign === 'center' || layout.gridAlign === 'right') {
+          extra.push(`block--grid-align-${layout.gridAlign}`);
+        }
+        const cls = buildBlockClasses('project-block--image-grid', layout, extra);
         const frames = items.map((item) => renderMediaFrame(item, lang)).join('');
         return `<div class="${cls}"${animateAttr}><div class="project-block__grid">${frames}</div></div>`;
       }
@@ -290,16 +294,20 @@
           const embedUrl = getEmbedVideoUrl(src);
           const posCss = sanitizeObjectPosition(item && item.position);
           const styleAttr = posCss ? ` style="${posCss}"` : '';
+          const itemAspect =
+            item && typeof item.aspectRatio === 'string' && ALLOWED_ASPECTS.has(item.aspectRatio)
+              ? ` media--aspect-${item.aspectRatio}`
+              : '';
           if (embedUrl) {
-            return `<div class="project-block__media project-block__media--embed ${extraClass}"><iframe src="${escapeHtml(embedUrl)}" title="${alt || 'Video'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+            return `<div class="project-block__media project-block__media--embed ${extraClass}${itemAspect}"><iframe src="${escapeHtml(embedUrl)}" title="${alt || 'Video'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
           }
           if (safeMedia && isVideoFileUrl(src)) {
-            return `<div class="project-block__media ${extraClass}"><video src="${escapeHtml(safeMedia.href)}"${styleAttr} autoplay loop muted playsinline preload="metadata" aria-label="${alt}"></video></div>`;
+            return `<div class="project-block__media ${extraClass}${itemAspect}"><video src="${escapeHtml(safeMedia.href)}"${styleAttr} autoplay loop muted playsinline preload="metadata" aria-label="${alt}"></video></div>`;
           }
           if (safeMedia) {
-            return `<div class="project-block__media ${extraClass}"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}"${styleAttr} loading="lazy" onerror="this.style.display='none'"></div>`;
+            return `<div class="project-block__media ${extraClass}${itemAspect}"><img src="${escapeHtml(safeMedia.href)}" alt="${alt}"${styleAttr} loading="lazy" onerror="this.style.display='none'"></div>`;
           }
-          return `<div class="project-detail__gallery-placeholder ${extraClass}"></div>`;
+          return `<div class="project-detail__gallery-placeholder ${extraClass}${itemAspect}"></div>`;
         };
         return `<div class="${cls}"${animateAttr}>
           <div class="project-detail__gallery-special project-block__special-inner">
