@@ -638,13 +638,14 @@
           type: 'image-single',
           src: String(raw.src || ''),
           position: normalizeCropPosition(raw.position),
+          audioToggle: Boolean(raw.audioToggle),
+          muted: raw.muted !== false,
           alt: ensureBi(raw.alt),
           caption: ensureBi(raw.caption),
           layout: {
             width: LAYOUT_WIDTHS.includes(layout.width) ? layout.width : 'wide',
             spacing: LAYOUT_SPACINGS.includes(layout.spacing) ? layout.spacing : 'medium',
             aspectRatio: LAYOUT_ASPECTS.includes(layout.aspectRatio) ? layout.aspectRatio : 'auto',
-            gridAlign: LAYOUT_ALIGNS.includes(layout.gridAlign) ? layout.gridAlign : 'left',
           },
         };
       case 'image-grid': {
@@ -655,6 +656,8 @@
               src: String((it && it.src) || ''),
               position: normalizeCropPosition(it && it.position),
               aspectRatio: LAYOUT_ASPECTS.includes(it && it.aspectRatio) ? it.aspectRatio : '',
+              audioToggle: Boolean(it && it.audioToggle),
+              muted: !it || it.muted !== false,
               alt: ensureBi(it && it.alt),
               caption: ensureBi(it && it.caption),
             }))
@@ -665,8 +668,8 @@
           items: items.length
             ? items
             : [
-                { src: '', position: '', aspectRatio: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } },
-                { src: '', position: '', aspectRatio: '', alt: { it: '', en: '' }, caption: { it: '', en: '' } },
+                { src: '', position: '', aspectRatio: '', audioToggle: false, muted: true, alt: { it: '', en: '' }, caption: { it: '', en: '' } },
+                { src: '', position: '', aspectRatio: '', audioToggle: false, muted: true, alt: { it: '', en: '' }, caption: { it: '', en: '' } },
               ],
           layout: {
             width: LAYOUT_WIDTHS.includes(layout.width) ? layout.width : 'wide',
@@ -684,6 +687,8 @@
             src: String(it.src || ''),
             position: normalizeCropPosition(it.position),
             aspectRatio: LAYOUT_ASPECTS.includes(it.aspectRatio) ? it.aspectRatio : '',
+            audioToggle: Boolean(it.audioToggle),
+            muted: it.muted !== false,
             alt: ensureBi(it.alt),
           };
         });
@@ -701,6 +706,8 @@
           type: 'split',
           src: String(raw.src || ''),
           position: normalizeCropPosition(raw.position),
+          audioToggle: Boolean(raw.audioToggle),
+          muted: raw.muted !== false,
           alt: ensureBi(raw.alt),
           caption: ensureBi(raw.caption),
           label: ensureBi(raw.label),
@@ -1659,7 +1666,7 @@
     return ctrl;
   }
 
-  function createWebpUploader({ label, getSrc, setSrc, getSlug, onClear, allowVideo = false, getPos, setPos }) {
+  function createWebpUploader({ label, getSrc, setSrc, getSlug, onClear, allowVideo = false, getPos, setPos, getAudio, setAudio }) {
     const isVideoPath = (v) => /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test((v || '').trim());
     const isEmbedPath = (v) =>
       /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/|vimeo\.com\/|player\.vimeo\.com\/video\/)/i.test((v || '').trim());
@@ -1686,6 +1693,22 @@
       hidden: true,
     });
 
+    const audioRow = el('div', { style: 'margin-top: 2px;', hidden: true });
+    if (allowVideo && getAudio && setAudio) {
+      const audioCb = el('input', { type: 'checkbox', checked: Boolean(getAudio()) });
+      audioCb.addEventListener('change', () => {
+        setAudio(audioCb.checked);
+        markDirty(true);
+        if (activeVisualFrame) renderVisualCanvas();
+      });
+      audioRow.appendChild(
+        el('label', { className: 'checkbox-row' }, [
+          audioCb,
+          el('span', { text: 'Attiva pulsante Audio (Audio: ON/OFF) sul video' }),
+        ])
+      );
+    }
+
     function refreshPreviewAndMeta() {
       const val = (getSrc() || '').trim();
       previewBox.innerHTML = '';
@@ -1693,6 +1716,9 @@
 
       const isVid = allowVideo && isVideoPath(val);
       const isEmbed = allowVideo && isEmbedPath(val);
+      if (allowVideo && getAudio && setAudio) {
+        audioRow.hidden = !isVid;
+      }
 
       const { x: posX, y: posY } = getPos ? parseCropXY(getPos()) : { x: 50, y: 50 };
       const objPos = `${posX}% ${posY}%`;
@@ -1995,6 +2021,9 @@
           onPreviewUpdate: refreshPreviewAndMeta,
         })
       );
+    }
+    if (allowVideo && getAudio && setAudio) {
+      wrapper.appendChild(audioRow);
     }
     wrapper.appendChild(browseGithubPanel);
     refreshPreviewAndMeta();
@@ -4598,6 +4627,11 @@
           setPos: (p) => {
             block.position = p;
           },
+          getAudio: () => Boolean(block.audioToggle || block.muted === false),
+          setAudio: (a) => {
+            block.audioToggle = a;
+            block.muted = !a;
+          },
           getSlug,
           allowVideo: true,
         })
@@ -4726,6 +4760,11 @@
               setPos: (p) => {
                 item.position = p;
               },
+              getAudio: () => Boolean(item.audioToggle || item.muted === false),
+              setAudio: (a) => {
+                item.audioToggle = a;
+                item.muted = !a;
+              },
               getSlug,
               allowVideo: true,
             }),
@@ -4767,6 +4806,11 @@
               setPos: (p) => {
                 item.position = p;
               },
+              getAudio: () => Boolean(item.audioToggle || item.muted === false),
+              setAudio: (a) => {
+                item.audioToggle = a;
+                item.muted = !a;
+              },
               getSlug,
               allowVideo: true,
             }),
@@ -4790,6 +4834,11 @@
           getPos: () => block.position,
           setPos: (p) => {
             block.position = p;
+          },
+          getAudio: () => Boolean(block.audioToggle || block.muted === false),
+          setAudio: (a) => {
+            block.audioToggle = a;
+            block.muted = !a;
           },
           getSlug,
           allowVideo: true,
