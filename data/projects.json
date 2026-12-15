@@ -1171,8 +1171,8 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "",
-        "position": "",
+        "src": "./assets/projects/cubo/12.webp",
+        "position": "50% 100%",
         "alt": {
           "it": "Cubo — Sottosuola vista principale",
           "en": "Cubo — Sottosuola main view"
@@ -1184,7 +1184,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "16-9"
+          "aspectRatio": "auto"
         }
       },
       {
