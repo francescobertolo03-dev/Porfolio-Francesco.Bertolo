@@ -1264,7 +1264,7 @@
             }
           },
           {
-            "src": "./assets/projects/cubo/img-5107-jpg.webp",
+            "src": "./assets/projects/cubo/img-5105-jpg.webp",
             "position": "",
             "aspectRatio": "",
             "alt": {
@@ -1317,56 +1317,9 @@
         ],
         "layout": {
           "width": "wide",
-          "spacing": "none",
-          "aspectRatio": "auto",
-          "gridAlign": "left"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 2,
-        "items": [],
-        "layout": {
-          "width": "wide",
           "spacing": "small",
           "aspectRatio": "auto",
-          "gridAlign": "center"
-        }
-      },
-      {
-        "type": "special",
-        "items": [
-          {
-            "src": "./assets/projects/cubo/10.webp",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "./assets/projects/cubo/11.webp",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "./assets/projects/cubo/04.webp",
-            "position": "",
-            "aspectRatio": "",
-            "alt": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small"
+          "gridAlign": "left"
         }
       },
       {
@@ -1408,6 +1361,42 @@
         }
       },
       {
+        "type": "special",
+        "items": [
+          {
+            "src": "./assets/projects/cubo/10.webp",
+            "position": "",
+            "aspectRatio": "",
+            "alt": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/cubo/11.webp",
+            "position": "",
+            "aspectRatio": "",
+            "alt": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/cubo/04.webp",
+            "position": "",
+            "aspectRatio": "",
+            "alt": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small"
+        }
+      },
+      {
         "type": "image-single",
         "src": "./assets/projects/cubo/sequence-03-web.mp4",
         "position": "",
@@ -1423,6 +1412,25 @@
           "width": "wide",
           "spacing": "small",
           "aspectRatio": "16-9",
+          "gridAlign": "left"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/cubo/12.webp",
+        "position": "50% 100%",
+        "alt": {
+          "it": "Cubo — Sottosuola vista principale",
+          "en": "Cubo — Sottosuola main view"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto",
           "gridAlign": "left"
         }
       },
@@ -1467,17 +1475,6 @@
       {
         "type": "image-grid",
         "columns": 2,
-        "items": [],
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "4-5",
-          "gridAlign": "center"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 2,
         "items": [
           {
             "src": "./assets/projects/cubo/22.webp",
@@ -1505,7 +1502,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "",
+            "src": "./assets/projects/cubo/sequence-05-web-720p.mp4",
             "position": "50% 100%",
             "aspectRatio": "",
             "alt": {
@@ -1523,36 +1520,6 @@
           "spacing": "small",
           "aspectRatio": "4-5",
           "gridAlign": "right"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 2,
-        "items": [],
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "auto",
-          "gridAlign": "right"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "./assets/projects/cubo/12.webp",
-        "position": "50% 100%",
-        "alt": {
-          "it": "Cubo — Sottosuola vista principale",
-          "en": "Cubo — Sottosuola main view"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "auto",
-          "gridAlign": "left"
         }
       }
     ]
