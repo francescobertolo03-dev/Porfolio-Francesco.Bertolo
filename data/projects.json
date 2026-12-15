@@ -1117,7 +1117,7 @@
     "year": "2026",
     "cover": "./assets/projects/cubo/15.webp",
     "coverPosition": "50% 5%",
-    "coverVideo": "",
+    "coverVideo": "./assets/projects/cubo/video.mp4",
     "coverVideoAudio": false,
     "heroMedia": "./assets/projects/cubo/15.webp",
     "heroPosition": "50% 14%",
@@ -2345,6 +2345,7 @@
       {
         "type": "image-single",
         "src": "./assets/projects/texture-research/2-3.webp",
+        "position": "",
         "alt": {
           "it": "",
           "en": ""
@@ -2362,6 +2363,7 @@
       {
         "type": "image-single",
         "src": "./assets/projects/texture-research/3-2.webp",
+        "position": "",
         "alt": {
           "it": "",
           "en": ""
@@ -2379,6 +2381,7 @@
       {
         "type": "image-single",
         "src": "./assets/projects/texture-research/4-2.webp",
+        "position": "",
         "alt": {
           "it": "",
           "en": ""
@@ -2396,6 +2399,7 @@
       {
         "type": "image-single",
         "src": "./assets/projects/texture-research/5.webp",
+        "position": "",
         "alt": {
           "it": "",
           "en": ""
@@ -2413,6 +2417,7 @@
       {
         "type": "image-single",
         "src": "./assets/projects/texture-research/6.webp",
+        "position": "",
         "alt": {
           "it": "",
           "en": ""
@@ -2433,6 +2438,8 @@
         "items": [
           {
             "src": "./assets/projects/texture-research/sequence-03-5.mp4",
+            "position": "",
+            "aspectRatio": "",
             "alt": {
               "it": "",
               "en": ""
