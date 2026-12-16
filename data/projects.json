@@ -2782,6 +2782,46 @@
       },
       {
         "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/area-ecotonale/whatsapp-video-2026-12-16-at-11-49-37.mp4",
+            "position": "50% 42%",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "Area Ecotonale vista 3",
+              "en": "Area Ecotonale view 3"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/area-ecotonale/whatsapp-video-2026-12-16-at-11-49-39.mp4",
+            "position": "",
+            "aspectRatio": "",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "1-1",
+          "gridAlign": "left"
+        }
+      },
+      {
+        "type": "image-grid",
         "columns": 4,
         "items": [
           {
@@ -2851,8 +2891,48 @@
         }
       },
       {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/area-ecotonale/freepik-enhance-92285.webp",
+            "position": "50% 100%",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "Area Ecotonale vista 3",
+              "en": "Area Ecotonale view 3"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/area-ecotonale/img-3712.webp",
+            "position": "100% 100%",
+            "aspectRatio": "",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "4-5",
+          "gridAlign": "left"
+        }
+      },
+      {
         "type": "image-single",
-        "src": "./assets/projects/area-ecotonale/01-2.webp",
+        "src": "./assets/projects/area-ecotonale/tavola-da-disegno-1.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -2873,7 +2953,7 @@
       {
         "type": "image-single",
         "src": "./assets/projects/area-ecotonale/01-2.webp",
-        "position": "",
+        "position": "50% 67%",
         "audioToggle": false,
         "muted": true,
         "alt": {
@@ -2892,8 +2972,8 @@
       },
       {
         "type": "image-single",
-        "src": "",
-        "position": "",
+        "src": "./assets/projects/area-ecotonale/immagine-whatsapp-2025-05-18-ore-21-41-13-d400a4c7.webp",
+        "position": "50% 100%",
         "audioToggle": false,
         "muted": true,
         "alt": {
