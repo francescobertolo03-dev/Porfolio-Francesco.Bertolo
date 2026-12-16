@@ -810,7 +810,7 @@
         ],
         "layout": {
           "width": "wide",
-          "spacing": "small",
+          "spacing": "medium",
           "aspectRatio": "4-5",
           "gridAlign": "left"
         }
@@ -827,7 +827,7 @@
         },
         "layout": {
           "width": "wide",
-          "spacing": "small",
+          "spacing": "medium",
           "textAlign": "left"
         }
       },
@@ -2803,6 +2803,8 @@
             "src": "./assets/projects/area-ecotonale/whatsapp-video-2026-12-16-at-11-49-39.mp4",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -2873,6 +2875,8 @@
             "src": "./assets/projects/area-ecotonale/img-20250518-wa0046.webp",
             "position": "",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -2913,6 +2917,8 @@
             "src": "./assets/projects/area-ecotonale/img-3712.webp",
             "position": "100% 100%",
             "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
