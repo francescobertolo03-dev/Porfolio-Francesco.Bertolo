@@ -665,6 +665,7 @@
       .join('');
 
     initHoverSlideshow();
+    initVideoVisibilityAudio();
   }
 
   function renderWorks() {
@@ -1010,6 +1011,79 @@
   /* ----------------------------------------
      12. Language Selector & Page Render Dispatch
      ---------------------------------------- */
+  function syncVideoAudioButton(video, isMuted) {
+    if (!video || !video.parentElement) return;
+    const btn = video.parentElement.querySelector('.video-audio-btn');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', String(!isMuted));
+    btn.textContent = isMuted ? 'Audio: OFF' : 'Audio: ON';
+  }
+
+  function initVideoVisibilityAudio() {
+    if (state.videoVisibilityObserver) {
+      state.videoVisibilityObserver.disconnect();
+      state.videoVisibilityObserver = null;
+    }
+
+    const videos = Array.from(document.querySelectorAll('video'));
+    if (!videos.length) return;
+
+    if (!state.videoTabVisibilityBound) {
+      state.videoTabVisibilityBound = true;
+      document.addEventListener('visibilitychange', () => {
+        document.querySelectorAll('video').forEach((v) => {
+          if (document.hidden) {
+            if (!v.muted) {
+              v.muted = true;
+              v.dataset.autoMuted = 'true';
+              syncVideoAudioButton(v, true);
+            }
+          } else if (
+            v.dataset.isVisible === 'true' &&
+            v.dataset.autoMuted === 'true' &&
+            v.dataset.userMuted !== 'true'
+          ) {
+            v.muted = false;
+            delete v.dataset.autoMuted;
+            syncVideoAudioButton(v, false);
+          }
+        });
+      });
+    }
+
+    if (!('IntersectionObserver' in window)) return;
+
+    state.videoVisibilityObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const v = entry.target;
+          const visible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+          v.dataset.isVisible = visible ? 'true' : 'false';
+          if (!visible) {
+            if (!v.muted) {
+              v.muted = true;
+              v.dataset.autoMuted = 'true';
+              syncVideoAudioButton(v, true);
+            }
+          } else if (
+            !document.hidden &&
+            v.dataset.autoMuted === 'true' &&
+            v.dataset.userMuted !== 'true'
+          ) {
+            v.muted = false;
+            delete v.dataset.autoMuted;
+            syncVideoAudioButton(v, false);
+          }
+        });
+      },
+      { threshold: [0, 0.15, 0.5] }
+    );
+
+    videos.forEach((v) => {
+      state.videoVisibilityObserver.observe(v);
+    });
+  }
+
   function renderCurrentPage() {
     renderSharedChrome();
 
@@ -1025,8 +1099,8 @@
         if (!video) return;
         video.muted = !video.muted;
         video.dataset.userMuted = video.muted ? 'true' : 'false';
-        btn.setAttribute('aria-pressed', String(!video.muted));
-        btn.textContent = video.muted ? 'Audio: OFF' : 'Audio: ON';
+        delete video.dataset.autoMuted;
+        syncVideoAudioButton(video, video.muted);
         if (video.paused) {
           video.play().catch(() => {});
         }
@@ -1042,6 +1116,7 @@
 
     initScrollAnimations();
     initHoverSlideshow();
+    initVideoVisibilityAudio();
   }
 
   function applyLanguage(lang, updateUrl) {
