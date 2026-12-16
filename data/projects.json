@@ -2742,8 +2742,8 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "",
-        "position": "",
+        "src": "./assets/projects/area-ecotonale/14-1.webp",
+        "position": "50% 100%",
         "audioToggle": false,
         "muted": true,
         "alt": {
@@ -2762,7 +2762,7 @@
       },
       {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/area-ecotonale/05-1.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -2782,94 +2782,10 @@
       },
       {
         "type": "image-grid",
-        "columns": 2,
+        "columns": 4,
         "items": [
           {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "audioToggle": false,
-            "muted": true,
-            "alt": {
-              "it": "Area Ecotonale modulo A",
-              "en": "Area Ecotonale module A"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "audioToggle": false,
-            "muted": true,
-            "alt": {
-              "it": "Area Ecotonale modulo B",
-              "en": "Area Ecotonale module B"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "7-8",
-          "gridAlign": "left"
-        }
-      },
-      {
-        "type": "special",
-        "items": [
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "audioToggle": false,
-            "muted": true,
-            "alt": {
-              "it": "Area Ecotonale dettaglio 1",
-              "en": "Area Ecotonale detail 1"
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "audioToggle": false,
-            "muted": true,
-            "alt": {
-              "it": "Area Ecotonale dettaglio 2",
-              "en": "Area Ecotonale detail 2"
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "audioToggle": false,
-            "muted": true,
-            "alt": {
-              "it": "Area Ecotonale vista verticale",
-              "en": "Area Ecotonale tall view"
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "small"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 3,
-        "items": [
-          {
-            "src": "",
+            "src": "./assets/projects/area-ecotonale/img-20250518-wa0044.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -2884,7 +2800,7 @@
             }
           },
           {
-            "src": "",
+            "src": "./assets/projects/area-ecotonale/img-20250518-wa0040-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -2899,8 +2815,8 @@
             }
           },
           {
-            "src": "",
-            "position": "",
+            "src": "./assets/projects/area-ecotonale/img-20250518-wa0045.webp",
+            "position": "50% 42%",
             "aspectRatio": "",
             "audioToggle": false,
             "muted": true,
@@ -2912,13 +2828,66 @@
               "it": "",
               "en": ""
             }
+          },
+          {
+            "src": "./assets/projects/area-ecotonale/img-20250518-wa0046.webp",
+            "position": "",
+            "aspectRatio": "",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
           }
         ],
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "9-16",
+          "aspectRatio": "1-1",
           "gridAlign": "left"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/area-ecotonale/01-2.webp",
+        "position": "",
+        "audioToggle": false,
+        "muted": true,
+        "alt": {
+          "it": "Area Ecotonale dettaglio costruttivo",
+          "en": "Area Ecotonale construction detail"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/area-ecotonale/01-2.webp",
+        "position": "",
+        "audioToggle": false,
+        "muted": true,
+        "alt": {
+          "it": "Area Ecotonale dettaglio costruttivo",
+          "en": "Area Ecotonale construction detail"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "16-9"
         }
       },
       {
