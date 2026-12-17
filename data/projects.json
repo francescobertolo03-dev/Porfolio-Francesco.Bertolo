@@ -655,7 +655,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/ursus/les-basics-poster-mockup-3.webp",
+            "src": "./assets/projects/ursus/les-basics-poster-mockup-4.webp",
             "alt": {
               "it": "",
               "en": ""
@@ -666,7 +666,7 @@
             }
           },
           {
-            "src": "./assets/projects/ursus/tshirt-mockup-back-van-editable-2.webp",
+            "src": "./assets/projects/ursus/free-poster-on-metal-grid-mockup-2-2.webp",
             "alt": {
               "it": "",
               "en": ""
@@ -681,40 +681,6 @@
           "width": "wide",
           "spacing": "medium",
           "aspectRatio": "auto"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "./assets/projects/ursus/tavola-disegno-3-copia.webp",
-        "alt": {
-          "it": "",
-          "en": ""
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "./assets/projects/ursus/tavola-disegno-3.webp",
-        "alt": {
-          "it": "",
-          "en": ""
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
         }
       },
       {
