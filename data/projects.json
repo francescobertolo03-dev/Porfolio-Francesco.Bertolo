@@ -632,7 +632,7 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "",
+        "src": "./assets/projects/ursus/free-poster-on-metal-grid-mockup.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -647,7 +647,107 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
+          "aspectRatio": "auto"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/ursus/les-basics-poster-mockup-3.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/ursus/tshirt-mockup-back-van-editable-2.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "medium",
+          "aspectRatio": "auto"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/ursus/tavola-disegno-3-copia.webp",
+        "alt": {
+          "it": "",
+          "en": ""
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
           "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/ursus/tavola-disegno-3.webp",
+        "alt": {
+          "it": "",
+          "en": ""
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/ursus/truck-tshirt-mockup-3.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/ursus/tshirt-mockup-back-van-editable-2.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "medium",
+          "aspectRatio": "auto"
         }
       }
     ]
