@@ -632,7 +632,47 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "./assets/projects/ursus/soft-cover-book-mockup-6000x4000.webp",
+        "src": "./assets/projects/ursus/soft-cover-book-mockup-6000x4000-3.webp",
+        "position": "",
+        "audioToggle": false,
+        "muted": true,
+        "alt": {
+          "it": "Ursus — Esperienza lavorativa vista principale",
+          "en": "Ursus — Work experience main view"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/ursus/soft-cover-book-mockup-6000x4000-2-2.webp",
+        "position": "",
+        "audioToggle": false,
+        "muted": true,
+        "alt": {
+          "it": "Ursus — Esperienza lavorativa vista principale",
+          "en": "Ursus — Work experience main view"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/ursus/open-white-book-flatlay-4000x4670-landscape-black.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
