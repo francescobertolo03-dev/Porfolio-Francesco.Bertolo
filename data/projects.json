@@ -631,6 +631,26 @@
     ],
     "blocks": [
       {
+        "type": "image-single",
+        "src": "./assets/projects/ursus/soft-cover-book-mockup-6000x4000.webp",
+        "position": "",
+        "audioToggle": false,
+        "muted": true,
+        "alt": {
+          "it": "Ursus — Esperienza lavorativa vista principale",
+          "en": "Ursus — Work experience main view"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
+        }
+      },
+      {
         "type": "image-grid",
         "columns": 2,
         "items": [
@@ -759,48 +779,6 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/ursus/preview.webp",
-            "position": "",
-            "aspectRatio": "",
-            "audioToggle": false,
-            "muted": true,
-            "alt": {
-              "it": "",
-              "en": ""
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "./assets/projects/ursus/tshirt-mockup-back-van-editable.webp",
-            "position": "",
-            "aspectRatio": "",
-            "audioToggle": false,
-            "muted": true,
-            "alt": {
-              "it": "",
-              "en": ""
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          }
-        ],
-        "layout": {
-          "width": "wide",
-          "spacing": "medium",
-          "aspectRatio": "auto",
-          "gridAlign": "left"
-        }
-      },
-      {
-        "type": "image-grid",
-        "columns": 2,
-        "items": [
-          {
             "src": "./assets/projects/ursus/truck-tshirt-mockup.webp",
             "position": "",
             "aspectRatio": "",
@@ -816,7 +794,7 @@
             }
           },
           {
-            "src": "./assets/projects/ursus/tshirt-mockup-back-van-editable.webp",
+            "src": "./assets/projects/ursus/tshirt-mockup-back-van-editable-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
