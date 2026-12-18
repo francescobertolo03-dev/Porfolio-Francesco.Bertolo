@@ -759,6 +759,48 @@
         "columns": 2,
         "items": [
           {
+            "src": "./assets/projects/ursus/preview.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/ursus/tshirt-mockup-back-van-editable.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "medium",
+          "aspectRatio": "auto",
+          "gridAlign": "left"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
             "src": "./assets/projects/ursus/truck-tshirt-mockup.webp",
             "position": "",
             "aspectRatio": "",
