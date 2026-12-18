@@ -631,6 +631,68 @@
     ],
     "blocks": [
       {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/ursus/a5-white-usomano-stack-4000x6000.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/ursus/mockup-1.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "4-5",
+          "gridAlign": "left"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/ursus/accordion-folded-paper-4000x6000.webp",
+        "position": "",
+        "audioToggle": false,
+        "muted": true,
+        "alt": {
+          "it": "Ursus — Esperienza lavorativa vista principale",
+          "en": "Ursus — Work experience main view"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
+        }
+      },
+      {
         "type": "image-single",
         "src": "./assets/projects/ursus/folded-poster-mockup-4000x6000-v1.webp",
         "position": "",
@@ -697,7 +759,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/ursus/truck-tshirt-mockup-3.webp",
+            "src": "./assets/projects/ursus/truck-tshirt-mockup.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
