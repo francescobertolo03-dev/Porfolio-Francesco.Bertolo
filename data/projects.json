@@ -656,6 +656,10 @@
         "items": [
           {
             "src": "./assets/projects/ursus/les-basics-poster-mockup-4.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -667,6 +671,10 @@
           },
           {
             "src": "./assets/projects/ursus/free-poster-on-metal-grid-mockup-2-2.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -679,8 +687,9 @@
         ],
         "layout": {
           "width": "wide",
-          "spacing": "medium",
-          "aspectRatio": "auto"
+          "spacing": "small",
+          "aspectRatio": "auto",
+          "gridAlign": "left"
         }
       },
       {
@@ -689,6 +698,10 @@
         "items": [
           {
             "src": "./assets/projects/ursus/truck-tshirt-mockup-3.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -700,6 +713,10 @@
           },
           {
             "src": "./assets/projects/ursus/tshirt-mockup-back-van-editable-2.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
             "alt": {
               "it": "",
               "en": ""
@@ -713,7 +730,8 @@
         "layout": {
           "width": "wide",
           "spacing": "medium",
-          "aspectRatio": "auto"
+          "aspectRatio": "auto",
+          "gridAlign": "left"
         }
       }
     ]
