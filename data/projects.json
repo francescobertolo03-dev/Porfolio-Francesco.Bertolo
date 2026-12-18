@@ -632,7 +632,7 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "./assets/projects/ursus/free-poster-on-metal-grid-mockup.webp",
+        "src": "./assets/projects/ursus/folded-poster-mockup-4000x6000-v1.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -655,7 +655,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/ursus/les-basics-poster-mockup-4.webp",
+            "src": "./assets/projects/ursus/folded-poster-mockup-4000x6000.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -670,7 +670,7 @@
             }
           },
           {
-            "src": "./assets/projects/ursus/free-poster-on-metal-grid-mockup-2-2.webp",
+            "src": "./assets/projects/ursus/les-basics-poster-mockup-4.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
