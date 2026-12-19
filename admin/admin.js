@@ -4,8 +4,8 @@
   const SESSION_STORAGE_KEY = 'fb_portfolio_admin_session_v1';
   const LOCAL_STORAGE_KEY = 'fb_portfolio_admin_local_v1';
   const GITHUB_API = 'https://api.github.com';
-  const WEBP_MAX_DIMENSION = 2000;
-  const WEBP_QUALITY = 0.85;
+  const WEBP_MAX_DIMENSION = 2600;
+  const WEBP_QUALITY = 0.92;
 
   const BLOCK_TYPES = [
     {
@@ -1794,7 +1794,7 @@
             className: 'muted',
             text: allowVideo
               ? 'Trascina una foto (compressa in .webp) o un video (.mp4/.webm), oppure incolla un URL.'
-              : 'Trascina un’immagine qui o clicca per comprimere in .webp (max 2000px, q 0.85)',
+              : 'Trascina un’immagine qui o clicca per comprimere in .webp (max 2600px, q 0.92)',
           })
         );
       }
