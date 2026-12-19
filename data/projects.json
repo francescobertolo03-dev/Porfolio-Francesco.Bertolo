@@ -635,7 +635,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/ursus/adv-grinta-2.webp",
+            "src": "./assets/projects/ursus/adv-grinta.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -650,7 +650,7 @@
             }
           },
           {
-            "src": "./assets/projects/ursus/adv-guerciotti.webp",
+            "src": "./assets/projects/ursus/adv-guerciotti-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -674,7 +674,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/ursus/soft-cover-book-mockup-6000x4000-3.webp",
+        "src": "./assets/projects/ursus/soft-cover-book-mockup-6000x4000.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -694,7 +694,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/ursus/rouler-adv-singola-2.webp",
+        "src": "./assets/projects/ursus/rouler-adv-singola.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -714,7 +714,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/ursus/soft-cover-book-mockup-6000x4000-2-2.webp",
+        "src": "./assets/projects/ursus/soft-cover-book-mockup-6000x4000-2.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -734,7 +734,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/ursus/open-white-book-flatlay-4000x4670-landscape-3.webp",
+        "src": "./assets/projects/ursus/open-white-book-flatlay-4000x4670-landscape.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -757,7 +757,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/ursus/a5-white-usomano-stack-4000x6000-2.webp",
+            "src": "./assets/projects/ursus/a5-white-usomano-stack-4000x6000.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -772,7 +772,7 @@
             }
           },
           {
-            "src": "./assets/projects/ursus/mockup-1.webp",
+            "src": "./assets/projects/ursus/mockup.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -796,7 +796,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/ursus/accordion-folded-paper-4000x6000.webp",
+        "src": "./assets/projects/ursus/accordion-folded-paper-4000x6000-2.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -816,7 +816,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/ursus/folded-poster-mockup-4000x6000-v1.webp",
+        "src": "./assets/projects/ursus/folded-poster-mockup-4000x6000-v1-2.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -839,7 +839,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/ursus/folded-poster-mockup-4000x6000.webp",
+            "src": "./assets/projects/ursus/folded-poster-mockup-4000x6000-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -854,7 +854,7 @@
             }
           },
           {
-            "src": "./assets/projects/ursus/les-basics-poster-mockup-4000x6000.webp",
+            "src": "./assets/projects/ursus/les-basics-poster-mockup-4000x6000-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -881,7 +881,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/ursus/truck-tshirt-mockup.webp",
+            "src": "./assets/projects/ursus/truck-tshirt-mockup-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -896,7 +896,7 @@
             }
           },
           {
-            "src": "./assets/projects/ursus/tshirt-mockup-back-van-editable-2.webp",
+            "src": "./assets/projects/ursus/tshirt-mockup-back-van-editable.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
