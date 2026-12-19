@@ -2947,7 +2947,7 @@
       "en": "Dolomiti Contemporanee"
     },
     "year": "2025",
-    "cover": "./assets/projects/area-ecotonale/dsc-5561-3.webp",
+    "cover": "./assets/projects/area-ecotonale/dsc-5561.webp",
     "coverPosition": "",
     "coverVideo": "",
     "coverVideoAudio": false,
@@ -3010,7 +3010,7 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "./assets/projects/area-ecotonale/14-1.webp",
+        "src": "./assets/projects/area-ecotonale/14-1-2.webp",
         "position": "50% 100%",
         "audioToggle": false,
         "muted": true,
@@ -3030,7 +3030,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/area-ecotonale/05-1.webp",
+        "src": "./assets/projects/area-ecotonale/05-1-2.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -3167,7 +3167,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/area-ecotonale/freepik-enhance-92285.webp",
+            "src": "./assets/projects/area-ecotonale/freepik-enhance-92285-2.webp",
             "position": "50% 100%",
             "aspectRatio": "",
             "audioToggle": false,
@@ -3182,7 +3182,7 @@
             }
           },
           {
-            "src": "./assets/projects/area-ecotonale/img-3712.webp",
+            "src": "./assets/projects/area-ecotonale/img-3712-2.webp",
             "position": "100% 100%",
             "aspectRatio": "",
             "audioToggle": false,
@@ -3206,7 +3206,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/area-ecotonale/tavola-da-disegno-1.webp",
+        "src": "./assets/projects/area-ecotonale/tavola-da-disegno-1-2.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -3226,7 +3226,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/area-ecotonale/01-2.webp",
+        "src": "./assets/projects/area-ecotonale/01.webp",
         "position": "50% 67%",
         "audioToggle": false,
         "muted": true,
