@@ -939,11 +939,11 @@
       "en": "High Society "
     },
     "year": "2025",
-    "cover": "./assets/projects/vnc-collection/12.webp",
+    "cover": "./assets/projects/vnc-collection/12-2.webp",
     "coverPosition": "50% 22%",
     "coverVideo": "./assets/projects/vnc-collection/video-whatsapp-2025-03-20-ore-21-30-02-44f2e753-2.mp4",
     "coverVideoAudio": false,
-    "heroMedia": "./assets/projects/vnc-collection/12.webp",
+    "heroMedia": "./assets/projects/vnc-collection/12-3.webp",
     "heroPosition": "",
     "heroMediaAudio": false,
     "hoverSlides": [],
@@ -1019,7 +1019,7 @@
             }
           },
           {
-            "src": "./assets/projects/vnc-collection/07-3.webp",
+            "src": "./assets/projects/vnc-collection/07.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1046,7 +1046,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/vnc-collection/09-1-2.webp",
+            "src": "./assets/projects/vnc-collection/09-1.webp",
             "position": "50% 100%",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1061,7 +1061,7 @@
             }
           },
           {
-            "src": "./assets/projects/vnc-collection/14.webp",
+            "src": "./assets/projects/vnc-collection/14-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1146,7 +1146,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/vnc-collection/06-2.webp",
+            "src": "./assets/projects/vnc-collection/06.webp",
             "position": "50% 34%",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1161,7 +1161,7 @@
             }
           },
           {
-            "src": "./assets/projects/vnc-collection/13-2.webp",
+            "src": "./assets/projects/vnc-collection/13.webp",
             "position": "50% 16%",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1188,7 +1188,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/vnc-collection/19-3.webp",
+            "src": "./assets/projects/vnc-collection/19.webp",
             "position": "50% 24%",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1203,7 +1203,7 @@
             }
           },
           {
-            "src": "./assets/projects/vnc-collection/20-2.webp",
+            "src": "./assets/projects/vnc-collection/20.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
