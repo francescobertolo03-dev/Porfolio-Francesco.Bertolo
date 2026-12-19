@@ -2720,7 +2720,7 @@
       "en": "Personal Project"
     },
     "year": "2025",
-    "cover": "./assets/projects/texture-research/1-5.webp",
+    "cover": "./assets/projects/texture-research/1.webp",
     "coverPosition": "",
     "coverVideo": "",
     "coverVideoAudio": false,
@@ -2774,7 +2774,7 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "./assets/projects/texture-research/2-3.webp",
+        "src": "./assets/projects/texture-research/2.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -2794,7 +2794,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/texture-research/3-2.webp",
+        "src": "./assets/projects/texture-research/3.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -2814,7 +2814,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/texture-research/4-2.webp",
+        "src": "./assets/projects/texture-research/4.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -2834,7 +2834,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/texture-research/5.webp",
+        "src": "./assets/projects/texture-research/5-2.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -2854,7 +2854,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/texture-research/6.webp",
+        "src": "./assets/projects/texture-research/6-2.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
