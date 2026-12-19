@@ -2575,7 +2575,7 @@
       "en": "SID"
     },
     "year": "2024",
-    "cover": "./assets/projects/la-voce-del-sid/screenshot-2026-12-11-163044.webp",
+    "cover": "./assets/projects/la-voce-del-sid/screenshot-2026-12-11-163044-2.webp",
     "coverPosition": "",
     "coverVideo": "./assets/projects/la-voce-del-sid/registrazione-dello-schermo-2026-12-11-163117.mp4",
     "coverVideoAudio": false,
@@ -2661,7 +2661,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/la-voce-del-sid/05-free-urban-poster-mockup.webp",
+        "src": "./assets/projects/la-voce-del-sid/05-free-urban-poster-mockup-2.webp",
         "position": "50% 0%",
         "audioToggle": false,
         "muted": true,
@@ -2681,7 +2681,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/la-voce-del-sid/mockup-audio-matto.webp",
+        "src": "./assets/projects/la-voce-del-sid/mockup-audio-matto-2.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
