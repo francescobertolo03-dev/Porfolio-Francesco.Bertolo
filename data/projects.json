@@ -3575,11 +3575,11 @@
       "en": "Sottosuola[Research]"
     },
     "year": "2026",
-    "cover": "./assets/projects/anatomia-del-peccato/mockup-a6-1-1.webp",
+    "cover": "./assets/projects/anatomia-del-peccato/mockup-a6.webp",
     "coverPosition": "",
     "coverVideo": "",
     "coverVideoAudio": false,
-    "heroMedia": "./assets/projects/anatomia-del-peccato/mockup-a6-1-1.webp",
+    "heroMedia": "./assets/projects/anatomia-del-peccato/mockup-a6.webp",
     "heroPosition": "",
     "heroMediaAudio": false,
     "hoverSlides": [],
@@ -3630,7 +3630,7 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "./assets/projects/anatomia-del-peccato/mockup-poster-completi.webp",
+        "src": "./assets/projects/anatomia-del-peccato/mockup-poster-completi-2.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -3650,7 +3650,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/anatomia-del-peccato/mockup-poster-mano.webp",
+        "src": "./assets/projects/anatomia-del-peccato/mockup-poster-mano-2.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -3670,7 +3670,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/anatomia-del-peccato/mockup-poster-sangue.webp",
+        "src": "./assets/projects/anatomia-del-peccato/mockup-poster-sangue-2.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -3690,7 +3690,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/anatomia-del-peccato/mockup-poster-sanguee.webp",
+        "src": "./assets/projects/anatomia-del-peccato/mockup-poster-sanguee-2.webp",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -3716,8 +3716,8 @@
             "src": "./assets/projects/anatomia-del-peccato/422310529-11772947-4.mp4",
             "position": "",
             "aspectRatio": "",
-            "audioToggle": false,
-            "muted": true,
+            "audioToggle": true,
+            "muted": false,
             "alt": {
               "it": "",
               "en": ""
