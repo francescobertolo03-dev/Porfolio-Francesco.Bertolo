@@ -1290,11 +1290,11 @@
       "en": "Sottosuola [Research]"
     },
     "year": "2026",
-    "cover": "./assets/projects/cubo/15.webp",
+    "cover": "./assets/projects/cubo/15-3.webp",
     "coverPosition": "50% 5%",
     "coverVideo": "./assets/projects/cubo/video.mp4",
     "coverVideoAudio": false,
-    "heroMedia": "./assets/projects/cubo/15.webp",
+    "heroMedia": "",
     "heroPosition": "50% 14%",
     "heroMediaAudio": false,
     "hoverSlides": [],
@@ -1349,7 +1349,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/cubo/05.webp",
+            "src": "./assets/projects/cubo/05-2.webp",
             "position": "50% 68%",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1403,7 +1403,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/cubo/img-5107-jpg-2.webp",
+            "src": "./assets/projects/cubo/img-5107-jpg.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1418,7 +1418,7 @@
             }
           },
           {
-            "src": "./assets/projects/cubo/img-5105-jpg.webp",
+            "src": "./assets/projects/cubo/img-5105-jpg-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1445,7 +1445,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/cubo/02.webp",
+            "src": "./assets/projects/cubo/02-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1460,7 +1460,7 @@
             }
           },
           {
-            "src": "./assets/projects/cubo/09.webp",
+            "src": "./assets/projects/cubo/09-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1487,7 +1487,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/cubo/06.webp",
+            "src": "./assets/projects/cubo/06-2.webp",
             "position": "50% 58%",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1502,7 +1502,7 @@
             }
           },
           {
-            "src": "./assets/projects/cubo/08-3.webp",
+            "src": "./assets/projects/cubo/08.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1528,7 +1528,7 @@
         "type": "special",
         "items": [
           {
-            "src": "./assets/projects/cubo/10.webp",
+            "src": "./assets/projects/cubo/10-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1539,7 +1539,7 @@
             }
           },
           {
-            "src": "./assets/projects/cubo/11.webp",
+            "src": "./assets/projects/cubo/11-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1550,7 +1550,7 @@
             }
           },
           {
-            "src": "./assets/projects/cubo/04.webp",
+            "src": "./assets/projects/cubo/04-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1588,7 +1588,7 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/cubo/12.webp",
+        "src": "./assets/projects/cubo/12-2.webp",
         "position": "50% 100%",
         "audioToggle": false,
         "muted": true,
@@ -1611,7 +1611,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/cubo/14.webp",
+            "src": "./assets/projects/cubo/14-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1626,7 +1626,7 @@
             }
           },
           {
-            "src": "./assets/projects/cubo/15-2.webp",
+            "src": "./assets/projects/cubo/15.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -1653,7 +1653,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/cubo/22.webp",
+            "src": "./assets/projects/cubo/22-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
