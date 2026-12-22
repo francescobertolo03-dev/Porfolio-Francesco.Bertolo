@@ -652,6 +652,26 @@
       },
       {
         "type": "image-single",
+        "src": "./assets/projects/ursus/rouler-live-carosello.webp",
+        "position": "",
+        "audioToggle": false,
+        "muted": true,
+        "alt": {
+          "it": "Ursus — Esperienza lavorativa vista principale",
+          "en": "Ursus — Esperienza lavorativa vista principale"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
+        }
+      },
+      {
+        "type": "image-single",
         "src": "./assets/projects/ursus/carosello-ibf-carosello.webp",
         "position": "",
         "audioToggle": false,
