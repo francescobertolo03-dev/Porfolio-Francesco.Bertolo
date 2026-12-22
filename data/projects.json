@@ -631,6 +631,26 @@
     ],
     "blocks": [
       {
+        "type": "image-single",
+        "src": "./assets/projects/ursus/report-sostenibilita-carosello-3.webp",
+        "position": "",
+        "audioToggle": false,
+        "muted": true,
+        "alt": {
+          "it": "Ursus — Esperienza lavorativa vista principale",
+          "en": "Ursus — Esperienza lavorativa vista principale"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
+        }
+      },
+      {
         "type": "image-grid",
         "columns": 2,
         "items": [
