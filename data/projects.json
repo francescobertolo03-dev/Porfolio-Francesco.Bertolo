@@ -632,47 +632,7 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "./assets/projects/ursus/report-sostenibilita-carosello-3.webp",
-        "position": "",
-        "audioToggle": false,
-        "muted": true,
-        "alt": {
-          "it": "Ursus — Esperienza lavorativa vista principale",
-          "en": "Ursus — Esperienza lavorativa vista principale"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "auto"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "./assets/projects/ursus/rouler-live-carosello.webp",
-        "position": "",
-        "audioToggle": false,
-        "muted": true,
-        "alt": {
-          "it": "Ursus — Esperienza lavorativa vista principale",
-          "en": "Ursus — Esperienza lavorativa vista principale"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "auto"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "./assets/projects/ursus/carosello-ibf-carosello.webp",
+        "src": "./assets/projects/ursus/report-sostenibilita-carosello-2.mp4",
         "position": "",
         "audioToggle": false,
         "muted": true,
