@@ -503,13 +503,13 @@
   },
   "contacts": {
     "emailLabel": {
-      "it": "Email:",
-      "en": "Email:"
+      "it": "",
+      "en": ""
     },
     "email": "work.francescobertolo@gmail.com",
     "phoneLabel": {
-      "it": "Tel:",
-      "en": "Tel:"
+      "it": "",
+      "en": ""
     },
     "phone": "+39 334 877 9118",
     "socials": [
