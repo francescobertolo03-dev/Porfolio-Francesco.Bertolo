@@ -571,10 +571,17 @@
     "coverPosition": "",
     "coverVideo": "",
     "coverVideoAudio": false,
-    "heroMedia": "",
+    "heroMedia": "./assets/projects/ursus/logo-ursus.webp",
     "heroPosition": "",
     "heroMediaAudio": false,
-    "hoverSlides": [],
+    "hoverSlides": [
+      "./assets/projects/ursus/accordion-folded-paper-4000x6000.webp",
+      "./assets/projects/ursus/tshirt-mockup-back-van-editable-2.webp",
+      "./assets/projects/ursus/les-basics-poster-mockup-4000x6000.webp",
+      "./assets/projects/ursus/adv-grinta.webp",
+      "./assets/projects/ursus/adv-guerciotti.webp",
+      "./assets/projects/ursus/open-white-book-flatlay-4000x4670-landscape.webp"
+    ],
     "categories": [
       "communication"
     ],
