@@ -953,6 +953,48 @@
         ],
         "layout": {
           "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto",
+          "gridAlign": "left"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/ursus/render-ambientato-cavi-2.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/ursus/visual-gravel-purag.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "AI render",
+              "en": "AI render"
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
           "spacing": "medium",
           "aspectRatio": "auto",
           "gridAlign": "left"
@@ -2227,12 +2269,6 @@
           "spacing": "small",
           "aspectRatio": "1-1",
           "gridAlign": "left"
-        }
-      },
-      {
-        "type": "spacer",
-        "layout": {
-          "spacing": "medium"
         }
       },
       {
