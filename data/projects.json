@@ -632,7 +632,7 @@
     "blocks": [
       {
         "type": "image-single",
-        "src": "./assets/projects/ursus/report-sostenibilita-carosello-2.mp4",
+        "src": "./assets/projects/ursus/instagram-stories-2026-simple-staggered-4k.mp4",
         "position": "",
         "audioToggle": false,
         "muted": true,
@@ -651,45 +651,23 @@
         }
       },
       {
-        "type": "image-grid",
-        "columns": 2,
-        "items": [
-          {
-            "src": "./assets/projects/ursus/adv-grinta.webp",
-            "position": "",
-            "aspectRatio": "",
-            "audioToggle": false,
-            "muted": true,
-            "alt": {
-              "it": "",
-              "en": ""
-            },
-            "caption": {
-              "it": "Adv Grinta Magazine",
-              "en": "Adv Grinta Magazine"
-            }
-          },
-          {
-            "src": "./assets/projects/ursus/adv-guerciotti-2.webp",
-            "position": "",
-            "aspectRatio": "",
-            "audioToggle": false,
-            "muted": true,
-            "alt": {
-              "it": "",
-              "en": ""
-            },
-            "caption": {
-              "it": "Adv Guerciotti team",
-              "en": "Adv Guerciotti team"
-            }
-          }
-        ],
+        "type": "image-single",
+        "src": "./assets/projects/ursus/report-sostenibilita-carosello-2.mp4",
+        "position": "",
+        "audioToggle": false,
+        "muted": true,
+        "alt": {
+          "it": "Ursus — Esperienza lavorativa vista principale",
+          "en": "Ursus — Esperienza lavorativa vista principale"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "4-5",
-          "gridAlign": "left"
+          "aspectRatio": "auto"
         }
       },
       {
@@ -770,6 +748,48 @@
           "width": "wide",
           "spacing": "small",
           "aspectRatio": "auto"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/ursus/adv-grinta.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "Adv Grinta Magazine",
+              "en": "Adv Grinta Magazine"
+            }
+          },
+          {
+            "src": "./assets/projects/ursus/adv-guerciotti-2.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "caption": {
+              "it": "Adv Guerciotti team",
+              "en": "Adv Guerciotti team"
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "4-5",
+          "gridAlign": "left"
         }
       },
       {
