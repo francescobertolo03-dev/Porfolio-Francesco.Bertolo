@@ -1770,7 +1770,7 @@
   {
     "id": "kodama",
     "slug": "kodama",
-    "status": "published",
+    "status": "draft",
     "featured": true,
     "order": 6,
     "title": {
@@ -2317,7 +2317,7 @@
   {
     "id": "816-custom",
     "slug": "816-custom",
-    "status": "published",
+    "status": "draft",
     "featured": false,
     "order": 8,
     "title": {
@@ -2617,7 +2617,7 @@
     "id": "la-voce-del-sid",
     "slug": "la-voce-del-sid",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "order": 9,
     "title": {
       "it": "La voce del Sid",
@@ -2989,7 +2989,7 @@
     "id": "area-ecotonale",
     "slug": "area-ecotonale",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "order": 11,
     "title": {
       "it": "Area Ecotonale",
@@ -3326,7 +3326,7 @@
   {
     "id": "cx-01",
     "slug": "cx-01",
-    "status": "published",
+    "status": "draft",
     "featured": false,
     "order": 12,
     "title": {
