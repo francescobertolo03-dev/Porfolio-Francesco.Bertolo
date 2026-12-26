@@ -2989,7 +2989,7 @@
     "id": "area-ecotonale",
     "slug": "area-ecotonale",
     "status": "published",
-    "featured": true,
+    "featured": false,
     "order": 11,
     "title": {
       "it": "Area Ecotonale",
