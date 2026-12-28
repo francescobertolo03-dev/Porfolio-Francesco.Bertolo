@@ -2385,8 +2385,8 @@
       "en": "Ambienti Sonori"
     },
     "year": "2025",
-    "cover": "",
-    "coverPosition": "",
+    "cover": "./assets/projects/816-custom/img-6807.webp",
+    "coverPosition": "50% 0%",
     "coverVideo": "",
     "coverVideoAudio": false,
     "heroMedia": "",
@@ -2447,67 +2447,11 @@
     ],
     "blocks": [
       {
-        "type": "image-single",
-        "src": "",
-        "position": "",
-        "audioToggle": false,
-        "muted": true,
-        "alt": {
-          "it": "816 custom — Ambienti Sonori vista principale",
-          "en": "816 custom — Ambienti Sonori main view"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "",
-        "position": "",
-        "audioToggle": false,
-        "muted": true,
-        "alt": {
-          "it": "816 custom — Ambienti Sonori dettaglio costruttivo",
-          "en": "816 custom — Ambienti Sonori construction detail"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "16-9"
-        }
-      },
-      {
-        "type": "text",
-        "label": {
-          "it": "",
-          "en": ""
-        },
-        "text": {
-          "it": "Il multistrato di betulla da 18 mm controlla le vibrazioni del cabinet, mentre le trombe multicellulari stampate in 3D conferiscono calore al suono grazie alle loro naturali irregolarità superficiali.",
-          "en": "18 mm birch plywood dampens cabinet vibrations, while the 3D printed multicell horns add warmth to the sound through their natural surface irregularities."
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "textAlign": "left"
-        }
-      },
-      {
         "type": "image-grid",
         "columns": 2,
         "items": [
           {
-            "src": "",
+            "src": "./assets/projects/816-custom/img-0374-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -2522,7 +2466,7 @@
             }
           },
           {
-            "src": "",
+            "src": "./assets/projects/816-custom/img-0390-2.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -2540,7 +2484,49 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "7-8",
+          "aspectRatio": "auto",
+          "gridAlign": "left"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/816-custom/img-0403.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "816 custom — Ambienti Sonori modulo B",
+              "en": "816 custom — Ambienti Sonori module B"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/816-custom/img-0392.webp",
+            "position": "50% 100%",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "816 custom — Ambienti Sonori modulo A",
+              "en": "816 custom — Ambienti Sonori module A"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto",
           "gridAlign": "left"
         }
       },
