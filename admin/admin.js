@@ -758,6 +758,8 @@
       slug: String(p.slug || p.id || `project-${index + 1}`),
       status: p.status === 'draft' ? 'draft' : 'published',
       featured: Boolean(p.featured),
+      aiUsed: Boolean(p.aiUsed),
+      aiNote: ensureBi(p.aiNote),
       order: Number.isFinite(Number(p.order)) ? Number(p.order) : index + 1,
       title: ensureBi(p.title),
       subtitle: ensureBi(p.subtitle),
@@ -809,6 +811,8 @@
       slug: baseSlug,
       status: 'published',
       featured: false,
+      aiUsed: false,
+      aiNote: { it: '', en: '' },
       order: maxOrder + 1,
       title: { it: '', en: '' },
       subtitle: { it: '', en: '' },
@@ -3725,6 +3729,22 @@
       markDirty(true);
     });
 
+    const aiNoteWrap = el('div', { hidden: !proj.aiUsed }, [
+      createBiField({
+        label: 'Descrizione utilizzo AI (pop-up al click sul badge)',
+        obj: proj.aiNote,
+        multiline: true,
+        rows: 2,
+      }),
+    ]);
+
+    const aiUsedCheckbox = el('input', { type: 'checkbox', checked: Boolean(proj.aiUsed) });
+    aiUsedCheckbox.addEventListener('change', () => {
+      proj.aiUsed = aiUsedCheckbox.checked;
+      aiNoteWrap.hidden = !proj.aiUsed;
+      markDirty(true);
+    });
+
     // Categories checkboxes
     const allCats = [...((state.site && state.site.categories) || [])];
     (proj.categories || []).forEach((cid) => {
@@ -4104,12 +4124,19 @@
           orderInput,
         ]),
         el('div', { className: 'field', style: 'justify-content: flex-end; padding-bottom: 6px;' }, [
-          el('label', { className: 'checkbox-row' }, [
-            featuredCheckbox,
-            el('span', { text: 'Featured in Home' }),
+          el('div', { className: 'btn-group', style: 'gap: 14px;' }, [
+            el('label', { className: 'checkbox-row' }, [
+              featuredCheckbox,
+              el('span', { text: 'Featured in Home' }),
+            ]),
+            el('label', { className: 'checkbox-row' }, [
+              aiUsedCheckbox,
+              el('span', { text: 'Badge AI' }),
+            ]),
           ]),
         ]),
       ]),
+      aiNoteWrap,
     ]);
 
     const mediaCard = el('div', { className: 'card stack' }, [
@@ -5072,7 +5099,7 @@
           <div class="ve-node${isMetaSel ? ' is-ve-selected' : ''}" data-ve-target="meta" data-ve-label="Titolo, Descrizione & Metadati">
             <div class="project-detail__info">
               <div class="project-detail__info-left">
-                <h1 class="project-detail__title" data-ve-inline="title" title="Doppio click per modificare il titolo">${escapeHtml(R.t(proj.title, lang) || 'Titolo progetto')}</h1>
+                <h1 class="project-detail__title" data-ve-inline="title" title="Doppio click per modificare il titolo">${escapeHtml(R.t(proj.title, lang) || 'Titolo progetto')}${R.renderAiBadge(proj, lang)}</h1>
               </div>
               <div class="project-detail__info-right" data-ve-inline="subtitle" title="Doppio click per modificare la descrizione">
                 ${subtitleHtml || '<p class="project-detail__description" style="opacity:0.45;">Doppio click per aggiungere descrizione...</p>'}
@@ -5655,6 +5682,30 @@
         ])
       );
       inspector.appendChild(createBiField({ label: 'Titolo Progetto', obj: proj.title }));
+      (() => {
+        const aiNoteField = el('div', { hidden: !proj.aiUsed }, [
+          createBiField({
+            label: 'Descrizione utilizzo AI (pop-up)',
+            obj: proj.aiNote,
+            multiline: true,
+            rows: 2,
+          }),
+        ]);
+        const aiCb = el('input', { type: 'checkbox', checked: Boolean(proj.aiUsed) });
+        aiCb.addEventListener('change', () => {
+          proj.aiUsed = aiCb.checked;
+          aiNoteField.hidden = !proj.aiUsed;
+          markDirty(true);
+          renderVisualCanvas();
+        });
+        inspector.appendChild(
+          el('label', { className: 'checkbox-row', style: 'margin: -4px 0 6px;' }, [
+            aiCb,
+            el('span', { text: 'Mostra badge AI accanto al titolo' }),
+          ])
+        );
+        inspector.appendChild(aiNoteField);
+      })();
       inspector.appendChild(
         createBiField({
           label: 'Descrizione (supporta [parola](url))',
@@ -6095,7 +6146,7 @@
               </div>
               <div class="project-detail__info">
                 <div class="project-detail__info-left">
-                  <h1 class="project-detail__title">${escapeHtml(R.t(proj.title, lang))}</h1>
+                  <h1 class="project-detail__title">${escapeHtml(R.t(proj.title, lang))}${R.renderAiBadge(proj, lang)}</h1>
                 </div>
                 <div class="project-detail__info-right">
                   ${subtitleHtml}
@@ -6155,7 +6206,7 @@
           return `
             <article class="project">
               <div class="project__header">
-                <h2 class="project__title">${escapeHtml(R.t(p.title, lang))}</h2>
+                <h2 class="project__title">${escapeHtml(R.t(p.title, lang))}${R.renderAiBadge(p, lang)}</h2>
                 <div class="project__meta">
                   <span class="project__meta-item"><span class="project__meta-label">${clientLabel}</span> <em>${escapeHtml(R.t(p.client, lang))}</em></span>
                   <span class="project__meta-item"><span class="project__meta-label">${serviceLabel}</span> <em>${escapeHtml(svcLabel)}</em></span>
@@ -6220,7 +6271,7 @@
                 </div>
               </a>
               <div class="works-grid__info">
-                <h2 class="works-grid__title">${escapeHtml(R.t(p.title, lang))}</h2>
+                <h2 class="works-grid__title">${escapeHtml(R.t(p.title, lang))}${R.renderAiBadge(p, lang)}</h2>
                 <span class="works-grid__category">${escapeHtml(getSvcLabel(p.service))}</span>
               </div>
             </article>
