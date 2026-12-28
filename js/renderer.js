@@ -355,6 +355,17 @@
     }
   }
 
+  function renderAiBadge(project, lang) {
+    if (!project || !project.aiUsed) return '';
+    const isIt = lang === 'it';
+    const note = t(project.aiNote, lang) || (isIt
+      ? 'Progetto realizzato con il supporto di strumenti di intelligenza artificiale.'
+      : 'Project developed with the support of AI tools.');
+    const projTitle = t(project.title, lang) || '';
+    const aria = isIt ? 'Mostra dettagli utilizzo AI' : 'Show AI usage details';
+    return `<button type="button" class="project-ai-badge" data-ai-note="${escapeHtml(note)}" data-ai-title="${escapeHtml(projTitle)}" aria-label="${escapeHtml(aria)}" aria-expanded="false">AI</button>`;
+  }
+
   function renderProjectBlocks(blocks, lang, options) {
     if (!Array.isArray(blocks) || !blocks.length) return '';
     return blocks.map((block) => renderBlock(block, lang, options)).join('');
@@ -366,6 +377,7 @@
     sanitizeObjectPosition: sanitizeObjectPosition,
     t: t,
     renderRichText: renderRichText,
+    renderAiBadge: renderAiBadge,
     renderBlock: renderBlock,
     renderProjectBlocks: renderProjectBlocks,
   };

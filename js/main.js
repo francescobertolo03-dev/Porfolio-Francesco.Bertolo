@@ -544,7 +544,7 @@
           return `
             <article class="project" data-anim="fade-up">
               <div class="project__header">
-                <h2 class="project__title">${title}</h2>
+                <h2 class="project__title">${title}${R.renderAiBadge(p, state.lang)}</h2>
                 <div class="project__meta">
                   <span class="project__meta-item"><span class="project__meta-label">${clientLabel}</span> <em>${client}</em></span>
                   <span class="project__meta-item"><span class="project__meta-label">${serviceLabel}</span> <em>${service}</em></span>
@@ -656,7 +656,7 @@
               </div>
             </a>
             <div class="works-grid__info">
-              <h2 class="works-grid__title">${title}</h2>
+              <h2 class="works-grid__title">${title}${R.renderAiBadge(p, state.lang)}</h2>
               <span class="works-grid__category">${serviceLabel}</span>
             </div>
           </article>
@@ -809,7 +809,7 @@
       heroImageEl.innerHTML = renderProjectHeroMedia(project, currentIndex + 1, 'project-detail__hero-placeholder');
     }
 
-    if (titleEl) titleEl.textContent = t(project.title);
+    if (titleEl) titleEl.innerHTML = `${esc(t(project.title))}${R.renderAiBadge(project, state.lang)}`;
     const subtitleWrapEl = document.getElementById('projectSubtitleWrap');
     if (subtitleWrapEl) {
       const rawSubtitle = t(project.subtitle);
@@ -1086,6 +1086,82 @@
 
   function renderCurrentPage() {
     renderSharedChrome();
+
+    if (!state.aiBadgeBound) {
+      state.aiBadgeBound = true;
+      let activePopover = null;
+      let activeTrigger = null;
+
+      const closeAiPopover = () => {
+        if (activePopover) {
+          activePopover.remove();
+          activePopover = null;
+        }
+        if (activeTrigger) {
+          activeTrigger.setAttribute('aria-expanded', 'false');
+          activeTrigger = null;
+        }
+      };
+
+      document.addEventListener('click', (e) => {
+        const badge = e.target.closest('.project-ai-badge');
+        if (badge) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (activeTrigger === badge) {
+            closeAiPopover();
+            return;
+          }
+          closeAiPopover();
+          const note = badge.dataset.aiNote || '';
+          const projTitle = badge.dataset.aiTitle || '';
+          const headerText = projTitle ? `AI · ${projTitle}` : 'AI';
+
+          const pop = document.createElement('div');
+          pop.className = 'project-ai-popover';
+          pop.setAttribute('role', 'dialog');
+          pop.innerHTML = `
+            <div class="project-ai-popover__head">
+              <span>${esc(headerText)}</span>
+              <button type="button" class="project-ai-popover__close" aria-label="Close">×</button>
+            </div>
+            <p class="project-ai-popover__body">${esc(note)}</p>
+          `;
+          pop.style.visibility = 'hidden';
+          document.body.appendChild(pop);
+
+          const rect = badge.getBoundingClientRect();
+          const popRect = pop.getBoundingClientRect();
+          let left = rect.left;
+          if (left + popRect.width > window.innerWidth - 12) {
+            left = Math.max(12, window.innerWidth - popRect.width - 12);
+          }
+          let top = rect.bottom + 8;
+          if (top + popRect.height > window.innerHeight - 12) {
+            top = Math.max(12, rect.top - popRect.height - 8);
+          }
+          pop.style.left = `${left}px`;
+          pop.style.top = `${top}px`;
+          pop.style.visibility = 'visible';
+
+          badge.setAttribute('aria-expanded', 'true');
+          activePopover = pop;
+          activeTrigger = badge;
+
+          const closeBtn = pop.querySelector('.project-ai-popover__close');
+          if (closeBtn) closeBtn.addEventListener('click', closeAiPopover);
+          return;
+        }
+
+        if (activePopover && !e.target.closest('.project-ai-popover')) {
+          closeAiPopover();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAiPopover();
+      });
+    }
 
     if (!state.videoAudioBound) {
       state.videoAudioBound = true;
