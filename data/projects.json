@@ -4,6 +4,11 @@
     "slug": "multi-3-5",
     "status": "draft",
     "featured": true,
+    "aiUsed": false,
+    "aiNote": {
+      "it": "",
+      "en": ""
+    },
     "order": 1,
     "title": {
       "it": "Multi [3][5]",
@@ -267,6 +272,11 @@
     "slug": "sottosuola",
     "status": "draft",
     "featured": true,
+    "aiUsed": false,
+    "aiNote": {
+      "it": "",
+      "en": ""
+    },
     "order": 2,
     "title": {
       "it": "Sottosuola [Research]",
@@ -553,6 +563,11 @@
     "slug": "ursus",
     "status": "published",
     "featured": true,
+    "aiUsed": true,
+    "aiNote": {
+      "it": "",
+      "en": ""
+    },
     "order": 3,
     "title": {
       "it": "Ursus Intern",
@@ -988,6 +1003,11 @@
     "slug": "vnc-collection",
     "status": "published",
     "featured": true,
+    "aiUsed": false,
+    "aiNote": {
+      "it": "",
+      "en": ""
+    },
     "order": 4,
     "title": {
       "it": "Vnc Collection",
@@ -1339,6 +1359,11 @@
     "slug": "cubo",
     "status": "published",
     "featured": true,
+    "aiUsed": false,
+    "aiNote": {
+      "it": "",
+      "en": ""
+    },
     "order": 5,
     "title": {
       "it": "Cubo",
@@ -1772,6 +1797,11 @@
     "slug": "kodama",
     "status": "draft",
     "featured": true,
+    "aiUsed": false,
+    "aiNote": {
+      "it": "",
+      "en": ""
+    },
     "order": 6,
     "title": {
       "it": "Kodama",
@@ -2050,6 +2080,11 @@
     "slug": "flintstones",
     "status": "published",
     "featured": false,
+    "aiUsed": false,
+    "aiNote": {
+      "it": "",
+      "en": ""
+    },
     "order": 7,
     "title": {
       "it": "Flintstones",
@@ -2319,6 +2354,11 @@
     "slug": "816-custom",
     "status": "draft",
     "featured": false,
+    "aiUsed": false,
+    "aiNote": {
+      "it": "",
+      "en": ""
+    },
     "order": 8,
     "title": {
       "it": "816 Custom",
@@ -2618,6 +2658,11 @@
     "slug": "la-voce-del-sid",
     "status": "published",
     "featured": true,
+    "aiUsed": false,
+    "aiNote": {
+      "it": "",
+      "en": ""
+    },
     "order": 9,
     "title": {
       "it": "La voce del Sid",
@@ -2763,6 +2808,11 @@
     "slug": "texture-research",
     "status": "published",
     "featured": false,
+    "aiUsed": false,
+    "aiNote": {
+      "it": "",
+      "en": ""
+    },
     "order": 10,
     "title": {
       "it": "Texture Research",
@@ -2990,6 +3040,11 @@
     "slug": "area-ecotonale",
     "status": "published",
     "featured": false,
+    "aiUsed": false,
+    "aiNote": {
+      "it": "",
+      "en": ""
+    },
     "order": 11,
     "title": {
       "it": "Area Ecotonale",
@@ -3328,6 +3383,11 @@
     "slug": "cx-01",
     "status": "draft",
     "featured": false,
+    "aiUsed": false,
+    "aiNote": {
+      "it": "",
+      "en": ""
+    },
     "order": 12,
     "title": {
       "it": "CX-01",
@@ -3618,6 +3678,11 @@
     "slug": "anatomia-del-peccato",
     "status": "published",
     "featured": false,
+    "aiUsed": false,
+    "aiNote": {
+      "it": "",
+      "en": ""
+    },
     "order": 13,
     "title": {
       "it": "Anatomia Del Peccato",
