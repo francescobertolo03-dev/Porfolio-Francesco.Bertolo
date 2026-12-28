@@ -686,46 +686,6 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/ursus/soft-cover-book-mockup-6000x4000.webp",
-        "position": "",
-        "audioToggle": false,
-        "muted": true,
-        "alt": {
-          "it": "Ursus — Esperienza lavorativa vista principale",
-          "en": "Ursus — Esperienza lavorativa vista principale"
-        },
-        "caption": {
-          "it": "Rouleur Magazine N. 146",
-          "en": "Rouleur Magazine N. 146"
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "auto"
-        }
-      },
-      {
-        "type": "image-single",
-        "src": "./assets/projects/ursus/rouler-adv-singola.webp",
-        "position": "",
-        "audioToggle": false,
-        "muted": true,
-        "alt": {
-          "it": "Ursus — Esperienza lavorativa vista principale",
-          "en": "Ursus — Work experience main view"
-        },
-        "caption": {
-          "it": "Adv - Rouleur Magazine N. 146",
-          "en": "Adv - Rouleur Magazine N. 146"
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "auto"
-        }
-      },
-      {
-        "type": "image-single",
         "src": "./assets/projects/ursus/soft-cover-book-mockup-6000x4000-2.webp",
         "position": "",
         "audioToggle": false,
@@ -757,6 +717,46 @@
         "caption": {
           "it": "Adv - Rouleur Magazine N. 145",
           "en": "Adv - Rouleur Magazine N. 145"
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/ursus/soft-cover-book-mockup-6000x4000.webp",
+        "position": "",
+        "audioToggle": false,
+        "muted": true,
+        "alt": {
+          "it": "Ursus — Esperienza lavorativa vista principale",
+          "en": "Ursus — Esperienza lavorativa vista principale"
+        },
+        "caption": {
+          "it": "Rouleur Magazine N. 146",
+          "en": "Rouleur Magazine N. 146"
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/ursus/rouler-adv-singola.webp",
+        "position": "",
+        "audioToggle": false,
+        "muted": true,
+        "alt": {
+          "it": "Ursus — Esperienza lavorativa vista principale",
+          "en": "Ursus — Work experience main view"
+        },
+        "caption": {
+          "it": "Adv - Rouleur Magazine N. 146",
+          "en": "Adv - Rouleur Magazine N. 146"
         },
         "layout": {
           "width": "wide",
