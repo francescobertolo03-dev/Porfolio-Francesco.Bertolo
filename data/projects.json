@@ -782,7 +782,19 @@
               "it": "Adv Grinta Magazine",
               "en": "Adv Grinta Magazine"
             }
-          },
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "4-5",
+          "gridAlign": "left"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
           {
             "src": "./assets/projects/ursus/adv-guerciotti-2.webp",
             "position": "",
@@ -803,7 +815,7 @@
           "width": "wide",
           "spacing": "small",
           "aspectRatio": "4-5",
-          "gridAlign": "left"
+          "gridAlign": "right"
         }
       },
       {
