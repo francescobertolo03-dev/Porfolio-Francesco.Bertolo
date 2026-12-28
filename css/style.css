@@ -620,6 +620,83 @@ img {
   letter-spacing: -0.64px;
 }
 
+.project-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: currentColor;
+  background: transparent;
+  opacity: 0.42;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 3px 6px;
+  margin-left: 10px;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.15s ease;
+}
+
+.project-ai-badge:hover,
+.project-ai-badge[aria-expanded="true"] {
+  opacity: 0.85;
+}
+
+.works-grid__title .project-ai-badge {
+  font-size: 9px;
+  padding: 2px 4px;
+  margin-left: 6px;
+}
+
+.project-ai-popover {
+  position: fixed;
+  z-index: 2000;
+  width: max-content;
+  max-width: min(290px, calc(100vw - 24px));
+  background: var(--color-bg, #f9f9f3);
+  color: var(--color-text, #141413);
+  border: 1px solid rgba(20, 20, 19, 0.22);
+  border-radius: 6px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.project-ai-popover__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.65;
+}
+
+.project-ai-popover__close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.project-ai-popover__body {
+  margin: 0;
+  white-space: pre-line;
+}
+
 .project-detail__info-right {
   display: flex;
   flex-direction: column;
