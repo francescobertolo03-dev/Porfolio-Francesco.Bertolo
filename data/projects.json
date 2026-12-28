@@ -3690,7 +3690,7 @@
     "slug": "anatomia-del-peccato",
     "status": "published",
     "featured": false,
-    "aiUsed": false,
+    "aiUsed": true,
     "aiNote": {
       "it": "",
       "en": ""
