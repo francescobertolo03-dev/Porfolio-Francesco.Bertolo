@@ -2531,60 +2531,35 @@
         }
       },
       {
-        "type": "special",
-        "items": [
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "audioToggle": false,
-            "muted": true,
-            "alt": {
-              "it": "816 custom — Ambienti Sonori dettaglio 1",
-              "en": "816 custom — Ambienti Sonori detail 1"
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "audioToggle": false,
-            "muted": true,
-            "alt": {
-              "it": "816 custom — Ambienti Sonori dettaglio 2",
-              "en": "816 custom — Ambienti Sonori detail 2"
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "audioToggle": false,
-            "muted": true,
-            "alt": {
-              "it": "816 custom — Ambienti Sonori vista verticale",
-              "en": "816 custom — Ambienti Sonori tall view"
-            }
-          }
-        ],
+        "type": "image-single",
+        "src": "./assets/projects/816-custom/img-6991.webp",
+        "alt": {
+          "it": "",
+          "en": ""
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
         "layout": {
           "width": "wide",
-          "spacing": "small"
+          "spacing": "small",
+          "aspectRatio": "auto"
         }
       },
       {
         "type": "image-grid",
-        "columns": 3,
+        "columns": 2,
         "items": [
           {
-            "src": "",
+            "src": "./assets/projects/816-custom/img-6803.webp",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
             "muted": true,
             "alt": {
-              "it": "816 custom — Ambienti Sonori vista 1",
-              "en": "816 custom — Ambienti Sonori view 1"
+              "it": "816 custom — Ambienti Sonori modulo B",
+              "en": "816 custom — Ambienti Sonori module B"
             },
             "caption": {
               "it": "",
@@ -2592,29 +2567,14 @@
             }
           },
           {
-            "src": "",
-            "position": "",
+            "src": "./assets/projects/816-custom/img-6839.webp",
+            "position": "50% 100%",
             "aspectRatio": "",
             "audioToggle": false,
             "muted": true,
             "alt": {
-              "it": "816 custom — Ambienti Sonori vista 2",
-              "en": "816 custom — Ambienti Sonori view 2"
-            },
-            "caption": {
-              "it": "",
-              "en": ""
-            }
-          },
-          {
-            "src": "",
-            "position": "",
-            "aspectRatio": "",
-            "audioToggle": false,
-            "muted": true,
-            "alt": {
-              "it": "816 custom — Ambienti Sonori vista 3",
-              "en": "816 custom — Ambienti Sonori view 3"
+              "it": "816 custom — Ambienti Sonori modulo A",
+              "en": "816 custom — Ambienti Sonori module A"
             },
             "caption": {
               "it": "",
@@ -2625,14 +2585,87 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "9-16",
+          "aspectRatio": "auto",
           "gridAlign": "left"
         }
       },
       {
+        "type": "special",
+        "items": [
+          {
+            "src": "./assets/projects/816-custom/img-0406.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/816-custom/img-3064.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "position": "50% 62%"
+          },
+          {
+            "src": "./assets/projects/816-custom/img-6836-2.webp",
+            "alt": {
+              "it": "",
+              "en": ""
+            },
+            "position": "38% 50%",
+            "aspectRatio": "auto"
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small"
+        }
+      },
+      {
         "type": "image-single",
-        "src": "",
-        "position": "",
+        "src": "./assets/projects/816-custom/img-6868.webp",
+        "position": "50% 0%",
+        "audioToggle": false,
+        "muted": true,
+        "alt": {
+          "it": "816 custom — Ambienti Sonori vista finale",
+          "en": "816 custom — Ambienti Sonori final view"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/816-custom/img-6905.webp",
+        "position": "50% 0%",
+        "audioToggle": false,
+        "muted": true,
+        "alt": {
+          "it": "816 custom — Ambienti Sonori vista finale",
+          "en": "816 custom — Ambienti Sonori final view"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/816-custom/img-6876.webp",
+        "position": "50% 0%",
         "audioToggle": false,
         "muted": true,
         "alt": {
@@ -2646,7 +2679,7 @@
         "layout": {
           "width": "wide",
           "spacing": "none",
-          "aspectRatio": "16-9"
+          "aspectRatio": "auto"
         }
       }
     ]
