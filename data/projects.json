@@ -2569,7 +2569,7 @@
         "columns": 2,
         "items": [
           {
-            "src": "./assets/projects/816-custom/img-6803.webp",
+            "src": "./assets/projects/816-custom/processo-trombe-4x5.mp4",
             "position": "",
             "aspectRatio": "",
             "audioToggle": false,
@@ -2584,7 +2584,7 @@
             }
           },
           {
-            "src": "./assets/projects/816-custom/img-6839.webp",
+            "src": "./assets/projects/816-custom/img-0381.webp",
             "position": "50% 100%",
             "aspectRatio": "",
             "audioToggle": false,
@@ -2602,7 +2602,7 @@
         "layout": {
           "width": "wide",
           "spacing": "small",
-          "aspectRatio": "auto",
+          "aspectRatio": "1-1",
           "gridAlign": "left"
         }
       },
@@ -2641,26 +2641,6 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/816-custom/img-6868.webp",
-        "position": "50% 0%",
-        "audioToggle": false,
-        "muted": true,
-        "alt": {
-          "it": "816 custom — Ambienti Sonori vista finale",
-          "en": "816 custom — Ambienti Sonori final view"
-        },
-        "caption": {
-          "it": "",
-          "en": ""
-        },
-        "layout": {
-          "width": "wide",
-          "spacing": "small",
-          "aspectRatio": "auto"
-        }
-      },
-      {
-        "type": "image-single",
         "src": "./assets/projects/816-custom/img-6905.webp",
         "position": "50% 0%",
         "audioToggle": false,
@@ -2677,6 +2657,110 @@
           "width": "wide",
           "spacing": "small",
           "aspectRatio": "16-9"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/816-custom/img-6803.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "816 custom — Ambienti Sonori modulo B",
+              "en": "816 custom — Ambienti Sonori module B"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/816-custom/img-6839.webp",
+            "position": "50% 100%",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "816 custom — Ambienti Sonori modulo A",
+              "en": "816 custom — Ambienti Sonori module A"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto",
+          "gridAlign": "left"
+        }
+      },
+      {
+        "type": "image-grid",
+        "columns": 2,
+        "items": [
+          {
+            "src": "./assets/projects/816-custom/img-6803.webp",
+            "position": "",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "816 custom — Ambienti Sonori modulo B",
+              "en": "816 custom — Ambienti Sonori module B"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          },
+          {
+            "src": "./assets/projects/816-custom/img-6839.webp",
+            "position": "50% 100%",
+            "aspectRatio": "",
+            "audioToggle": false,
+            "muted": true,
+            "alt": {
+              "it": "816 custom — Ambienti Sonori modulo A",
+              "en": "816 custom — Ambienti Sonori module A"
+            },
+            "caption": {
+              "it": "",
+              "en": ""
+            }
+          }
+        ],
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto",
+          "gridAlign": "left"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/816-custom/img-6868.webp",
+        "position": "50% 0%",
+        "audioToggle": false,
+        "muted": true,
+        "alt": {
+          "it": "816 custom — Ambienti Sonori vista finale",
+          "en": "816 custom — Ambienti Sonori final view"
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
         }
       },
       {
