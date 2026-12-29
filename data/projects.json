@@ -2532,7 +2532,24 @@
       },
       {
         "type": "image-single",
-        "src": "./assets/projects/816-custom/img-6991.webp",
+        "src": "./assets/projects/816-custom/img-6968.webp",
+        "alt": {
+          "it": "",
+          "en": ""
+        },
+        "caption": {
+          "it": "",
+          "en": ""
+        },
+        "layout": {
+          "width": "wide",
+          "spacing": "small",
+          "aspectRatio": "auto"
+        }
+      },
+      {
+        "type": "image-single",
+        "src": "./assets/projects/816-custom/img-6991-edit.webp",
         "alt": {
           "it": "",
           "en": ""
